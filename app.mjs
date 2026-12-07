@@ -1,4 +1,5 @@
 import { copyProjectLink } from './copy-link.mjs';
+import { t } from './i18n.mjs';
 
 const status = document.querySelector('#copy-status');
 const dialog = document.querySelector('#copy-dialog');
@@ -24,15 +25,13 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     clearTimeout(toastTimer);
     clearTimeout(timers.get(button));
     const label = button.querySelector('.copy-label');
-    const original = button.dataset.originalLabel || label.textContent;
-    button.dataset.originalLabel = original;
-    label.textContent = 'Ссылка скопирована';
+    label.textContent = t('copied');
     button.classList.add('copied');
-    status.textContent = 'Ссылка скопирована';
+    status.textContent = t('copied');
     status.classList.add('visible');
     toastTimer = setTimeout(() => { status.classList.remove('visible'); }, 2500);
     timers.set(button, setTimeout(() => {
-      label.textContent = original;
+      label.textContent = t(label.getAttribute('data-i18n'));
       button.classList.remove('copied');
     }, 2500));
   });
