@@ -1,5 +1,8 @@
 import { copyProjectLink } from './copy-link.mjs';
 import { t } from './i18n.mjs';
+import { setupPreviews } from './previews.mjs';
+
+setupPreviews({ document, window, translate: t });
 
 const status = document.querySelector('#copy-status');
 const dialog = document.querySelector('#copy-dialog');

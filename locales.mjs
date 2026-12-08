@@ -78,6 +78,116 @@ const rows = {
   notFoundDescription: ['All the apps and links are on the home page.', 'Alle Apps und Links sind auf der Startseite.', 'Усі застосунки й посилання є на головній сторінці.', 'แอปและลิงก์ทั้งหมดอยู่ที่หน้าแรก'],
   backApps: ['Back to apps', 'Zu den Apps', 'До застосунків', 'กลับไปที่แอป'],
 };
+Object.assign(rows, {
+  "pageTitle": [
+    "Tripsih TV — useful apps, ready to try",
+    "Tripsih TV — praktische Apps zum Ausprobieren",
+    "Tripsih TV — корисні застосунки, які можна спробувати",
+    "Tripsih TV — แอปที่มีประโยชน์ พร้อมให้ลอง"
+  ],
+  "pageDescription": [
+    "Free radio, personal finance, a better workday and a restaurant demo. Try four apps right on this page.",
+    "Kostenloses Radio, persönliche Finanzen, ein besserer Arbeitstag und eine Restaurant-Demo. Vier Apps direkt hier ausprobieren.",
+    "Безкоштовне радіо, особисті фінанси, зручний робочий день і демо ресторану. Спробуйте чотири застосунки просто на цій сторінці.",
+    "วิทยุฟรี การเงินส่วนตัว วันทำงานที่ดีขึ้น และเดโมร้านอาหาร ลองทั้งสี่แอปได้ในหน้านี้"
+  ],
+  "heroFirst": [
+    "Useful apps.",
+    "Praktische Apps.",
+    "Корисні застосунки.",
+    "แอปที่มีประโยชน์"
+  ],
+  "heroSecond": [
+    "Try them here.",
+    "Direkt hier testen.",
+    "Спробуйте їх тут.",
+    "ลองได้ที่นี่"
+  ],
+  "heroDescription": [
+    "Listen to radio, manage your money, plan a healthier workday or explore a restaurant. Open a card and try it here.",
+    "Radio hören, Geld im Blick behalten, den Arbeitstag gestalten oder ein Restaurant entdecken. Karte öffnen und direkt ausprobieren.",
+    "Слухайте радіо, керуйте грошима, плануйте робочий день або перегляньте ресторан. Розкрийте картку й спробуйте.",
+    "ฟังวิทยุ จัดการเงิน วางแผนวันทำงาน หรือสำรวจร้านอาหาร เปิดการ์ดแล้วลองใช้ได้เลย"
+  ],
+  "radioDescription": [
+    "Free live BBC Radio 6 Music in a simple player.",
+    "BBC Radio 6 Music live und kostenlos im einfachen Player.",
+    "Безкоштовний прямий ефір BBC Radio 6 Music у простому плеєрі.",
+    "ฟัง BBC Radio 6 Music สดฟรี ผ่านเครื่องเล่นที่เรียบง่าย"
+  ],
+  "wimmDescription": [
+    "Track spending, plan budgets and see what is left.",
+    "Ausgaben erfassen, Budgets planen und den Überblick behalten.",
+    "Записуйте витрати, плануйте бюджети й стежте за залишком.",
+    "บันทึกรายจ่าย วางแผนงบประมาณ และดูเงินที่เหลือ"
+  ],
+  "redlineDescription": [
+    "Plan your workday and remember to move.",
+    "Den Arbeitstag planen und Bewegung nicht vergessen.",
+    "Плануйте робочий день і не забувайте рухатися.",
+    "วางแผนวันทำงานและไม่ลืมขยับร่างกาย"
+  ],
+  "saanDescription": [
+    "Explore a restaurant menu and table booking demo.",
+    "Speisekarte und Tischreservierung als Demo entdecken.",
+    "Перегляньте демо меню ресторану й бронювання столика.",
+    "สำรวจเดโมเมนูร้านอาหารและการจองโต๊ะ"
+  ],
+  "chooseApp": [
+    "Choose an app",
+    "App auswählen",
+    "Оберіть застосунок",
+    "เลือกแอป"
+  ],
+  "tryApp": [
+    "Try it here",
+    "Hier ausprobieren",
+    "Спробувати тут",
+    "ลองใช้ที่นี่"
+  ],
+  "collapseApp": [
+    "Collapse app",
+    "App einklappen",
+    "Згорнути застосунок",
+    "ย่อแอป"
+  ],
+  "livePreview": [
+    "Live app",
+    "Live-App",
+    "Справжній застосунок",
+    "แอปที่ใช้งานได้จริง"
+  ],
+  "loadingApp": [
+    "Loading app…",
+    "App wird geladen…",
+    "Завантаження застосунку…",
+    "กำลังโหลดแอป…"
+  ],
+  "loadHelp": [
+    "Taking longer? Try again or open separately.",
+    "Dauert es länger? Erneut versuchen oder separat öffnen.",
+    "Завантаження триває? Спробуйте ще раз або відкрийте окремо.",
+    "โหลดนานกว่าปกติ? ลองอีกครั้งหรือเปิดแยก"
+  ],
+  "retry": [
+    "Try again",
+    "Erneut versuchen",
+    "Спробувати ще раз",
+    "ลองอีกครั้ง"
+  ],
+  "openSeparately": [
+    "Open separately",
+    "Separat öffnen",
+    "Відкрити окремо",
+    "เปิดแยก"
+  ],
+  "demoBrief": [
+    "Restaurant demo",
+    "Restaurant-Demo",
+    "Демо ресторану",
+    "เดโมร้านอาหาร"
+  ]
+});
 export const dictionaries = Object.fromEntries(Object.keys(languageNames).map((lang,index)=>[lang,Object.fromEntries(Object.entries(rows).map(([key,translations])=>[key,translations[index]]))]));
 const supported = value => typeof value === 'string' && Object.hasOwn(languageNames, value);
 export function resolveLanguage(saved, browserLanguages = []) {
