@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="720" viewBox="0 0 120 720">
+  <defs>
+    <linearGradient id="porcelain" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fffef6"/><stop offset=".56" stop-color="#fff9eb"/><stop offset="1" stop-color="#e4ceb0"/>
+    </linearGradient>
+    <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a4330b"/><stop offset=".44" stop-color="#ef6410"/><stop offset="1" stop-color="#faad3f"/>
+    </linearGradient>
+    <linearGradient id="soda" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#fff7b6"/><stop offset=".65" stop-color="#d7ee87"/><stop offset="1" stop-color="#91c54a"/>
+    </linearGradient>
+    <g id="plate">
+      <circle cx="4" cy="7" r="47" fill="#683113" opacity=".16"/>
+      <circle cy="3" r="46" fill="#a97d5e"/>
+      <circle r="46" fill="url(#porcelain)"/>
+      <circle r="41" stroke="#cd9c72" stroke-width="1" fill="none"/>
+      <circle r="38" fill="#d7b791"/>
+    </g>
+    <g id="herb">
+      <path fill="#0f5434" d="M0 0Q-5-13 15-13Q16 3 0 0"/>
+      <path fill="#4e9e44" d="M0 0Q-5-13 15-13Q8-10 0 0"/>
+      <path fill="none" stroke="#b7da60" stroke-width=".9" d="M-2 2 11-10"/>
+    </g>
+    <g id="mint">
+      <use xlink:href="#herb" transform="rotate(-72) scale(.85)"/>
+      <use xlink:href="#herb" transform="rotate(8)"/>
+      <use xlink:href="#herb" transform="rotate(97) scale(.7)"/>
+    </g>
+    <g id="shrimp">
+      <path d="M10-3C9-14-9-15-12-2C-15 12 3 16 9 6L16 7L12 4L15 1L7 3C0 10-5 4-2 0C0-3 2-2 4 0Q9 2 10-3" fill="#a73416" opacity=".5"/>
+      <path d="M8 2L15-1L13 2L17 5L8 5Z" fill="#c22d16"/>
+      <path d="M10-5C9-16-9-17-12-4C-15 10 2 14 9 4L7 1C0 8-5 2-2-2C0-5 2-4 4-2Q9 0 10-5" fill="#fb5423"/>
+      <path d="M7-6Q5-14-4-10C-14-5-7 13 6 4C-2 7-6 1-3-3Q0-7 5-4Z" fill="#ffc392"/>
+      <path d="M1-12 0-5M-8-9-4-5M-11-1-5-2M-8 6-4 2M-1 9 0 5" stroke="#ea552a" fill="none" stroke-width="2"/>
+      <path d="M3-10 5-8M-9-4-8-6" stroke="#fff1c2" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="lime">
+      <circle r="15" fill="#307741"/><circle r="13" fill="#fffbd2"/>
+      <g fill="#a9d346">
+        <path id="wedge" d="M1 1 11 0Q11 4 8 7Z"/>
+        <use xlink:href="#wedge" transform="rotate(45)"/><use xlink:href="#wedge" transform="rotate(90)"/>
+        <use xlink:href="#wedge" transform="rotate(135)"/><use xlink:href="#wedge" transform="rotate(180)"/>
+        <use xlink:href="#wedge" transform="rotate(225)"/><use xlink:href="#wedge" transform="rotate(270)"/>
+        <use xlink:href="#wedge" transform="rotate(315)"/>
+      </g>
+    </g>
+    <g id="rice">
+      <path fill="#9f793c" opacity=".4" d="M-19 1Q-19-19 0-17Q17-19 20 1Q19 21 1 20Q-20 21-19 1"/>
+      <circle r="18" fill="#f8e4b0"/>
+      <path fill="#fffef5" d="M-18 1Q-20-4-16-7Q-17-12-11-13Q-10-18-5-17Q-1-21 4-17Q11-19 13-12Q18-11 16-4Q19 2 14 6Q7 15-2 15Q-12 17-16 9Q-20 6-18 1"/>
+      <path stroke="#e8c995" stroke-linecap="round" stroke-width="1.5" d="M-9-11l3 1M4-11l-1 3M11-6l-3 2M-12-4l-1 3M-6-1l3 1M1-4l1 2M11 3l-1 3M3 5l2 1M-6 6l-3-2M-1 11l3-1M-11 9l2 1"/>
+      <path stroke="white" stroke-width="2.5" stroke-linecap="round" d="M-13 12l2 1M15 8l-2 3M5 15l3-1M-5 16l-2-2"/>
+    </g>
+    <g id="chili">
+      <path fill="#ad2816" d="M-7-1Q-10-6-4-5Q5-5 11 4Q6 1 3 1Z"/>
+      <path fill="#f83b26" d="M-7-1Q-10-6-4-5Q5-5 11 4Q3-2-7-1"/>
+      <path stroke="#fff0a0" d="M-5-4l5 1"/>
+      <path fill="#125538" d="M-12-7-5-5-6-2Z"/>
+    </g>
+    <g id="ice">
+      <rect x="-8" y="-8" width="16" height="16" rx="4" fill="#fffcec" fill-opacity=".36" stroke="#fffdf4" stroke-opacity=".75"/>
+      <path d="M-6 0V-5H4" stroke="#fffdf1" fill="none" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <g id="glass">
+      <ellipse cx="8" cy="101" rx="33" ry="8" fill="#593514" opacity=".14"/>
+      <path d="M-28 31Q-28 22 0 22Q28 22 28 31L21 98Q20 105 0 105Q-20 105-21 98Z" fill="#fffbec" fill-opacity=".8" stroke="#866d47" stroke-width="1.2"/>
+    </g>
+    <g id="shine">
+      <path d="M-21 39-16 85M-16 90l.3 3M18 56 14 92" stroke="white" stroke-linecap="round" fill="none" stroke-width="3" opacity=".7"/>
+      <path d="M-14 99Q-2 103 14 99" stroke="white" stroke-width="3" fill="none"/>
+      <path d="M-27 30C-28 41 28 41 27 30" fill="none" stroke="white" stroke-width="1.8"/>
+      <g fill="white"><circle cx="-10" cy="45" r="1.7"/><circle cx="-8" cy="50" r=".9"/><circle cx="17" cy="72" r="1.7"/><circle cx="15" cy="76" r=".8"/></g>
+    </g>
+  </defs>
+
+  <g id="pad-thai">
+    <path fill="#f5d995" d="M0 0H120V120H0Z"/>
+    <use xlink:href="#plate" transform="translate(56 58)"/>
+    <g transform="translate(56 58)">
+      <circle r="36" fill="#bb4f1e"/>
+      <path id="noodles" stroke-width="4" stroke-linecap="round" stroke="#f8902b" fill="none" d="M-31 0C-14-26 24-3 22-22C19-38-32-16-25 9S18 31 25 9C33-13-18-12-16 6C-15 22 22 17 15 0Q12-11-9 4C-30 19-20 29 0 31Q19 34 26 18M-26-18C-6-28 10 12 4 20Q-1 25-8 11M-5-30Q-1-18 10-24Q20-27 27-12Q35 1 28 6M-2-3C27-20 32 18 2 8Q-25 1-31 13"/>
+      <use xlink:href="#noodles" stroke="#ffce62" transform="rotate(57) scale(.89)"/>
+      <path d="M-31 6C-24 26-3 6 10 16Q25 27 29 12M-27-8Q-20-23 9-21Q21-19 23-11M-18 0Q-7-12 8-8T20 7" fill="none" stroke="#ffdb80" stroke-width="2.5" stroke-linecap="round"/>
+      <path stroke="#237239" stroke-width="3" d="M-31-6l15 8M-16 23l16-8M3 23l8 6M19-20l4 9M-13-25l15 6M-4-3l10-4"/>
+      <path stroke="#ffecb9" stroke-width="2" d="M-21 2l-12 10m5-14-3 16M23 6l9-11m-5 15 6-7M-8-23l11-6"/>
+      <use xlink:href="#shrimp" transform="translate(-12 -11) rotate(20)"/>
+      <use xlink:href="#shrimp" transform="translate(13 10) rotate(137) scale(1.08)"/>
+      <use xlink:href="#mint" transform="translate(10 -16) rotate(11) scale(.86)"/>
+      <use xlink:href="#lime" transform="translate(-21 24) rotate(19) scale(.9)"/>
+      <g fill="#fee1a7"><ellipse cx="-3" cy="10" rx="3.1" ry="2"/><circle cx="1" cy="15" r="1.8"/><circle cx="18" cy="-5" r="2"/><circle cx="10" cy="-3" r="1.5"/><circle cx="-15" cy="6" r="2"/></g>
+    </g>
+    <path d="M108 15 77 92M115 17 82 94" stroke="#60331e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M108 15l-6 15M115 17l-6 15" stroke="#d84228" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="green-curry" transform="translate(0 120)">
+    <path fill="#ffcfad" d="M0 0H120V120H0Z"/>
+    <use xlink:href="#plate" transform="translate(49 49) scale(.9)"/>
+    <g transform="translate(49 49)">
+      <circle r="33" fill="#537627"/><circle cy="2" r="31.5" fill="#9fb438"/>
+      <path fill="#c3cc60" d="M-29-8Q-8-21-10-5T23-10Q33-6 25 12Q16 4 1 14T-27 12Q-16 4-29-8"/>
+      <path fill="none" stroke="#f5db82" stroke-width="2" stroke-linecap="round" d="M-26-12Q-21-22-12-23M8-20Q29-23 26 2M-26 5Q-25 23-7 24"/>
+      <g id="chicken">
+        <path fill="#ad692e" d="M-10-4 3-6Q10-5 9 3L4 7-10 3Z"/>
+        <path fill="#ebac62" d="M-11-6 3-7Q10-6 9 1L4 5-10 2Z"/>
+        <path fill="#ffdc97" d="M-11-6 2-7 7-3-1 1-10-1Z"/>
+        <path d="M-7-2-4-5M-2-2 1-5" stroke="#d28c4f" stroke-width="1.4"/>
+      </g>
+      <use xlink:href="#chicken" transform="translate(-17 -9) rotate(31)"/>
+      <use xlink:href="#chicken" transform="translate(-4 13) rotate(-33)"/>
+      <use xlink:href="#chicken" transform="translate(19 -7) rotate(65) scale(.9)"/>
+      <g fill="#43732f" stroke="#d8da69" stroke-width="1"><circle cx="-21" cy="9" r="6"/><circle cx="10" cy="14" r="5"/><circle cx="-3" cy="-21" r="4"/></g>
+      <g fill="#e0ee83"><circle cx="-23" cy="7" r="1.8"/><circle cx="8" cy="12" r="1.4"/><circle cx="-4" cy="-22" r="1.2"/></g>
+      <use xlink:href="#mint" transform="translate(-2 -5) rotate(31)"/>
+      <use xlink:href="#chili" transform="translate(3 5) rotate(-39) scale(1.2)"/>
+      <use xlink:href="#chili" transform="translate(-14 20) rotate(12) scale(.7)"/>
+    </g>
+    <use xlink:href="#plate" transform="translate(84 82) scale(.62)"/>
+    <use xlink:href="#rice" transform="translate(84 82) rotate(-22) scale(1.23)"/>
+    <use xlink:href="#mint" transform="translate(84 81) rotate(8) scale(.55)"/>
+    <use xlink:href="#herb" transform="translate(86 34) rotate(-22) scale(1.3)"/>
+    <use xlink:href="#herb" transform="translate(87 33) rotate(55)"/>
+  </g>
+  <g id="tom-yum" transform="translate(0 240)">
+    <path fill="#d5e7ce" d="M0 0H120V120H0Z"/>
+    <use xlink:href="#plate" transform="translate(60 59) scale(1.04)"/>
+    <g transform="translate(60 59)">
+      <circle r="40" fill="#bf3818"/><circle cy="1" r="38.5" fill="#fb6423"/>
+      <path fill="#ff983c" d="M-32-1Q-7-12-16-29Q-2-36 13-30Q8-16 26-14Q41 5 18 21Q13 6-5 14T-32-1"/>
+      <path stroke="#ffd079" fill="none" stroke-width="2.5" stroke-linecap="round" d="M-33-11Q-30-23-20-26M9-25Q34-26 31 0M-28 19Q-8 40 16 26"/>
+      <g id="mushroom">
+        <path fill="#7a3a21" d="M-10-1C-10-14 11-13 10-1L4 1V7Q0 10-4 7V1Z"/>
+        <path fill="#ffdfa0" d="M-9-3Q0-16 9-3Q1-7 2 0L3 6H-3L-2 1Q0-6-9-3"/>
+      </g>
+      <use xlink:href="#mushroom" transform="translate(-4 -23) rotate(33)"/>
+      <use xlink:href="#mushroom" transform="translate(5 24) rotate(-111)"/>
+      <path stroke="#f8e18e" stroke-linecap="round" stroke-width="4" d="M-23-17l13 21M18-25 5 0M22 16 9 22"/>
+      <use xlink:href="#shrimp" transform="translate(-19 5) rotate(35) scale(1.15)"/>
+      <use xlink:href="#shrimp" transform="translate(18 -3) rotate(161) scale(1.2)"/>
+      <use xlink:href="#mint" transform="translate(0 0) rotate(-13) scale(.95)"/>
+      <use xlink:href="#herb" transform="translate(-25 -9) rotate(-40) scale(.82)"/>
+      <use xlink:href="#chili" transform="translate(-5 15) rotate(-30)"/>
+      <use xlink:href="#lime" transform="translate(28 -25) rotate(6) scale(.86)"/>
+      <circle cx="28" cy="14" r="3" fill="#ffe295"/><circle cx="-12" cy="22" r="2" fill="#ffd79a"/>
+      <circle cx="-14" cy="-9" r="3" fill="#cb3019"/><circle cx="14" cy="15" r="3" fill="#cb3019"/>
+    </g>
+  </g>
+
+  <g id="mango-rice" transform="translate(0 360)">
+    <path fill="#f7dfbf" d="M0 0H120V120H0Z"/>
+    <g transform="translate(60 59) rotate(-24)">
+      <ellipse cx="2" cy="7" rx="53" ry="38" fill="#774826" opacity=".2"/>
+      <ellipse cy="3" rx="53" ry="38" fill="#266454"/>
+      <ellipse rx="53" ry="38" fill="#fff8e9"/>
+      <ellipse rx="48" ry="33" fill="#57a69a"/>
+      <path d="M-43 0Q-18-34 8-24T48 1Q17 37-13 23Q-40 15-43 0" fill="#28754c"/>
+      <path fill="none" stroke="#86b45c" stroke-width="1.4" d="M-45 2 46-1M-27 1l13-22M-27 1l14 19M-14 1 2-22M-13 1 4 24M2 1 16-19M3 1 20 21M18 0 31-12M18 0 32 13"/>
+      <use xlink:href="#rice" transform="translate(21 -1) rotate(38) scale(1.12 1.2)"/>
+      <path d="M10-7Q16-19 23-9T33-6M14 6Q21-2 27 5" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g stroke="#c89022" stroke-linecap="round" stroke-width="1.8">
+        <path d="M17-4l-1 2M21-8l2 2M26-2l-1 2M21 1l2 1M16 5l2 1M27 6l-1 2"/>
+      </g>
+      <g id="slice">
+        <path fill="#da6911" d="M-18 6Q-18-9 5-9Q14-8 18-3Q5 10-18 6"/>
+        <path fill="#ffb511" d="M-18 2Q-15-13 6-12L18-6Q6 6-18 2"/>
+        <path fill="#ffe04f" d="M-18 2Q-16-10 6-12L12-9Q-6-7-18 2"/>
+        <path d="M-12-4Q-9-7 1-9" stroke="#fff3a2" fill="none" stroke-linecap="round"/>
+      </g>
+      <use xlink:href="#slice" transform="translate(-23 -7) rotate(-8)"/>
+      <use xlink:href="#slice" transform="translate(-18 1) rotate(-14)"/>
+      <use xlink:href="#slice" transform="translate(-13 9) rotate(-18)"/>
+      <use xlink:href="#slice" transform="translate(-8 17) rotate(-22) scale(.9)"/>
+      <use xlink:href="#mint" transform="translate(1 -14) rotate(-13) scale(.88)"/>
+    </g>
+  </g>
+
+  <g id="thai-tea" transform="translate(0 480)">
+    <path fill="#ffceb0" d="M0 0H120V120H0Z"/>
+    <g transform="translate(59 0)">
+      <use xlink:href="#glass"/>
+      <path d="M-25 31H25L19 94Q16 102-19 95Z" fill="url(#tea)"/>
+      <path d="M-25 35Q-17 36-15 48T-6 58Q-2 51 3 42T7 53T16 64Q15 54 23 51L25 34Z" fill="#ffba52" opacity=".9"/>
+      <path d="M-20 42Q-6 44-7 52Q-6 74 3 55Q3 42 10 54T22 61" fill="none" stroke="#ffdf8b" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cy="31" rx="25.5" ry="6.4" fill="#96361a"/>
+      <path d="M6 32 16 6 34 6" fill="none" stroke="#a9311d" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M5 31 15 5 34 5" fill="none" stroke="#ff784b" stroke-width="2" stroke-linejoin="round"/>
+      <use xlink:href="#ice" transform="translate(-10 30) rotate(-18)"/>
+      <use xlink:href="#ice" transform="translate(15 33) rotate(15) scale(.88 .72)"/>
+      <use xlink:href="#ice" transform="translate(1 36) rotate(33) scale(.9)"/>
+      <use xlink:href="#ice" transform="translate(-10 66) rotate(-22) scale(.85)"/>
+      <path d="M-20 75Q-4 88 0 74T20 77L19 94Q0 101-19 95Z" fill="#fdd279" opacity=".55"/>
+      <use xlink:href="#shine"/>
+    </g>
+    <g transform="translate(25 91) rotate(18)">
+      <path d="M0-11 2-4 9-7 5-1 12 2 4 3 6 11 0 5-5 11-4 3-12 2-5-1-9-7-2-4Z" fill="#85391e"/>
+      <circle r="3" fill="#d98531"/>
+    </g>
+  </g>
+
+  <g id="lime-soda" transform="translate(0 600)">
+    <path fill="#d0e8d6" d="M0 0H120V120H0Z"/>
+    <g transform="translate(56 0)">
+      <use xlink:href="#glass"/>
+      <path d="M-25 32H25L19 94Q2 101-19 94Z" fill="url(#soda)"/>
+      <ellipse cy="32" rx="25" ry="6" fill="#acd467"/>
+      <use xlink:href="#lime" transform="translate(-9 51) rotate(22) scale(.86)"/>
+      <use xlink:href="#lime" transform="translate(6 80) rotate(-12) scale(.96)"/>
+      <path d="M12 68-13 9" stroke="#22775f" stroke-width="5.5"/>
+      <path d="M12 68-13 9" stroke="#e9ffe1" stroke-dasharray="6 6" stroke-width="5.5"/>
+      <path d="M-25 34 25 34 20 84Q-3 91-20 79Z" fill="#f9ffd3" opacity=".38"/>
+      <use xlink:href="#herb" transform="translate(-11 83) rotate(-50) scale(.9)"/>
+      <use xlink:href="#herb" transform="translate(4 59) rotate(35) scale(.95)"/>
+      <use xlink:href="#ice" transform="translate(-12 33) rotate(8) scale(.82)"/>
+      <use xlink:href="#ice" transform="translate(4 34) rotate(-15)"/>
+      <use xlink:href="#ice" transform="translate(9 48) rotate(24) scale(.78)"/>
+      <use xlink:href="#ice" transform="translate(-4 60) rotate(30) scale(.88)"/>
+      <g fill="#fff"><circle cx="16" cy="63" r="2"/><circle cx="12" cy="67" r="1"/><circle cx="0" cy="77" r="2"/><circle cx="-6" cy="84" r="1.7"/><circle cx="-5" cy="72" r="1"/><circle cx="-12" cy="59" r="1.7"/></g>
+      <use xlink:href="#shine"/>
+      <use xlink:href="#lime" transform="translate(24 28) rotate(18) scale(1.04)"/>
+      <use xlink:href="#mint" transform="translate(2 30) rotate(-25) scale(1.12)"/>
+    </g>
+    <use xlink:href="#lime" transform="translate(89 94) rotate(9) scale(.9 .68)"/>
+    <use xlink:href="#herb" transform="translate(93 89) rotate(-26)"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ecd6ad"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+ <linearGradient id="leaf" x2=".65" y2="1"><stop stop-color="#46776a"/><stop offset="1" stop-color="#17463e"/></linearGradient>
+ <linearGradient id="a" x1=".15" x2=".58" y2=".93"><stop stop-color="#819991"/><stop offset="1" stop-color="#204740"/></linearGradient>
+ <linearGradient id="b" x1=".1" y1=".4" x2=".81" y2=".72"><stop stop-color="#bfab94"/><stop offset="1" stop-color="#806359"/></linearGradient>
+ <path id="petal" d="M0 0Q-28-19-8-35Q16-46 11-18Q7-5 0 0" fill="#fffcdf"/>
+</defs>
+<path d="M0 0h340v380H0z" fill="url(#bg)"/>
+<circle cx="140" cy="153" r="92" fill="#ee955a"/>
+<path d="M0 206Q105 188 221 136Q265 121 340 127V380H0" fill="#b6c7a4"/>
+<path d="M0 182Q120 229 340 210V380H0" fill="#789a80"/>
+<path d="M0 262Q72 288 340 238V380H0" fill="#3f7163"/>
+<path fill="url(#leaf)" d="M342 16Q219 1 117 86Q207 39 274 42Q167 65 134 118Q192 88 230 78Q151 134 157 175Q192 125 269 88Q198 139 204 185Q239 125 297 102Q247 156 252 203Q286 149 346 113Z"/>
+<path fill="#16483f" d="M-1 102Q79 144 80 219Q48 183 21 181Q82 215 87 265Q69 236 2 216Z"/>
+<g fill="none" stroke="#e7e3bd" stroke-width="3" opacity=".48">
+<path d="M0 300h55m199-11h86m-75 59h75M0 324h73m15 23h109"/><ellipse cx="163" cy="313" rx="138" ry="21"/></g>
+<ellipse cx="166" cy="306" rx="116" ry="18" fill="#0d392f"/>
+<path d="M60 282Q59 248 184 246Q288 242 268 290Q251 314 152 308Q48 311 60 282" fill="url(#a)"/>
+<path d="M95 233Q115 191 201 199Q271 212 225 249Q190 265 128 254Q84 249 95 233" fill="url(#b)"/>
+<path d="M132 193Q142 160 197 151Q231 155 214 193Q200 208 157 205Q128 204 132 193" fill="url(#a)"/>
+<g transform="translate(254 290) rotate(14)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="9" fill="#f4c65d"/></g>
+</svg>
