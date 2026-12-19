@@ -85,6 +85,7 @@ function translate(){
  const words=lang.value==='th'?th:en;
  for(const [key,text] of Object.entries(words))$(key).textContent=text;
  document.title=words.title+' · Tripsih TV';
+ $('home').setAttribute('href','/?lang='+lang.value);
  for(const id of ['qr','spa'])$(id).setAttribute('href',$(id).pathname+'?lang='+lang.value);
 }
 lang.onchange=()=>{updateAddress();translate()};
