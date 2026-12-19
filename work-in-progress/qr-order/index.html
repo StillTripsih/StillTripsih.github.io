@@ -14,7 +14,14 @@
 'use strict';
 const $=id=>document.getElementById(id),stage=$('stage'),notice=$('notice'),lang=$('lang');
 const requested=new URLSearchParams(location.search).get('lang');
-lang.value=['en','th'].includes(requested)?requested:(navigator.language.startsWith('th')?'th':'en');
+lang.value=requested===null ? (navigator.language.startsWith('th')?'th':'en') : (requested==='th'?'th':'en');
+function updateAddress(openTable=false){
+ if(location.protocol==='file:')return;
+ const url=new URL(location.href);
+ url.searchParams.set('lang',lang.value);
+ if(openTable)url.searchParams.set('table','7');
+ history.replaceState(history.state,'',url);
+}
 const t=(en,th)=>lang.value==='th'?th:en;
 const button=(id,name,cls='primary',disabled=false)=>'<button id="'+id+'" class="'+cls+'" '+(disabled?'disabled':'')+'>'+name+'</button>';
 function paint(html,focus=true){
@@ -30,7 +37,7 @@ function paint(html,focus=true){
  if(focus){const h=stage.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
  else if(key&&key!=='lang'){$(key)?.focus({preventScroll:true});scrollTo(0,y)}
 }
-lang.onchange=()=>{notice.textContent='';render(false)};
+lang.onchange=()=>{updateAddress();notice.textContent='';render(false)};
 const again=()=>button('reset',t('Reset demo','เริ่มเดโมใหม่'),'secondary');
 const payment=()=>'<p class="lead">'+t('Pay at the venue. No money is taken in this demo. Reloading resets it.','ชำระที่ร้าน เดโมนี้ไม่เรียกเก็บเงิน รีเฟรชเพื่อล้างข้อมูลในแท็บนี้')+'</p>';
 const title=()=>t('Mali · Table 7','มะลิ · โต๊ะ 7');
@@ -64,8 +71,9 @@ function render(focus=true){
  }
  if(page==='ticket'){
   const steps=t(['Sent · awaiting acceptance','Accepted','Ready','Served'],['ส่งแล้ว · รอพนักงานรับรายการ','พนักงานรับรายการแล้ว','พร้อมเสิร์ฟ','เสิร์ฟแล้ว']);
+  steps[0]=order.state>0?t('Sent','ส่งแล้ว'):staff?t('New','ใหม่'):steps[0];
   const acts=t(['Accept order','Mark ready','Mark served'],['รับรายการ','พร้อมเสิร์ฟ','เสิร์ฟแล้ว']);
-  html='<span class="kicker">'+(staff?t('Staff','พนักงาน'):t('Guest','ลูกค้า'))+' · '+table+'</span><h1>'+t('Order #071','รายการ #071')+'</h1><ol class="progress" aria-label="'+t('Order status','สถานะรายการ')+'">'+steps.map((s,i)=>'<li '+(i<=order.state?'data-done':'')+' '+(i===order.state?'aria-current="step"':'')+'>'+(staff&&!i?t('New','ใหม่'):s)+'</li>').join('')+'</ol>'+lines()+payment()+'<div class="actions">'+(staff?(order.state<3?button('advance',acts[order.state]):'')+button('guest',t('Guest view','มุมมองลูกค้า'),'secondary'):button('staff',t('Staff view','มุมมองพนักงาน')))+again()+'</div>';
+  html='<span class="kicker">'+(staff?t('Staff','พนักงาน'):t('Guest','ลูกค้า'))+' · '+table+'</span><h1>'+t('Order #071','รายการ #071')+'</h1><ol class="progress" aria-label="'+t('Order status','สถานะรายการ')+'">'+steps.map((s,i)=>'<li '+(i<=order.state?'data-done':'')+' '+(i===order.state?'aria-current="step"':'')+'>'+s+'</li>').join('')+'</ol>'+lines()+payment()+'<div class="actions">'+(staff?(order.state<3?button('advance',acts[order.state]):'')+button('guest',t('Guest view','มุมมองลูกค้า'),'secondary'):button('staff',t('Staff view','มุมมองพนักงาน')))+again()+'</div>';
   notice.textContent=staff&&!order.state?t('New order','รายการใหม่'):steps[order.state]
  }
  paint(html,focus);
@@ -84,7 +92,7 @@ stage.onclick=e=>{
  }
  switch(b.id){
   case 'open-menu':
-   if(location.protocol!=='file:')history.replaceState(null,'','?table=7&lang='+lang.value);
+   updateAddress(true);
    page='menu';break;
   case 'menu':page='menu';break;
   case 'cart':if(count())page='cart';break;

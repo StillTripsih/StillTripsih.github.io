@@ -8,6 +8,8 @@ export function t(key) { return dictionaries[language]?.[key] ?? dictionaries.en
 function applyLanguage() {
   language = resolveLanguage(preference, browserLanguages());
   document.documentElement.lang = language;
+  const work = document.querySelector('[data-work-link]');
+  if (work) work.href = '/work-in-progress/?lang=' + (language === 'th' ? 'th' : 'en');
   for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.getAttribute('data-i18n'));
   for (const attribute of ['aria-label','content']) {
     for (const node of document.querySelectorAll(`[data-i18n-${attribute}]`)) node.setAttribute(attribute, t(node.getAttribute(`data-i18n-${attribute}`)));

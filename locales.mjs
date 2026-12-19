@@ -1,6 +1,7 @@
 export const LANGUAGE_KEY = 'tripsih-tv.language.v1';
 export const languageNames = { en: 'English', de: 'Deutsch', uk: 'Українська', th: 'ไทย' };
 const rows = {
+  workLink: ['In progress · Try demos', 'In Arbeit · Demos testen', 'У розробці · Спробувати', 'กำลังพัฒนา · ลองใช้เดโม'],
   pageTitle: ['Tripsih TV — thoughtfully made apps', 'Tripsih TV — durchdachte Apps', 'Tripsih TV — продумані застосунки', 'Tripsih TV — แอปที่ใส่ใจทุกรายละเอียด'],
   pageDescription: ['Independent web apps for everyday life. Free radio, WIMM, RedLine and the SAAN restaurant demo. All your app links in one place.', 'Unabhängige Web-Apps für den Alltag. Kostenloses Radio, WIMM, RedLine und die Restaurant-Demo SAAN. Alle Apps an einem Ort.', 'Незалежні вебзастосунки для щоденних справ. Безкоштовне радіо, WIMM, RedLine і ресторанне демо SAAN. Усі посилання в одному місці.', 'เว็บแอปอิสระสำหรับชีวิตประจำวัน วิทยุฟรี WIMM, RedLine และเดโมร้านอาหาร SAAN รวมลิงก์แอปไว้ในที่เดียว'],
   skip: ['Skip to apps', 'Zu den Apps', 'Перейти до застосунків', 'ข้ามไปที่แอป'],

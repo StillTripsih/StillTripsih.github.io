@@ -54,7 +54,7 @@ body{--card:#1b191f}
 <div class="cards">
 <a class="case" id="qr" href="/work-in-progress/qr-order/">
  <div class="cover" aria-hidden="true"><div class="food"></div><div class="food fruit"></div></div>
- <div class="copy"><h2 id="cafe">QR ordering</h2><p id="food">Order from table 7, then switch to the bistro’s staff view and accept the order.</p><b><span id="order">Open menu</span> <span aria-hidden="true">→</span></b></div>
+ <div class="copy"><h2 id="cafe">QR ordering</h2><p id="food">Order from table 7, then switch to the bistro’s staff view and accept the order.</p><b><span id="order">Try QR ordering</span> <span aria-hidden="true">→</span></b></div>
 </a>
 <a class="case" id="spa" href="/work-in-progress/massage-booking/">
  <div class="cover sanctuary"><img src="massage-booking/ritual.svg" alt=""></div>
@@ -66,10 +66,16 @@ body{--card:#1b191f}
 'use strict';
 const $=id=>document.getElementById(id);
 const lang=$('lang'), requested=new URLSearchParams(location.search).get('lang');
-lang.value=['en','th'].includes(requested)?requested:(navigator.language.startsWith('th')?'th':'en');
+lang.value=requested===null ? (navigator.language.startsWith('th')?'th':'en') : (requested==='th'?'th':'en');
+function updateAddress(){
+ if(location.protocol==='file:')return;
+ const url=new URL(location.href);
+ url.searchParams.set('lang',lang.value);
+ history.replaceState(history.state,'',url);
+}
 const th={
  home:'หน้าหลัก',title:'กำลังพัฒนา',demo:'เดโม',note:'ไม่มีการสั่งอาหาร การจอง หรือการชำระเงินจริง',
- cafe:'สั่งอาหารผ่าน QR',food:'ลองสั่งอาหารที่โต๊ะ 7 แล้วสลับไปที่มุมมองพนักงานเพื่อรับรายการ',order:'เปิดเมนู',
+ cafe:'สั่งอาหารผ่าน QR',food:'ลองสั่งอาหารที่โต๊ะ 7 แล้วสลับไปที่มุมมองพนักงานเพื่อรับรายการ',order:'ลองสั่งผ่าน QR',
  salon:'จองเวลานวด',booking:'เลือกบริการและเวลา แล้วลองยืนยันคำขอในปฏิทินพนักงาน',book:'เลือกบริการ',
  reset:'ไม่ต้องกรอกข้อมูลส่วนตัว รีเฟรชหน้าเพื่อเริ่มเดโมใหม่'
 };
@@ -81,6 +87,7 @@ function translate(){
  document.title=words.title+' · Tripsih TV';
  for(const id of ['qr','spa'])$(id).setAttribute('href',$(id).pathname+'?lang='+lang.value);
 }
-lang.onchange=translate;translate();
+lang.onchange=()=>{updateAddress();translate()};
+translate();
 </script>
 </body></html>
