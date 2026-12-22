@@ -45,9 +45,9 @@ function appendBill(card,t){
  const b=el('button',t.billRequested?'View demo bill / ดูใบเสร็จตัวอย่าง':'Request demo bill / ขอใบเสร็จตัวอย่าง','quiet demo-request')
  b.onclick=async()=>{b.disabled=true;try{await call('bill',{id:t.id});last='';await refresh()}catch(e){note(e.message);b.disabled=false}};card.append(b)
  if(!t.billRequested)return
- const panel=el('section','','demo-bill');panel.append(el('h3','Sample receipt / ใบเสร็จตัวอย่าง'))
+ const panel=el('section','','demo-bill');panel.append(el('h3','Sample bill — unpaid / บิลตัวอย่าง — ยังไม่ชำระเงิน'))
  for(const m of t.items){const row=el('div','','item');row.append(el('span','1 × '+m.name),el('strong','฿'+m.price));panel.append(row)}
- panel.append(el('strong','Total / รวม: ฿'+amount),el('h3','Pay by QR (DEMO) / ชำระด้วย QR (ตัวอย่าง)'))
+ panel.append(el('strong','Total for this order only / ยอดรวมเฉพาะออเดอร์นี้: ฿'+amount),el('h3','QR for this order only (DEMO) / QR เฉพาะออเดอร์นี้ (ตัวอย่าง)'))
  const code=el('div','','demo-code');code.innerHTML=qrSvg(payload);panel.append(code,el('p','DEMO ONLY - NO MONEY TRANSFER / ตัวอย่างเท่านั้น','demo-warning'),el('p',payload,'demo-payload'));card.append(panel)
 }
 async function refresh(){
@@ -55,7 +55,7 @@ async function refresh(){
  try{const out=await call("list");note("Live • demo only");const key=JSON.stringify(out.tickets);
  if(key===last)return;last=key;tickets.replaceChildren();
  if(!out.tickets.length)tickets.append(el("p","No test orders yet."));
- for(const t of out.tickets){const card=el("article");card.append(el("h2","Order "+t.id.slice(-5).toUpperCase()));
+ for(const t of out.tickets){const card=el("article");card.append(el("h2","Order "+t.id.slice(-8).toUpperCase()));
  for(const [i,m] of t.items.entries()){const row=el("div","","item");row.append(el("span",m.name+" · ฿"+m.price),el("strong",steps[m.state],"state s"+m.state));
  if(role==="kitchen"&&m.state<2){const n=el("button",m.state===0?"Start cooking":"Mark ready","quiet");n.onclick=async()=>{n.disabled=true;try{await call("state",{id:t.id,i,from:m.state,to:m.state+1});await refresh()}catch(e){note(e.message);n.disabled=false}};row.append(n)}
  card.append(row)}appendBill(card,t);tickets.append(card)}

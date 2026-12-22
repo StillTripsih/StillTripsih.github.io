@@ -70,8 +70,8 @@ function controls(i){
  const plus='<button id="plus'+i+'" data-add="'+i+'" class="plus" aria-label="'+t('Add one ','เพิ่มหนึ่งที่ ')+name+'" '+(n>=20?'disabled':'')+'>+</button>';
  return n?'<span class="step"><button id="minus'+i+'" data-minus="'+i+'" aria-label="'+t('Remove one ','ลดหนึ่งที่ ')+name+'">−</button><span>'+n+'</span>'+plus+'</span>':plus
 }
-function lines(edit=false){
- return '<div class="card">'+cart.map((n,i)=>n?'<div class="line"><div><strong>'+t(...rows[i])+'</strong><span class="muted">'+n+' × '+rows[i][4]+' ฿</span></div>'+(edit?controls(i):'<b class="price">'+n*rows[i][4]+' ฿</b>')+'</div>':'').join('')+'<div class="line"><strong>'+t('Total','รวม')+'</strong><b>'+total()+' ฿</b></div></div>'
+function lines(edit=false,receipt=false){
+ return '<div class="card">'+cart.map((n,i)=>n?'<div class="line"><div><strong>'+t(...rows[i])+'</strong><span class="muted">'+n+' × '+rows[i][4]+' ฿</span></div>'+(edit?controls(i):'<b class="price">'+n*rows[i][4]+' ฿</b>')+'</div>':'').join('')+'<div class="line"><strong>'+t(receipt?'Total for this order only':'Total',receipt?'ยอดรวมเฉพาะออเดอร์นี้':'รวม')+'</strong><b>'+total()+' ฿</b></div></div>'
 }
 function qrSvg(text){
  const bytes=[...new TextEncoder().encode(text)];if(bytes.length>106)return '';
@@ -94,7 +94,7 @@ function qrSvg(text){
 function sampleBill(){
  if(staff)return order.bill?'<p class="bill-requested">'+t('Demo bill requested · No real payment','ขอใบเสร็จตัวอย่าง · ไม่มีการชำระเงินจริง')+'</p>':''
  const payload='DEMO ONLY - NO MONEY TRANSFER - THB '+total()+' - MALI ORDER 071'
- return '<div class="actions">'+button('bill-request',t(order.bill?'View demo bill':'Request demo bill',order.bill?'ดูใบเสร็จตัวอย่าง':'ขอใบเสร็จตัวอย่าง'),'secondary')+'</div>'+(order.bill?'<section class="demo-bill"><h3>'+t('Sample receipt','ใบเสร็จตัวอย่าง')+'</h3>'+lines()+'<h3>'+t('Pay by QR (DEMO)','ชำระด้วย QR (ตัวอย่าง)')+'</h3><div class="demo-code">'+qrSvg(payload)+'</div><p class="demo-warning">'+t('DEMO ONLY - NO MONEY TRANSFER','ตัวอย่างเท่านั้น · ไม่โอนเงินจริง')+'</p><p class="demo-payload">'+payload+'</p></section>':'')
+ return '<div class="actions">'+button('bill-request',t(order.bill?'View demo bill':'Request demo bill',order.bill?'ดูใบเสร็จตัวอย่าง':'ขอใบเสร็จตัวอย่าง'),'secondary')+'</div>'+(order.bill?'<section class="demo-bill"><h3>'+t('Sample bill — unpaid','บิลตัวอย่าง — ยังไม่ชำระเงิน')+'</h3>'+lines(false,true)+'<h3>'+t('QR for this order only (DEMO)','QR เฉพาะออเดอร์นี้ (ตัวอย่าง)')+'</h3><div class="demo-code">'+qrSvg(payload)+'</div><p class="demo-warning">'+t('DEMO ONLY - NO MONEY TRANSFER','ตัวอย่างเท่านั้น · ไม่โอนเงินจริง')+'</p><p class="demo-payload">'+payload+'</p></section>':'')
 }
 function render(focus=true){
  let html='',table=t('Table 7','โต๊ะ 7');
