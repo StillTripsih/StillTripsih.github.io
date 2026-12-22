@@ -3,42 +3,119 @@ const $=s=>document.getElementById(s),dialog=$('editor')
 const staff=/\/kitchen\/(index\.html)?$/.test(location.pathname)
 const base=new URL(staff?'../':'./',location.href).href, api='https://mali-live-demo-backend.tripsih.chatgpt.site/api'
 const params=new URLSearchParams(location.hash.split('?')[1]||'')
-const room=params.get('s'),token=params.get('key'),guest=params.get('guest')
 const valid=x=>/^[a-f0-9]{32}$/.test(x||'')
-const paired=valid(room)&&valid(token)&&(!staff||valid(guest))
-const suffix=paired?'?s='+room+'&key='+token+(staff?'&guest='+guest:''):''
-const invite=()=>base+'#home?s='+room+'&key='+guest
-const key='mali-abc-v7-'+(staff?'k':'g')+'-'+room
 let data={cart:[],orders:[]},pending='',last='',rev=0,expires=0,expired=false
 const notes=()=>t(['No note','On the side','Serve first','Serve together'],['ไม่ระบุ','แยกใส่ถ้วย','เสิร์ฟก่อน','เสิร์ฟพร้อมกัน'])
 const noteText=n=>n?notes()[n]:''
+const ownerSlot='mali.abc.owner.v72', suffix=location.hash.includes('?')?'?'+location.hash.split('?')[1]:''
+const invited=!!suffix
+const compact=x=>btoa(String.fromCharCode(...x.match(/../g).map(h=>parseInt(h,16)))).replaceAll('+','-').replaceAll('/','_').slice(0,22)
+function decodeKey(x){
+ if(valid(x))return x
+ if(!/^[\w-]{22}$/.test(x||''))return ''
+ return Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')+'=='),c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('')
+}
+let room=decodeKey(params.get('s')),token=decodeKey(params.get('key')),guest=staff?'':token,kitchenKey=staff?token:''
+let confirmed=false,offline=false,connecting=false,seen=new Set(),toastTimer
+let key='mali-abc-v7-'+(staff?'k':'g')+'-'+(room||'draft')
+const pairURL=k=>'?s='+compact(room)+'&key='+compact(k)
+const invite=()=>base+'#home'+pairURL(guest)
+const kitchenURL=()=>base+'kitchen/#A/kitchen'+pairURL(kitchenKey)
+function loadOwner(){
+ try{const p=JSON.parse(localStorage.getItem(ownerSlot))
+ if(p?.expires>Date.now()&&[p.s,p.k,p.g].every(valid))return p}catch{}
+}
+function setOwner(p){
+ room=p.s;guest=p.g;kitchenKey=p.k;token=staff?p.k:p.g;expires=p.expires
+ key='mali-abc-v7-'+(staff?'k':'g')+'-'+room
+}
+async function createOwner(){
+ const p=loadOwner()||await call('create')
+ if(![p.s,p.g,p.k].every(valid))throw Error()
+ setOwner(p)
+ try{localStorage.setItem(ownerSlot,JSON.stringify(p))}catch{}
+ if(data.cart.length)save();else read()
+}
+async function connect(){
+ if(connecting||expired||locked)return
+ connecting=true
+ try{
+ if(!invited&&!room){
+ if(navigator.locks)await navigator.locks.request(ownerSlot,createOwner)
+ else await createOwner()
+ }
+ if(!valid(room)||!valid(token))throw {code:401}
+ applyList(await list(),true);notice()
+ }catch(e){problem(e)}
+ finally{connecting=false}
+}
+function problem(e){
+ if([401,403].includes(e.code)){expired=true;confirmed=false;notice();render();return}
+ if(e.code===429){notice(t('Demo limit reached. Try later.','ถึงขีดจำกัดแล้ว โปรดลองภายหลัง'),true)}
+ else if(e.code===409){notice(t('Another cook updated this order. Review the latest version.','มีการอัปเดตแล้ว โปรดตรวจสอบรายการล่าสุด'),true);return}
+ else notice()
+ offline=true;confirmed=false;render()
+}
+const list=()=>call('list8',{staff})
+function connection(){
+ if(expired)return `<div class="sync">${invited?t('Invitation expired or invalid. Ask the host for a new link.','ลิงก์หมดอายุหรือไม่ถูกต้อง โปรดขอลิงก์ใหม่'):t('Demo ended.','หมดเวลาเดโมแล้ว')}${invited?'':' <button class="pill" id="renew">'+t('New session','เริ่มใหม่')+'</button>'}</div>`
+ if(confirmed)return ''
+ return `<div class="sync">${offline?t('Connection lost. Sending paused. Check order status after reconnecting.','ขาดการเชื่อมต่อ หยุดส่งชั่วคราว ตรวจสอบสถานะเมื่อเชื่อมต่อใหม่'):t('Connecting · Browse while we connect','กำลังเชื่อมต่อ เลือกชมเมนูได้')}${offline?' <button class="pill" id="retry">'+t('Retry','ลองอีกครั้ง')+'</button>':''}</div>`
+}
+function alertOrders(orders){
+ if(!staff)return
+ const fresh=orders.filter(o=>!o.s&&!seen.has(o.id))
+ for(const o of orders)seen.add(o.id)
+ try{sessionStorage.setItem(key+'seen',JSON.stringify([...seen]))}catch{}
+ if(!fresh.length)return
+ const x=$('toast')
+ x.textContent=t('New order ','ออเดอร์ใหม่ ')+fresh.map(o=>'#'+o.n).join(', ')+' · '+table()
+ x.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.hidden=true,5500)
+}
+function sharing(){
+ if(!confirmed)return ''
+ const until=new Date(expires).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
+ const copy='<button id="copyGuest" class="plain">'+t('Copy guest link','คัดลอกลิงก์ลูกค้า')+'</button>'
+ const fallback='<input id="fallback" readonly hidden aria-label="Copy link">'
+ if(staff)return `<section class="staffShare"><div>${copy}<small>${t('Until','ถึง')} ${until}</small></div><div><button id="copyStaff" class="plain">${t('Copy kitchen link','คัดลอกลิงก์ครัว')}</button><small>${t('Share with staff only','สำหรับพนักงานเท่านั้น')}</small></div>${fallback}</section>`
+ return `<section class="handoff panel"><div><div class="over">MALI · ${table()} · ${until}</div><h2>${t('Guest menu','เมนูลูกค้า')}</h2><p>${t('Scan / choose a design / order','สแกน / เลือกแบบ / สั่งอาหาร')}</p><div class="shareActions">${copy}${invited?'':'<a class="pill" id="openKitchen" href="'+kitchenURL()+'">'+t('Open kitchen','เปิดครัว')+'</a>'}</div>${fallback}</div><div id="guestQR" role="img" aria-label="${t('Scan to join as a guest','สแกนเพื่อเข้าร่วมเป็นลูกค้า')}">${qrSvg(invite())}</div></section>`
+}
+async function copyLink(b){
+ if(!confirmed)return
+ const s=b.id==='copyGuest'?invite():staff?kitchenURL():''
+ if(!s)return
+ try{await navigator.clipboard.writeText(s);let x=b.textContent;b.textContent=t('Copied ✓','คัดลอกแล้ว ✓');setTimeout(()=>b.textContent=x,1800)}
+ catch{const el=$('fallback');el.hidden=false;el.value=s;el.focus();el.select();el.setSelectionRange(0,s.length)}
+}
 function read(){try{let x=JSON.parse(sessionStorage.getItem(key)||'null');if(x){data.cart=x.cart;pending=x.pending||''}}catch{}}
 function save(){try{sessionStorage.setItem(key,JSON.stringify({cart:data.cart,pending}))}catch{}}
-read()
+if(!invited){const p=loadOwner();if(p)setOwner(p)}
+if(room)read()
 const notice=(s='',error=false)=>{let x=$('notice');x.textContent=s;x.hidden=!s;x.classList.toggle('bad',error)}
 async function call(action,body={}){
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000)
  try{
  const r=await fetch(api,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:room,key:token,action,...body}),signal:c.signal})
- if(r.status===401)expired=true
  if(!r.ok)throw Object.assign(new Error(),{code:r.status})
  return await r.json()
  }finally{clearTimeout(tm)}
 }
-function problem(e){
- if(expired){render();return}
- notice(e.code===429?t('Demo limit reached. Start another pair.','ถึงขีดจำกัดแล้ว กรุณาเริ่มคู่ใหม่'):e.code===409?t('Ticket changed. Check the current status.','สถานะเปลี่ยน กรุณาตรวจสอบ'):t('Could not sync. Reconnecting… Check the order before retrying.','ซิงค์ไม่ได้ กำลังเชื่อมต่อใหม่ ตรวจสอบรายการก่อนลองอีกครั้ง'),true)
-}
 function applyList(r,force=false){
  const stamp=JSON.stringify(r.tickets)
  expires=r.expires
+ if(staff)guest=r.guest
+ if(!confirmed)force=true
+ confirmed=true;offline=false
  if(!force&&stamp===last)return
  last=stamp
  const orders=r.tickets.map((o,index)=>{
   const a=o.items.map(l=>({i:l.i??[240,220,260,150,90,110].indexOf(l.price),m:l.m||0,note:l.note||0,chef:l.chef||'',phase:l.state}))
   const servedAt=o.items[0].servedAt
-  return {id:o.id,n:70+r.tickets.length-index,a,at:o.created,billRequested:o.billRequested,servedAt,s:servedAt?3:a.every(l=>l.phase===2)?2:a.some(l=>l.phase)?1:0}
+  const {rev:version,acceptedAt}=o.items[0]
+  return {id:o.id,n:70+r.tickets.length-index,a,at:o.created,version,billRequested:o.billRequested,servedAt,s:servedAt?3:a.every(l=>l.phase===2)?2:acceptedAt||a.some(l=>l.phase)?1:0}
  })
+ if(staff&&seen.size===0)try{seen=new Set(JSON.parse(sessionStorage.getItem(key+'seen')||'[]'))}catch{}
+ alertOrders(orders)
  data.orders=orders
  const sent=pending&&orders.some(o=>o.id===pending)
  if(sent){pending='';data.cart=[];save()}
@@ -47,32 +124,25 @@ function applyList(r,force=false){
 }
 let polling=false
 async function poll(){
- if(!paired||locked||expired||polling||document.hidden)return
- const n=rev; polling=true
- try{let r=await call('list');if(n===rev){applyList(r);if($('notice').classList.contains('bad')&&!pending)notice()}}
+ if(locked||expired||polling||document.hidden||connecting||!confirmed)return
+ const n=rev;polling=true
+ try{let r=await list();if(n===rev)applyList(r)}
  catch(e){if(n===rev)problem(e)}
  finally{polling=false}
 }
 async function change(action,body){
- if(locked)return false
+ if(locked||!confirmed)return false
+ const ticket=data.orders.find(x=>x.id===body.id)
+ if(ticket&&staff)body.rev=ticket.version
  locked=true;rev++;notice(t('Syncing…','กำลังซิงค์…'))
  try{
  await call(action,body)
- applyList(await call('list'),true);notice();return true
+ applyList(await list(),true);notice();return true
  }catch(e){
+ if(e.code===409)try{applyList(await list(),true)}catch(problemReading){problem(problemReading);return false}
  if(pending&&[400,403,429].includes(e.code)){pending='';save()}
  problem(e);return false
  }finally{locked=false;render()}
-}
-function start(){
- return `<section class="welcome"><div class="over">Mali Bistro · ${table()} · DEMO</div><h1>${expired?t('Link expired','ลิงก์หมดอายุ'):t('One table, two phones.','หนึ่งโต๊ะ สองโทรศัพท์')}</h1><p>${expired&&!staff?t('Ask the kitchen for a new guest invitation.','ขอลิงก์ใหม่จากครัว'):t('Open the kitchen here. Copy the guest invitation to the other phone for Paper, Rush or Doodle.','เปิดครัวที่นี่ คัดลอกลิงก์ให้ลูกค้าเลือกเมนู กระดาษ ฉับไว หรือลายเส้น')}</p>
- ${expired&&!staff?'':'<button id="start" class="pill">'+t('Start kitchen · 1 hour','เปิดครัว · 1 ชั่วโมง')+'</button>'}</section>`
-}
-function sharing(){
- return `<details class="invite panel" id="pair" ${!status()?'open':''}><summary>${t('Guest invitation','ลิงก์สำหรับลูกค้า')} · ${new Date(expires||Date.now()+3600000).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})}</summary>
- <p>${t('Send only the link below. Keep this kitchen tab open.','ส่งเฉพาะลิงก์ด้านล่าง เปิดแท็บครัวนี้ไว้')}</p>
- <input readonly aria-label="Guest invitation" id="invite" value="${esc(invite())}"><button class="pill" id="copyGuest">${t('Copy guest invitation','คัดลอกลิงก์ลูกค้า')}</button>
- <a href="${base}kitchen/" class="plain" target="_blank" rel="noopener">${t('New pair','เริ่มคู่ใหม่')}</a></details>`
 }
 async function updatePortion(el,assign){
  const uid=el.closest('[data-uid]').dataset.uid
@@ -97,13 +167,13 @@ const link=(path,name,id='',cls='')=>`<a id="${id}" class="${cls}" href="#${v}/$
 const status=()=>data.orders[0]
 const guestPath=()=>status()?'status':'menu'
 function header(){
- return `<header><a class="brand" href="#home" aria-label="Mali · A B C">${flower}MALI</a><div class="utils">${v&&!staff?'<a href="#home" id="styles">A / B / C</a>':''}<button id="lang" aria-label="English / ไทย">${th?'EN':'ไทย'}</button></div></header>`
+ return `<header><a class="brand" href="${staff?'#A/kitchen':'#home'}" aria-label="Mali · A B C">${flower}MALI</a><div class="utils">${v&&!staff?'<a href="#home" id="styles">A / B / C</a>':''}<button id="lang" aria-label="English / ไทย">${th?'EN':'ไทย'}</button></div></header>`
 }
 function home(){
  let names=t(['Paper','Rush','Doodle'],['กระดาษ','ฉับไว','ลายเส้น'])
  return `<section class="welcome"><div class="over">Mali Bistro &nbsp; / &nbsp; ${table()}</div><h1>${t('Pick a menu.','เลือกเมนู')}</h1><p>${t('One Thai kitchen, three ways to order.','หนึ่งครัวไทย สามรูปแบบเมนู')}</p></section>
  <div class="collection">${['A','B','C'].map((a,i)=>`<a href="#${a}/menu" id="pick${a}" class="poster ${a}"><span class="art"><span class="letter">${a}</span><span class="star">${flower}</span>${food([0,2,3][i])}</span><span class="caption"><span><strong>${names[i]}</strong><small>${t(['A bistro journal','A kitchen ticket','A playful sketchbook'][i],['บันทึกบิสโทร','ใบสั่งครัว','สมุดสเก็ตช์'][i])}</small></span><b>${t('Try','ลอง')}</b></span></a>`).join('')}</div>
- <div class="shortcut">${status()?'<a href="#A/status">'+t('View orders','ดูรายการ')+'</a>':''}</div>`
+ <div class="shortcut">${status()?'<a href="#A/status">'+t('View orders','ดูรายการ')+'</a>':''}</div>${sharing()}`
 }
 function rushDish(i){
  const price=money(rows[i][4])
@@ -200,14 +270,20 @@ function qrSvg(text){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h45v45H0z"/><path fill="#111" d="'+path+'"/></svg>';
 }
 
+const openRows=new Set()
 function activeTicket(o){
- const a=partsFor(o)
+ const a=partsFor(o),open=openRows.has(o.id),fresh=o.s===0&&o.version!==undefined
+ const summary=[...new Set(a.map(l=>l.i))].map(i=>a.filter(x=>x.i===i).length+' × '+title(i)).join(' · ')
  const time=new Date(o.at).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
- return `<article id="order-${o.n}" class="panel ticket"><div class="row"><b>${table()} · #${o.n}</b><small>${time}</small></div>
- <div class="row stateRow"><h2>${states()[o.s]}</h2><strong class="readyCount">${countReady(a)}</strong></div>
+ return `<article id="order-${o.n}" class="panel compactOrder ${fresh?'fresh':'accepted'}">
+ <div class="topline"><button class="fold" aria-expanded="${open}" aria-controls="body-${o.n}" data-fold="${o.n}">
+ <span class="orderMeta"><b>#${o.n} · ${table()}</b><span class="tag">${fresh?t('New','ใหม่'):states()[o.s]}</span><time>${time}</time></span>
+ <span class="names">${summary}</span>${billFlag(o)}</button>
+ ${fresh?'<button class="pill accept" data-accept="'+o.n+'">'+t('Accept','รับออเดอร์')+'</button>':'<small class="count">'+countReady(a)+'</small>'}</div>
+ <div class="foldBody" id="body-${o.n}" ${open?'':'inert'}><div><fieldset ${fresh?'disabled':''}>
  ${a.map((l,i)=>kitchenLine(o,l,i)).join('')}
- ${billFlag(o)}<div class="row bill"><b>${a.length} ${t(a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
- ${o.s===2&&a.every(l=>l.phase===2)?`<button class="pill advance" data-serve="${o.n}">${t('Served','เสิร์ฟแล้ว')}</button>`:''}</article>`
+ <div class="row bill"><b>${a.length} ${t(a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
+ ${o.s===2&&a.every(l=>l.phase===2)?`<button class="pill advance" data-serve="${o.n}">${t('Served','เสิร์ฟแล้ว')}</button>`:''}</fieldset></div></div></article>`
 }
 document.addEventListener('change',e=>{
  const el=e.target
@@ -239,37 +315,38 @@ function ticket(o,staff){
  return `<article class="panel ticket"><div class="row"><b>${table()} · #${o.n}</b><small>${time}</small></div>
  <h2 id="current">${states()[o.s]}</h2>
  <div class="progress">${states().map((s,i)=>`<span class="${i<=o.s?'done':''}" ${i===o.s?'aria-current="step"':''}>${s}</span>`).join('')}</div>
- ${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}${badge(l)}</div>`).join('')}<div class="row bill"><b>${o.a.length} ${t(o.a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
+ ${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}<span class="chefState">${l.chef?chefName(l.chef)+' · ':''}${badge(l)}</span></div>`).join('')}<div class="row bill"><b>${o.a.length} ${t(o.a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
  ${demoBill(o)}</article>`
 }
 function orders(){
  let h=page==='history',a=data.orders.filter(o=>(o.s===3)===h)
  if(!h)a.reverse()
  else a.sort((x,y)=>(y.servedAt??y.at)-(x.servedAt??x.at)||y.n-x.n)
- return `<div class="over">${t('Live demo','เดโม')} · Mali Bistro</div><h1>${kitchen()}</h1>
+ const fresh=data.orders.filter(x=>!x.s&&x.version!==undefined).length
+ return `<div class="over">${t('Live demo','เดโม')} · Mali Bistro</div><div class="row kitchenHead"><h1>${kitchen()}</h1><strong id="newCount" class="${fresh?'hot':''}">${t('New','ใหม่')} · ${fresh}</strong></div>
+ ${sharing()}
  <nav class="queue">${link('kitchen',t('Queue','คิว')+' ('+data.orders.filter(o=>o.s<3).length+')','queue',h?'':'selected')}${link('history',t('History','ประวัติ'),'history',h?'selected':'')}</nav>
  ${a.length?h?`<div class="receipts">${a.map(receipt).join('')}</div>`:`<div class="tickets">${a.map(o=>ticket(o,true)).join('')}</div>`:`<p>${h?t('Served orders will appear here.','ยังไม่มีรายการที่เสิร์ฟแล้ว'):t('No orders waiting.','ไม่มีรายการรอ')}</p>`}`
 }
 function tracking(){
  return `<section class="narrow"><div class="row"><h1>${t('Order status','สถานะ')}</h1>${link('menu',t('Menu','เมนู'),'','plain')}</div>
  ${status()?ticket(status(),false):link('menu',t('Open Table 7','เปิดโต๊ะ 7'),'','pill')}
- ${data.orders.slice(1).map(o=>`<details id="guest-${o.n}"><summary>#${o.n} · ${states()[o.s]} · ${money(total(o.a))}</summary>${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}${badge(l)}</div>`).join('')}${demoBill(o)}</details>`).join('')}</section>`
+ ${data.orders.slice(1).map(o=>`<details id="guest-${o.n}"><summary>#${o.n} · ${states()[o.s]} · ${money(total(o.a))}</summary>${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}<span class="chefState">${l.chef?chefName(l.chef)+' · ':''}${badge(l)}</span></div>`).join('')}${demoBill(o)}</details>`).join('')}</section>`
 }
 function render(move=false){
  const expanded=move?[]:Array.from(document.querySelectorAll('details[open]'),d=>d.id)
  const parts=location.hash.slice(1).split('?')[0].split('/')
- v=paired&&!expired?(staff?'A':['A','B','C'].includes(parts[0])?parts[0]:''):''
- const views={menu,cart,kitchen:orders,history:orders,status:tracking,home,start}
- page=!paired||expired?'start':staff?(parts[1]==='history'?'history':'kitchen'):v&&['menu','cart','status'].includes(parts[1])?parts[1]:'home'
- const pairOpen=$('pair')?.open
+ v=staff?'A':['A','B','C'].includes(parts[0])?parts[0]:''
+ const views={menu,cart,kitchen:orders,history:orders,status:tracking,home}
+ page=staff?(parts[1]==='history'?'history':'kitchen'):v&&['menu','cart','status'].includes(parts[1])?parts[1]:'home'
  document.body.className=(v||'gallery')+' '+page
  document.documentElement.lang=th?'th':'en'
  document.title='Mali · '+table()+' · '+(page==='kitchen'||page==='history'?kitchen():t('Order demo','เดโม'))
- $('app').innerHTML=header()+`<main>${staff&&page==='kitchen'?sharing():''}${page==='menu'&&status()?link('status','#'+status().n+' · '+states()[status().s]+' · '+t('View order','ดูรายการ'),'','last'):''}${views[page]()}</main>
- <footer>${v&&!staff?'<a href="#home">A / B / C</a> &nbsp; · &nbsp; ':''}Mali · v7.1 · ${t('Live demo · No real orders or payments','เดโม · ไม่มีการสั่งหรือชำระเงินจริง')}</footer>`
+ $('app').innerHTML=header()+`<main>${connection()}${page==='menu'&&status()?link('status','#'+status().n+' · '+states()[status().s]+' · '+t('View order','ดูรายการ'),'','last'):''}${views[page]()}</main>
+ <footer>${v&&!staff?'<a href="#home">A / B / C</a> &nbsp; · &nbsp; ':''}Mali · v7.2 · ${t('Live demo · No real orders or payments','เดโม · ไม่มีการสั่งหรือชำระเงินจริง')}</footer>`
  if(expired)notice()
  for(const a of $('app').querySelectorAll('a[href^="#"]'))a.setAttribute('href',a.getAttribute('href')+suffix)
- if($('pair')&&pairOpen!==undefined&&!status())$('pair').open=pairOpen
+ if(!confirmed)for(const el of document.querySelectorAll('#send,.accept,.nextPhase,[data-chef],[data-serve],.demo-request'))el.disabled=true
  for(const id of expanded)if($(id))$(id).open=true
  $('live').textContent=status()?'#'+status().n+' · '+states()[status().s]:''
  if(move){scrollTo(0,0);let h=document.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
@@ -282,15 +359,23 @@ document.addEventListener('click',async e=>{
  let b=e.target.closest('button')
  if(!b||!b.isConnected||locked)return
  let d=b.dataset
- if(b.id==='start'){
- locked=true;b.disabled=true;notice(t('Connecting…','กำลังเชื่อมต่อ…'))
- try{const x=await call('create');if(![x.s,x.k,x.g].every(valid))throw Error()
- location.replace(base+'kitchen/#A/kitchen?s='+x.s+'&key='+x.k+'&guest='+x.g)
- }catch(e){problem(e);b.disabled=false;locked=false}return
+ if(b.id==='copyGuest'||b.id==='copyStaff')return copyLink(b)
+ if(b.id==='retry')return connect()
+ if(b.id==='renew'&&!invited){
+ try{if(loadOwner()?.s===room)localStorage.removeItem(ownerSlot)}catch{}
+ location.replace(base);if(!location.hash)location.reload();return
  }
- if(b.id==='copyGuest'){
- try{await navigator.clipboard.writeText(invite());b.textContent=t('Copied ✓','คัดลอกแล้ว ✓')}
- catch{$('invite').select();$('invite').setSelectionRange(0,invite().length);b.textContent=t('Select & copy above','คัดลอกลิงก์ด้านบน')}
+ if(d.fold){
+ const o=data.orders.find(x=>x.n===+d.fold)
+ if(!o)return
+ const open=!openRows.has(o.id)
+ if(open)openRows.add(o.id);else openRows.delete(o.id)
+ b.setAttribute('aria-expanded',String(open));$('body-'+o.n).inert=!open
+ return
+ }
+ if(d.accept){
+ const o=data.orders.find(x=>x.n===+d.accept)
+ if(o&&!o.s)await change('accept',{id:o.id})
  return
  }
  if(pending&&(d.quick!==undefined||d.add!==undefined||d.edit!==undefined||d.remove!==undefined||b.id==='combo'))return notice(t('Check your sent order or retry sending the cart.','ตรวจสอบรายการหรือลองส่งซ้ำ'),true)
@@ -353,9 +438,9 @@ document.addEventListener('click',async e=>{
   focus?.focus({preventScroll:true})
   $('live').textContent=t('Order updated','อัปเดตแล้ว')+' · '+money(total(data.cart));break
  case 'send':
-  if(!data.cart.length)return
+  if(!data.cart.length||!confirmed)return
   if(!pending){pending=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');save()}
-  if(!await change('order7',{id:pending,items:data.cart}))return
+  if(!await change('order8',{id:pending,items:data.cart}))return
   if(v==='B'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const stub=document.createElement('div');stub.className='flying';stub.textContent='#'+status()?.n+' · '+kitchen();document.body.append(stub)
    setTimeout(()=>stub.remove(),600)
@@ -363,7 +448,9 @@ document.addEventListener('click',async e=>{
  }
 })
 render()
-poll()
-setInterval(poll,1800)
+connect()
+setInterval(poll,2000)
 document.addEventListener('visibilitychange',poll)
-window.addEventListener('online',poll)
+window.addEventListener('online',()=>offline?connect():poll())
+window.addEventListener('offline',()=>{rev++;problem({})})
+window.addEventListener('pageshow',e=>{if(e.persisted)poll()})
