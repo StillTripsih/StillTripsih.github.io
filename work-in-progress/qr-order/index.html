@@ -9,7 +9,21 @@
 <link rel="icon" href="data:,">
 <title>Mali · Table 7 · Demo · Tripsih TV</title>
 <link rel="stylesheet" href="/work-in-progress/demo.css">
-</head>
+<style>/* Sample receipt is local training only, not a payment instrument. */
+.guest-portion{position:relative;padding-bottom:.55rem}.guest-portion>.phase{margin-top:.1rem}
+.demo-request{margin-top:12px;min-height:44px;width:fit-content;max-width:100%}
+.demo-bill{background:var(--paper,#fff);border:1px solid currentColor;border-radius:20px;padding:16px;margin:14px 0;color:var(--ink,#281b12)}
+.demo-bill h3{margin:.75rem 0;font-size:1.1rem}
+.bill-line{display:flex;justify-content:space-between;align-items:start;gap:12px;border-bottom:1px solid #8884;padding:10px 0}
+.bill-line small{display:block;font-size:.9rem;overflow-wrap:anywhere;margin-top:4px}
+.bill-line strong{white-space:nowrap}
+.demo-code{width:min(180px,100%);margin:12px auto;background:#fff;line-height:0;padding:8px;border-radius:12px}
+.demo-code svg{width:100%;height:auto}
+.demo-warning{font-weight:800;text-align:center;font-size:.9rem;color:var(--ink,#281b12)}
+.demo-payload{font-size:.85rem;text-align:center;overflow-wrap:anywhere;user-select:all}
+.demo-copy{min-height:44px}
+.bill-requested{font-weight:700;padding:10px;border-radius:16px;background:#fff3c2;color:#523b00}
+</style></head>
 <body class="food-demo"><div class="shell"><header class="top"><a class="back" href="/work-in-progress/">Demos</a><span class="brand">MALI · 07</span><select id="lang" aria-label="Language / ภาษา"><option value="en">English</option><option value="th">ไทย</option></select></header><div class="demo"><b>DEMO</b><span id="note"></span></div><main id="stage" class="screen narrow"></main><div class="sr" role="status" id="notice"></div><noscript>Enable JavaScript · โปรดเปิด JavaScript</noscript></div><script>
 'use strict';
 const $=id=>document.getElementById(id),stage=$('stage'),notice=$('notice'),lang=$('lang');
@@ -59,6 +73,29 @@ function controls(i){
 function lines(edit=false){
  return '<div class="card">'+cart.map((n,i)=>n?'<div class="line"><div><strong>'+t(...rows[i])+'</strong><span class="muted">'+n+' × '+rows[i][4]+' ฿</span></div>'+(edit?controls(i):'<b class="price">'+n*rows[i][4]+' ฿</b>')+'</div>':'').join('')+'<div class="line"><strong>'+t('Total','รวม')+'</strong><b>'+total()+' ฿</b></div></div>'
 }
+function qrSvg(text){
+ const bytes=[...new TextEncoder().encode(text)];if(bytes.length>106)return '';
+ const bits=[];const add=(n,len)=>{for(let i=len-1;i>=0;i--)bits.push(n>>i&1)};add(4,4);add(bytes.length,8);for(const b of bytes)add(b,8);add(0,Math.min(4,864-bits.length));while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((n,b)=>n*2+b,0));for(let i=0;data.length<108;i++)data.push(i%2?17:236);
+ const mul=(a,b)=>{let x=0;while(b){if(b&1)x^=a;b>>=1;a<<=1;if(a&256)a^=285}return x};
+ let gen=[1],root=1;for(let i=0;i<26;i++){const next=Array(gen.length+1).fill(0);for(let j=0;j<gen.length;j++){next[j]^=gen[j];next[j+1]^=mul(gen[j],root)}gen=next;root=mul(root,2)}
+ let ecc=Array(26).fill(0);for(const b of data){let f=b^ecc.shift();ecc.push(0);for(let i=0;i<26;i++)ecc[i]^=mul(gen[i+1],f)}
+ const words=[...data,...ecc],n=37,m=Array.from({length:n},()=>Array(n).fill(null));const set=(x,y,v)=>{if(x>=0&&y>=0&&x<n&&y<n)m[y][x]=v?1:0};
+ for(const [cx,cy] of [[3,3],[n-4,3],[3,n-4]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){let r=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,r!==2&&r!==4)}
+ for(let i=8;i<n-8;i++){set(i,6,i%2===0);set(6,i,i%2===0)}
+ for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(30+x,30+y,Math.max(Math.abs(x),Math.abs(y))!==1);
+ let f=0x77c4,b=i=>(f>>i)&1;
+ for(let i=0;i<=5;i++)set(8,i,b(i));set(8,7,b(6));set(8,8,b(7));set(7,8,b(8));for(let i=9;i<15;i++)set(14-i,8,b(i));for(let i=0;i<8;i++)set(n-1-i,8,b(i));for(let i=8;i<15;i++)set(8,n-15+i,b(i));set(8,n-8,true);
+ let pos=0,up=true;for(let right=n-1;right>0;right-=2){if(right===6)right=5;for(let vert=0;vert<n;vert++){let y=up?n-1-vert:vert;for(let j=0;j<2;j++){const x=right-j;if(m[y][x]===null){let bit=pos<words.length*8?(words[pos>>3]>>(7-pos%8))&1:0;set(x,y,bit^((x+y)%2===0?1:0));pos++}}}up=!up}
+ let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])path+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h45v45H0z"/><path fill="#111" d="'+path+'"/></svg>';
+}
+
+function sampleBill(){
+ if(staff)return order.bill?'<p class="bill-requested">'+t('Demo bill requested · No real payment','ขอใบเสร็จตัวอย่าง · ไม่มีการชำระเงินจริง')+'</p>':''
+ const payload='DEMO ONLY - NO MONEY TRANSFER - THB '+total()+' - MALI ORDER 071'
+ return '<div class="actions">'+button('bill-request',t(order.bill?'View demo bill':'Request demo bill',order.bill?'ดูใบเสร็จตัวอย่าง':'ขอใบเสร็จตัวอย่าง'),'secondary')+'</div>'+(order.bill?'<section class="demo-bill"><h3>'+t('Sample receipt','ใบเสร็จตัวอย่าง')+'</h3>'+lines()+'<h3>'+t('Pay by QR (DEMO)','ชำระด้วย QR (ตัวอย่าง)')+'</h3><div class="demo-code">'+qrSvg(payload)+'</div><p class="demo-warning">'+t('DEMO ONLY - NO MONEY TRANSFER','ตัวอย่างเท่านั้น · ไม่โอนเงินจริง')+'</p><p class="demo-payload">'+payload+'</p></section>':'')
+}
 function render(focus=true){
  let html='',table=t('Table 7','โต๊ะ 7');
  if(page==='intro')html='<figure class="qr-print"><img src="table-7.svg" alt="'+t('QR code for table 7','คิวอาร์โค้ดโต๊ะ 7')+'" ><strong>'+table+'</strong></figure><h1 style="margin-top:24px">'+t('Mali Bistro','มะลิ บิสโทร')+'</h1><p class="lead">'+t('Scan the code or open the menu here. Try both guest and staff views in this tab. Reload to reset.','สแกนคิวอาร์โค้ดหรือเปิดเมนูด้านล่าง ลองสลับมุมมองลูกค้าและพนักงานในแท็บนี้ รีเฟรชเพื่อเริ่มใหม่')+'</p><div class="actions">'+button('open-menu',t('Open menu for table 7','เปิดเมนูโต๊ะ 7'))+'</div>';
@@ -73,7 +110,7 @@ function render(focus=true){
   const steps=t(['Sent · awaiting acceptance','Accepted','Ready','Served'],['ส่งแล้ว · รอพนักงานรับรายการ','พนักงานรับรายการแล้ว','พร้อมเสิร์ฟ','เสิร์ฟแล้ว']);
   steps[0]=order.state>0?t('Sent','ส่งแล้ว'):staff?t('New','ใหม่'):steps[0];
   const acts=t(['Accept order','Mark ready','Mark served'],['รับรายการ','พร้อมเสิร์ฟ','เสิร์ฟแล้ว']);
-  html='<span class="kicker">'+(staff?t('Staff','พนักงาน'):t('Guest','ลูกค้า'))+' · '+table+'</span><h1>'+t('Order #071','รายการ #071')+'</h1><ol class="progress" aria-label="'+t('Order status','สถานะรายการ')+'">'+steps.map((s,i)=>'<li '+(i<=order.state?'data-done':'')+' '+(i===order.state?'aria-current="step"':'')+'>'+s+'</li>').join('')+'</ol>'+lines()+payment()+'<div class="actions">'+(staff?(order.state<3?button('advance',acts[order.state]):'')+button('guest',t('Guest view','มุมมองลูกค้า'),'secondary'):button('staff',t('Staff view','มุมมองพนักงาน')))+again()+'</div>';
+  html='<span class="kicker">'+(staff?t('Staff','พนักงาน'):t('Guest','ลูกค้า'))+' · '+table+'</span><h1>'+t('Order #071','รายการ #071')+'</h1><ol class="progress" aria-label="'+t('Order status','สถานะรายการ')+'">'+steps.map((s,i)=>'<li '+(i<=order.state?'data-done':'')+' '+(i===order.state?'aria-current="step"':'')+'>'+s+'</li>').join('')+'</ol>'+lines()+sampleBill()+payment()+'<div class="actions">'+(staff?(order.state<3?button('advance',acts[order.state]):'')+button('guest',t('Guest view','มุมมองลูกค้า'),'secondary'):button('staff',t('Staff view','มุมมองพนักงาน')))+again()+'</div>';
   notice.textContent=staff&&!order.state?t('New order','รายการใหม่'):steps[order.state]
  }
  paint(html,focus);
@@ -99,6 +136,7 @@ stage.onclick=e=>{
   case 'submit-order':
    if(order||!count())return;
    page='sending';render();setTimeout(()=>{order={state:0};page='ticket';render()},480);return;
+  case 'bill-request':if(order&&!staff)order.bill=true;break;
   case 'staff':staff=true;break;
   case 'guest':staff=false;break;
   case 'advance':if(page==='ticket'&&staff&&order&&order.state<3)order.state++;break;
