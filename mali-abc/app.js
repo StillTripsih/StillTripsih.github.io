@@ -1,7 +1,81 @@
 'use strict'
 const $=s=>document.getElementById(s),dialog=$('editor')
+const base=new URL(/\/kitchen\/(index\.html)?$/.test(location.pathname)?'../':'./',location.href).href
+const languages={en:'English',th:'ไทย',ru:'Русский',uk:'Українська',he:'עברית',fr:'Français'}
+let lang=new URLSearchParams(location.search).get('lang')
+if(!Object.hasOwn(languages,lang))try{lang=sessionStorage.getItem('mali-language')}catch{}
+if(!Object.hasOwn(languages,lang))lang='en'
+const storeLang=()=>{try{sessionStorage.setItem('mali-language',lang)}catch{}}
+storeLang()
+const localeName=()=>lang==='en'?'en-GB':lang
+const languagePicker=()=>`<select id="lang" aria-label="${t('Language','ภาษา')}" dir="auto">${Object.entries(languages).map(([code,name])=>'<option lang="'+code+'" value="'+code+'" '+(lang===code?'selected':'')+'>'+name+'</option>').join('')}</select>`
+const words={
+ Pork:['Pork','หมู','Свинина','Свинина','חזיר','Porc'],Chicken:['Chicken','ไก่','Курица','Курка','עוף','Poulet'],Shrimp:['Shrimp','กุ้ง','Креветки','Креветки','שרימפס','Crevettes'],Squid:['Squid','ปลาหมึก','Кальмар','Кальмар','קלמרי','Calmar'],Seafood:['Seafood','ทะเล','Морепродукты','Морепродукти','פירות ים','Fruits de mer'],Mixed:['Mixed','รวม','Ассорти','Асорті','מבחר מעורב','Assortiment'],Small:['Small','เล็ก','Маленькая','Мала','קטן','Petite'],Large:['Large','ใหญ่','Большая','Велика','גדול','Grande'],
+ separate:['D has its own basket. Your A/B/C basket stays saved.','ตะกร้า D แยกต่างหาก รายการ A/B/C ยังอยู่','У D своя корзина. Корзина A/B/C сохранена.','D має окремий кошик. Кошик A/B/C збережено.','ל־D סל נפרד. הסל של A/B/C נשמר.','D a son propre panier. Votre panier A/B/C reste enregistré.'],
+ back:['Basket D saved separately','เก็บตะกร้า D แยกไว้แล้ว','Корзина D сохранена отдельно','Кошик D збережено окремо','הסל של D נשמר בנפרד','Panier D enregistré séparément'],
+ sample:['Unofficial demo · Prices unconfirmed','เดโมไม่เป็นทางการ · ราคายังไม่ได้ยืนยัน','Неофициальное демо · Цены не подтверждены','Неофіційне демо · Ціни не підтверджені','הדגמה לא רשמית · המחירים טרם אושרו','Démo non officielle · Tarifs à confirmer'],
+ caption:['AI illustrations. Presentation may vary.','ภาพประกอบจาก AI อาหารจริงอาจต่างออกไป','Иллюстрации созданы ИИ. Подача может отличаться.','Ілюстрації створено ШІ. Подача може відрізнятися.','איורים שנוצרו בבינה מלאכותית. ההגשה עשויה להשתנות.','Illustrations par IA. La présentation peut varier.'],
+ find:['Search by name or number','ค้นหาชื่อหรือหมายเลข','Поиск по названию или номеру','Пошук за назвою чи номером','חיפוש לפי שם או מספר','Rechercher par nom ou numéro'],
+ all:['All','ทั้งหมด','Все','Усі','הכול','Tout'],
+ empty:['No dishes found','ไม่พบเมนู','Блюд не найдено','Страв не знайдено','לא נמצאו מנות','Aucun plat trouvé'],
+ prep:['Typical preparation','วิธีปรุงโดยทั่วไป','Как обычно готовят','Як зазвичай готують','אופן ההכנה המקובל','Préparation habituelle'],
+ choose:['Choose an option','เลือกตัวเลือก','Выберите вариант','Виберіть варіант','בחירת אפשרות','Choisir une option'],
+ price:['Ask staff','สอบถามพนักงาน','Уточните у персонала','Уточніть у персоналу','יש לשאול את הצוות','Demander au personnel'],
+ known:['Known prices only','เฉพาะราคาที่ระบุ','Только известные цены','Лише відомі ціни','רק מחירים ידועים','Prix indiqués uniquement'],
+ gallery:['All designs','รูปแบบทั้งหมด','Все дизайны','Усі дизайни','כל העיצובים','Tous les styles'],
+ note:['Demo reference','รหัสตัวอย่าง','Номер демозаказа','Номер демозамовлення','מספר הזמנת הדגמה','Référence de démonstration'],
+ four:['One kitchen, four ways to order.','หนึ่งครัว สี่รูปแบบการสั่ง','Одна кухня, четыре способа заказать.','Одна кухня, чотири способи замовити.','מטבח אחד, ארבע דרכים להזמין.','Une cuisine, quatre façons de commander.'],
+ photo:['Photo','ภาพถ่าย','Фото','Фото','תמונות','Photo'],
+ photoMenu:['A photo menu','เมนูรูปภาพ','Фотоменю','Фотоменю','תפריט מצולם','Menu en photos']
+}
+const W=k=>words[k][Object.keys(languages).indexOf(lang)]
+const photo=i=>photoCatalog[i-100]
+const asset=new URL('../mom-kitchen-preview/',base).href
+const imageFor=(i,m=null)=>{const d=photo(i),choice=d.opts[m];return asset+'food/'+String(d.n).padStart(2,'0')+(choice&&(d.n===90||m>0)?'-'+choice.toLowerCase():'')+'.jpg?v=mk599'}
+const pic=(i,m=null,cls='food')=>'<img class="'+cls+'" src="'+imageFor(i,m)+'" alt="" loading="'+(cls==='selectedPhoto'?'eager':'lazy')+'">'
+let abc=abcRows(lang),catalog='abc',baskets={abc:[],photo:[]},pendingKind='',term='',category=''
+const unit=i=>i>100?photo(i).p:abc[i][4]
+const priceText=n=>n===null?W('price'):'\u2066'+n+' ฿\u2069'
+const amount=a=>a.some(l=>unit(l.i)===null)?null:a.reduce((s,l)=>s+unit(l.i),0)
+const subtotal=a=>{const n=a.reduce((s,l)=>s+(unit(l.i)||0),0);return amount(a)===null&&n?'<p class="partial">'+W('known')+' · '+priceText(n)+' — '+W('price')+'</p>':''}
+const reference=o=>'DEMO ONLY - NO MONEY TRANSFER - '+(amount(o.a)===null?'ASK STAFF':'THB '+amount(o.a))+' - MALI ORDER '+o.n
+const typeOf=o=>o.a[0].i>100?'D · Mom’s Kitchen':'Mali Bistro'
+function chooseCart(){
+ catalog=v==='D'?'photo':'abc'
+ data.cart=baskets[catalog]
+}
+function photoCards(){
+ const search=term.toLocaleLowerCase().trim()
+ let dishes=Object.values(photoCatalog).filter(d=>(!category||d.c===category)&&(!search||(d.n+' '+d.names[lang]+' '+d.l+' '+d.e).toLocaleLowerCase().includes(search)))
+ if(!category&&!search)dishes.sort((a,b)=>Number(b.p!==null)-Number(a.p!==null)||a.n-b.n)
+ return dishes.map(d=>{const i=d.n+100,n=String(d.n).padStart(2,'0')
+ return `<article class="dish"><button class="dish-summary" id="dish${i}" data-add="${i}"><img class="dish-photo" loading="lazy" decoding="async" width="340" height="340" src="${asset}thumbs/${n}.webp" alt=""><span class="num">${n} / ${categories[d.c][lang]}</span><span class="name">${title(i)}</span><span class="customize-link">${t('Customize','ปรับแต่ง')} ›</span></button><div class="pricebar"><span class="${d.p===null?'ask':''}">${priceText(d.p)}</span><button class="plus" aria-label="${t('Customize','ปรับแต่ง')} ${esc(title(i))}" data-${d.opts.length?'add':'quick'}="${i}">+</button></div></article>`}).join('')||'<p>'+W('empty')+'</p>'
+}
+function photoMenu(){
+ const tabs=['',...Object.keys(categories)]
+ return `<section class="mom">
+ <div class="notice"><strong>${W('sample')}</strong></div>
+ <div class="hero"><div><svg class="stamp" viewBox="0 0 100 55" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 49c10-7 16 2 25-2 10-5 16-3 24 0 10 3 17-6 27-2 6 2 11 3 16 0M37 41v-9c-6 1-12-4-10-10 1-5 6-7 10-5-1-5 4-10 9-10 6 0 10 4 11 9 6-3 12 1 12 7 0 6-5 9-11 8v9M37 39h21M45 32l-2-5m9 5 2-5"/></g></svg><p class="tag">${table()} · D</p><h1>Mom’s <i>Kitchen</i></h1><p class="sub">${W('separate')}</p></div><figure><img src="${asset}food.jpg?v=mk599" alt="" width="1536" height="1024"><figcaption>${W('caption')}</figcaption></figure></div>
+ <div class="tools"><label class="search">⌕<input id="find" type="search" value="${esc(term)}" placeholder="${W('find')}" aria-label="${W('find')}"></label>
+ <div class="tabs">${tabs.map((c,j)=>'<button data-tab="'+j+'" aria-pressed="'+(category===c)+'">'+(c?categories[c][lang]:W('all'))+'</button>').join('')}</div></div>
+ <h2 class="heading">${category?categories[category][lang]:t('Menu','เมนู')}</h2>
+ <div id="photos" class="grid">${photoCards()}</div></section>
+ ${data.cart.length?'<div class="dock">'+link('cart',t('Your order','รายการของคุณ')+' ('+data.cart.length+') <em>'+priceText(amount(data.cart))+'</em>','cart','pill')+'</div>':''}`
+}
+document.addEventListener('input',e=>{if(e.target.id==='find'){term=e.target.value;$('photos').innerHTML=photoCards()}})
+
+function prep(i,m){
+ const d=photo(i),opt=d.opts[m]||''
+ return d.prep[lang].replace('{protein}',opt.toLowerCase()).replace('{choice}',opt==='Mixed'?'A mix of meat and seafood':opt).replace(/^The shrimp is/,'Shrimp are')
+}
+document.addEventListener('change',e=>{
+ if(e.target.id!=='lang')return
+ lang=e.target.value;storeLang();abc=abcRows(lang)
+ const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)
+ render();$('lang').focus({preventScroll:true})
+})
 const staff=/\/kitchen\/(index\.html)?$/.test(location.pathname)
-const base=new URL(staff?'../':'./',location.href).href, api='https://mali-live-demo-backend.tripsih.chatgpt.site/api'
+const api='https://mali-live-demo-backend.tripsih.chatgpt.site/api'
 const params=new URLSearchParams(location.hash.split('?')[1]||'')
 const valid=x=>/^[a-f0-9]{32}$/.test(x||'')
 let data={cart:[],orders:[]},pending='',last='',rev=0,expires=0,expired=false
@@ -19,8 +93,8 @@ let room=decodeKey(params.get('s')),token=decodeKey(params.get('key')),guest=sta
 let confirmed=false,offline=false,connecting=false,seen=new Set(),toastTimer
 let key='mali-abc-v7-'+(staff?'k':'g')+'-'+(room||'draft')
 const pairURL=k=>'?s='+compact(room)+'&key='+compact(k)
-const invite=()=>base+'#home'+pairURL(guest)
-const kitchenURL=()=>base+'kitchen/#A/kitchen'+pairURL(kitchenKey)
+const invite=()=>base+'?lang='+lang+'#home'+pairURL(guest)
+const kitchenURL=()=>base+'kitchen/?lang='+lang+'#A/kitchen'+pairURL(kitchenKey)
 function loadOwner(){
  try{const p=JSON.parse(localStorage.getItem(ownerSlot))
  if(p?.expires>Date.now()&&[p.s,p.k,p.g].every(valid))return p}catch{}
@@ -34,7 +108,7 @@ async function createOwner(){
  if(![p.s,p.g,p.k].every(valid))throw Error()
  setOwner(p)
  try{localStorage.setItem(ownerSlot,JSON.stringify(p))}catch{}
- if(data.cart.length)save();else read()
+ if(baskets.abc.length||baskets.photo.length)save();else read()
 }
 async function connect(){
  if(connecting||expired||locked)return
@@ -74,9 +148,9 @@ function alertOrders(orders){
 }
 function sharing(){
  if(!confirmed)return ''
- const until=new Date(expires).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
+ const until=new Date(expires).toLocaleTimeString(localeName(),{hour:'2-digit',minute:'2-digit'})
  const copy='<button id="copyGuest" class="plain">'+t('Copy guest link','คัดลอกลิงก์ลูกค้า')+'</button>'
- const fallback='<input id="fallback" readonly hidden aria-label="Copy link">'
+ const fallback='<input id="fallback" readonly hidden aria-label="'+t('Copy link','คัดลอกลิงก์')+'">'
  if(staff)return `<section class="staffShare"><div>${copy}<small>${t('Until','ถึง')} ${until}</small></div><div><button id="copyStaff" class="plain">${t('Copy kitchen link','คัดลอกลิงก์ครัว')}</button><small>${t('Share with staff only','สำหรับพนักงานเท่านั้น')}</small></div>${fallback}</section>`
  return `<section class="handoff panel"><div><div class="over">MALI · ${table()} · ${until}</div><h2>${t('Guest menu','เมนูลูกค้า')}</h2><p>${t('Scan / choose a design / order','สแกน / เลือกแบบ / สั่งอาหาร')}</p><div class="shareActions">${copy}${invited?'':'<a class="pill" id="openKitchen" href="'+kitchenURL()+'">'+t('Open kitchen','เปิดครัว')+'</a>'}</div>${fallback}</div><div id="guestQR" role="img" aria-label="${t('Scan to join as a guest','สแกนเพื่อเข้าร่วมเป็นลูกค้า')}">${qrSvg(invite())}</div></section>`
 }
@@ -87,8 +161,8 @@ async function copyLink(b){
  try{await navigator.clipboard.writeText(s);let x=b.textContent;b.textContent=t('Copied ✓','คัดลอกแล้ว ✓');setTimeout(()=>b.textContent=x,1800)}
  catch{const el=$('fallback');el.hidden=false;el.value=s;el.focus();el.select();el.setSelectionRange(0,s.length)}
 }
-function read(){try{let x=JSON.parse(sessionStorage.getItem(key)||'null');if(x){data.cart=x.cart;pending=x.pending||''}}catch{}}
-function save(){try{sessionStorage.setItem(key,JSON.stringify({cart:data.cart,pending}))}catch{}}
+function read(){try{const x=JSON.parse(sessionStorage.getItem(key)||'null');if(x){baskets=x.baskets||{abc:x.cart||[],photo:[]};data.cart=baskets[catalog];pending=x.pending||'';pendingKind=x.pendingKind||'abc'}}catch{}}
+function save(){try{sessionStorage.setItem(key,JSON.stringify({baskets,pending,pendingKind}))}catch{}}
 if(!invited){const p=loadOwner();if(p)setOwner(p)}
 if(room)read()
 const notice=(s='',error=false)=>{let x=$('notice');x.textContent=s;x.hidden=!s;x.classList.toggle('bad',error)}
@@ -118,7 +192,7 @@ function applyList(r,force=false){
  alertOrders(orders)
  data.orders=orders
  const sent=pending&&orders.some(o=>o.id===pending)
- if(sent){pending='';data.cart=[];save()}
+ if(sent){pending='';baskets[pendingKind].length=0;save()}
  if(!dialog.open)render()
  if(sent&&page==='cart')go('status')
 }
@@ -152,31 +226,31 @@ async function updatePortion(el,assign){
  await change(assign?'chef':'state',{id:o.id,i,...(assign?{chef:el.value}:{from,to:from+1})})
  if(!assign)($('step-'+uid)||$('progress-'+uid))?.focus({preventScroll:true})
 }
-let th=false
-try{th=localStorage.getItem(key+'lang')==='th'}catch{}
-const t=(a,b)=>th?b:a,esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+
+
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let v='',page='',filter=0,draft=[],editing=-1,from=null
-const total=a=>a.reduce((sum,l)=>sum+rows[l.i][4],0), money=n=>n+' ฿'
+const total=amount,money=priceText
 const flower=`<svg class="flower" viewBox="0 0 48 48" aria-hidden="true">${Array.from({length:8},(_,i)=>`<ellipse fill="currentColor" cx="24" cy="13" rx="5.2" ry="12" transform="rotate(${i*45} 24 24)"/>`).join('')}<circle cx="24" cy="24" r="5" fill="var(--paper)"/></svg>`
-const food=i=>`<span class="food" aria-hidden="true" style="background-position:center ${i*20}%"></span>`
-const title=i=>rows[i][+th],desc=i=>rows[i][2+Number(th)]
+const food=(i,m=null)=>i>100?pic(i,m):`<span class="food" aria-hidden="true" style="background-position:center ${i*20}%"></span>`
+const title=i=>i>100?photo(i).names[lang]+(i===164&&lang==='th'?' (คำแปลเบื้องต้น)':''):abc[i][0],desc=i=>i>100?prep(i,0):abc[i][2]
 const table=()=>t('Table 7','โต๊ะ 7'),kitchen=()=>t('Kitchen','ครัว')
 const states=()=>t(['Sent','Accepted','Ready','Served'],['ส่งแล้ว','รับแล้ว','พร้อมเสิร์ฟ','เสิร์ฟแล้ว'])
-const mod=i=>[t('Regular','ปกติ'),...(i<3?t(['Less spicy','No chilli'],['เผ็ดน้อย','ไม่ใส่พริก']):i===3?t(['Less coconut cream','Cream on the side'],['กะทิน้อย','แยกกะทิ']):t(['Less ice','No ice'],['น้ำแข็งน้อย','ไม่ใส่น้ำแข็ง']))]
+const mod=i=>i>100?(photo(i).opts.length?photo(i).opts.map(W):[t('Regular','ปกติ')]):[t('Regular','ปกติ'),...(i<3?t(['Less spicy','No chilli'],['เผ็ดน้อย','ไม่ใส่พริก']):i===3?t(['Less coconut cream','Cream on the side'],['กะทิน้อย','แยกกะทิ']):t(['Less ice','No ice'],['น้ำแข็งน้อย','ไม่ใส่น้ำแข็ง']))]
 const link=(path,name,id='',cls='')=>`<a id="${id}" class="${cls}" href="#${v}/${path}">${name}</a>`
 const status=()=>data.orders[0]
 const guestPath=()=>status()?'status':'menu'
 function header(){
- return `<header><a class="brand" href="${staff?'#A/kitchen':'#home'}" aria-label="Mali · A B C">${flower}MALI</a><div class="utils">${v&&!staff?'<a href="#home" id="styles">A / B / C</a>':''}<button id="lang" aria-label="English / ไทย">${th?'EN':'ไทย'}</button></div></header>`
+ return `<header><a class="brand" href="${staff?'#A/kitchen':'#home'}" aria-label="Mali · A B C D">${flower}MALI</a><div class="utils">${v&&!staff?'<a href="#home" dir="ltr" id="styles" aria-label="'+W('gallery')+'">A/B/C/D</a>':''}${languagePicker()}</div></header>`
 }
 function home(){
  let names=t(['Paper','Rush','Doodle'],['กระดาษ','ฉับไว','ลายเส้น'])
- return `<section class="welcome"><div class="over">Mali Bistro &nbsp; / &nbsp; ${table()}</div><h1>${t('Pick a menu.','เลือกเมนู')}</h1><p>${t('One Thai kitchen, three ways to order.','หนึ่งครัวไทย สามรูปแบบเมนู')}</p></section>
- <div class="collection">${['A','B','C'].map((a,i)=>`<a href="#${a}/menu" id="pick${a}" class="poster ${a}"><span class="art"><span class="letter">${a}</span><span class="star">${flower}</span>${food([0,2,3][i])}</span><span class="caption"><span><strong>${names[i]}</strong><small>${t(['A bistro journal','A kitchen ticket','A playful sketchbook'][i],['บันทึกบิสโทร','ใบสั่งครัว','สมุดสเก็ตช์'][i])}</small></span><b>${t('Try','ลอง')}</b></span></a>`).join('')}</div>
- <div class="shortcut">${status()?'<a href="#A/status">'+t('View orders','ดูรายการ')+'</a>':''}</div>${sharing()}`
+ return `<section class="welcome"><div class="over">Mali Bistro &nbsp; / &nbsp; ${table()}</div><h1>${t('Pick a menu.','เลือกเมนู')}</h1><p>${W('four')}</p></section>
+ <div class="collection">${['A','B','C'].map((a,i)=>`<a href="#${a}/menu" id="pick${a}" class="poster ${a}"><span class="art"><span class="letter">${a}</span><span class="star">${flower}</span>${food([0,2,3][i])}</span><span class="caption"><span><strong>${names[i]}</strong><small>${t(['A bistro journal','A kitchen ticket','A playful sketchbook'][i],['บันทึกบิสโทร','ใบสั่งครัว','สมุดสเก็ตช์'][i])}</small></span><b>${t('Try','ลอง')}</b></span></a>`).join('')}<a href="#D/menu" id="pickD" class="poster D"><span class="art"><span class="letter">D</span><img class="coverPhoto" src="${asset}food.jpg?v=mk599" alt=""></span><span class="caption"><span><strong>${W('photo')}</strong><small>Mom’s Kitchen</small></span><b>${t('Try','ลอง')}</b></span></a></div>
+ <div class="shortcut">${baskets.photo.length||baskets.abc.length?'<small>'+W('separate')+'</small>':''}${status()?'<a href="#A/status">'+t('View orders','ดูรายการ')+'</a>':''}</div>${sharing()}`
 }
 function rushDish(i){
- const price=money(rows[i][4])
+ const price=money(unit(i))
  return `<div class="dish">
   <button class="customize" id="dish${i}" data-add="${i}" aria-label="${t('Customize','ปรับแต่ง')} ${title(i)} · ${price}">
    ${food(i)}<span class="info"><strong>${title(i)}</strong><span>${desc(i)}</span></span>
@@ -187,23 +261,24 @@ function rushDish(i){
  </div>`
 }
 function menu(){
+ if(v==='D')return photoMenu()
  let cats=t(['All','Mains','Dessert','Drinks'],['ทั้งหมด','จานหลัก','ของหวาน','เครื่องดื่ม'])
  return `<div class="menuLayout"><section><div class="row intro"><h1>${t('Menu','เมนู')}</h1><span class="tag">${table()}</span></div>
- <button id="combo"><span><small class="over">${t('Bistro combo','ชุดแนะนำ')}</small><strong>${t('Pad thai + iced tea','ผัดไทย + ชาไทย')}</strong><b>330 ฿ &nbsp; ＋</b></span><span class="pair">${food(0)}${food(4)}</span></button>
+ <button id="combo"><span><small class="over">${t('Bistro combo','ชุดแนะนำ')}</small><strong>${t('Pad thai + iced tea','ผัดไทย + ชาไทย')}</strong><b><bdi dir="ltr">330 ฿</bdi> &nbsp; ＋</b></span><span class="pair">${food(0)}${food(4)}</span></button>
  <nav>${cats.map((x,i)=>`<button data-cat="${i}" aria-pressed="${filter===i}">${x}</button>`).join('')}</nav>
- <div class="list">${rows.map((r,i)=>filter&&filter!==r[5]?'':v==='B'?rushDish(i):`<button class="dish" id="dish${i}" data-add="${i}">${food(i)}<span class="info"><strong>${title(i)}</strong><span>${desc(i)}</span><b>${money(r[4])}</b></span><i aria-hidden="true">+</i></button>`).join('')}</div></section>
+ <div class="list">${abc.map((r,i)=>filter&&filter!==r[5]?'':v==='B'?rushDish(i):`<button class="dish" id="dish${i}" data-add="${i}">${food(i)}<span class="info"><strong>${title(i)}</strong><span>${desc(i)}</span><b>${money(r[4])}</b></span><i aria-hidden="true">+</i></button>`).join('')}</div></section>
  <aside class="panel"><div class="over">${table()}</div><h2>${t('Your order','รายการของคุณ')}</h2>${data.cart.length?lines(data.cart,true):`<p>${t('Choose a dish to add a portion and a kitchen note.','เลือกอาหารและเพิ่มข้อความถึงครัว')}</p>`}</aside></div>
  ${data.cart.length?`<div class="dock">${link('cart',t('Your order','รายการของคุณ')+' ('+data.cart.length+') <em>'+money(total(data.cart))+'</em>','cart','pill')}</div>`:''}`
 }
 function lines(a,canEdit=false){
  return a.map((l,j)=>{
- let body=`${food(l.i)}<span class="info"><strong>${title(l.i)}</strong><b>${mod(l.i)[l.m]}</b>${l.note?`<span class="note">“${esc(noteText(l.note))}”</span>`:''}<small>${money(rows[l.i][4])} ${canEdit?' · '+t('Edit','แก้ไข'):''}</small></span>`
+ let body=`${food(l.i,l.m)}<span class="info"><strong>${title(l.i)}</strong><b>${mod(l.i)[l.m]}</b>${l.note?`<span class="note">“${esc(noteText(l.note))}”</span>`:''}<small>${money(unit(l.i))} ${canEdit?' · '+t('Edit','แก้ไข'):''}</small></span>`
  return canEdit?`<div class="line"><button class="edit" data-edit="${j}">${body}</button><button class="remove" aria-label="${t('Remove','ลบ')} ${title(l.i)}" data-remove="${j}">×</button></div>`:`<div class="line">${body}</div>`
  }).join('')
 }
 function cart(){
- return `<section class="narrow"><div class="over">${table()} · ${data.cart.length} ${t(data.cart.length===1?'item':'items','รายการ')}</div><h1>${t('Your order','รายการของคุณ')}</h1>
- ${lines(data.cart,true)}<div class="row bill"><strong>${t('Total','รวม')}</strong><strong>${money(total(data.cart))}</strong></div>
+ return `<section class="narrow"><div class="over">${table()} · ${v==='D'?'Mom’s Kitchen':'Mali'} · ${itemCount(data.cart.length)}</div><h1>${t('Your order','รายการของคุณ')}</h1>
+ ${lines(data.cart,true)}${subtotal(data.cart)}<div class="row bill"><strong>${t('Total','รวม')}</strong><strong>${money(total(data.cart))}</strong></div>
  ${link('menu',t('Back to menu','กลับไปเมนู'),'more','plain')}
  ${data.cart.length?`<div class="dock"><button id="send" class="pill">${t('Send demo order','ส่งรายการเดโม')}<em>${money(total(data.cart))}</em></button></div>`:''}</section>`
 }
@@ -213,8 +288,9 @@ function edit(ids,j=-1){
  editing=j;from=document.activeElement
  draft=ids.map(i=>j<0?{i,m:0,note:0}:{...data.cart[j]})
  dialog.innerHTML=`<div class="row"><h2 id="heading">${j>=0?t('Edit portion','แก้ไข'):ids.length===2?t('Bistro combo','ชุดแนะนำ'):title(ids[0])}</h2><button id="close" aria-label="${t('Close','ปิด')}">×</button></div>
- ${draft.map(({i,m,note},k)=>`<section class="portion"><div class="row">${food(i)}<div><strong>${title(i)} · ${money(rows[i][4])}</strong><p>${desc(i)}</p></div></div>
+ ${draft.map(({i,m,note},k)=>`<section class="portion">${i>100?'<div class="photoFocus">'+pic(i,m,'selectedPhoto')+'<strong>'+money(unit(i))+'</strong><p>'+W('choose')+'</p></div>':`<div class="row">${food(i)}<div><strong>${title(i)} · ${money(unit(i))}</strong><p>${desc(i)}</p></div></div>`}
  <div class="mods">${mod(i).map((s,n)=>`<button id="opt${k?k+'-':''}${n}" data-option="${n}" data-k="${k}" aria-pressed="${n===m}">${s}</button>`).join('')}</div>
+ ${i>100?'<div class="method"><h3>'+W('prep')+'</h3><p id="preparation">'+esc(prep(i,m))+'</p></div>':''}
  <label>${t('Kitchen note · sample','ข้อความตัวอย่างถึงครัว')}<select class="sample" id="note${k||''}">${notes().map((name,n)=>`<option value="${n}" ${n===note?'selected':''}>${name}</option>`).join('')}</select></label></section>`).join('')}
  <div class="savebar"><span id="conflict" role="alert"></span><button id="save" class="pill">${j<0?t('Add to order','เพิ่มรายการ'):t('Save changes','บันทึก')}<em>${money(total(draft))}</em></button></div>`
  dialog.showModal();dialog.scrollTop=0
@@ -235,7 +311,7 @@ function kitchenLine(o,l,index){
  const ref='#'+o.n+' · '+(index+1)+' · '+title(l.i)
  const action=l.phase===0?t('Start cooking','เริ่มปรุง'):t('Mark ready','พร้อมเสิร์ฟ')
  return `<section class="cookline" data-uid="${l.uid}">
- <div class="row"><strong>${index+1}. ${title(l.i)}</strong><small>${money(rows[l.i][4])}</small></div>
+ <div class="row"><strong>${index+1}. ${title(l.i)}</strong><small class="${unit(l.i)===null?'unknown':''}">${money(unit(l.i))}</small></div>
  <b class="season">${mod(l.i)[l.m]}</b>${l.note?`<p class="note">“${esc(noteText(l.note))}”</p>`:''}
  <label class="chef"><b>${t('Chef','เชฟ')}</b>
  <select id="chef-${l.uid}" data-chef="${o.n}" aria-label="${t('Chef','เชฟ')} · ${ref}">
@@ -249,8 +325,8 @@ function billFlag(o){return o.billRequested?'<p class="bill-requested">'+t('Demo
 function demoBill(o){
  const button='<button class="pill demo-request" data-bill-order="'+o.n+'">'+t(o.billRequested?'View / refresh demo bill':'Request demo bill',o.billRequested?'ดูใบเสร็จตัวอย่าง':'ขอใบเสร็จตัวอย่าง')+'</button>'
  if(!o.billRequested)return button
- const sum=total(o.a),payload='DEMO ONLY - NO MONEY TRANSFER - THB '+sum+' - MALI ORDER '+o.n
- return button+`<section class="demo-bill" id="demo-bill-${o.n}"><div class="over">${table()} · #${o.n}</div><h3>${t('Sample bill — unpaid','บิลตัวอย่าง — ยังไม่ชำระเงิน')}</h3>${o.a.map((l,i)=>`<div class="bill-line"><span><b>1 × ${title(l.i)}</b><small>${mod(l.i)[l.m]}${l.note?' · '+esc(noteText(l.note)):''}</small></span><strong>${money(rows[l.i][4])}</strong></div>`).join('')}<div class="row bill"><strong>${t('Total for this order only','ยอดรวมเฉพาะออเดอร์นี้')}</strong><strong>${money(sum)}</strong></div><h3>${t('QR for this order only (DEMO)','QR เฉพาะออเดอร์นี้ (ตัวอย่าง)')}</h3><div class="demo-code" role="img" aria-label="${t('Non-payment demonstration QR code','รหัส QR ตัวอย่างเท่านั้น')}">${qrSvg(payload)}</div><p class="demo-warning">${t('DEMO ONLY - NO MONEY TRANSFER','ตัวอย่างเท่านั้น · ไม่โอนเงินจริง')}</p><p class="demo-payload">${esc(payload)}</p><button class="plain demo-copy" data-demo-copy="${o.n}">${t('Copy demo reference','คัดลอกหมายเลขตัวอย่าง')}</button></section>`
+ const sum=total(o.a),payload=reference(o)
+ return button+`<section class="demo-bill" id="demo-bill-${o.n}"><div class="over">${typeOf(o)} · ${table()} · #${o.n}</div><h3>${t('Sample bill — unpaid','บิลตัวอย่าง — ยังไม่ชำระเงิน')}</h3>${o.a.map((l,i)=>`<div class="bill-line"><span><b>1 × ${title(l.i)}</b><small>${mod(l.i)[l.m]}${l.note?' · '+esc(noteText(l.note)):''}</small></span><strong class="${unit(l.i)===null?'unknown':''}">${money(unit(l.i))}</strong></div>`).join('')}${subtotal(o.a)}<div class="row bill"><strong>${t('Total for this order only','ยอดรวมเฉพาะออเดอร์นี้')}</strong><strong>${money(sum)}</strong></div>${sum===null?'<p class="demo-warning">'+W('price')+'</p>':`<h3>${t('QR for this order only (DEMO)','QR เฉพาะออเดอร์นี้ (ตัวอย่าง)')}</h3><div class="demo-code" role="img" aria-label="${t('Non-payment demonstration QR code','รหัส QR ตัวอย่างเท่านั้น')}">${qrSvg(payload)}</div><p class="demo-warning">${t('DEMO ONLY - NO MONEY TRANSFER','ตัวอย่างเท่านั้น · ไม่โอนเงินจริง')}</p><p class="demo-payload">${W('note')} · #${o.n}</p><button class="plain demo-copy" data-demo-copy="${o.n}">${t('Copy demo reference','คัดลอกหมายเลขตัวอย่าง')}</button>`}</section>`
 }
 function qrSvg(text){
  const bytes=[...new TextEncoder().encode(text)];if(bytes.length>106)return '';
@@ -274,15 +350,15 @@ const openRows=new Set()
 function activeTicket(o){
  const a=partsFor(o),open=openRows.has(o.id),fresh=o.s===0&&o.version!==undefined
  const summary=[...new Set(a.map(l=>l.i))].map(i=>a.filter(x=>x.i===i).length+' × '+title(i)).join(' · ')
- const time=new Date(o.at).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
+ const time=new Date(o.at).toLocaleTimeString(localeName(),{hour:'2-digit',minute:'2-digit'})
  return `<article id="order-${o.n}" class="panel compactOrder ${fresh?'fresh':'accepted'}">
  <div class="topline"><button class="fold" aria-expanded="${open}" aria-controls="body-${o.n}" data-fold="${o.n}">
- <span class="orderMeta"><b>#${o.n} · ${table()}</b><span class="tag">${fresh?t('New','ใหม่'):states()[o.s]}</span><time>${time}</time></span>
+ <span class="orderMeta"><b>#${o.n} · ${table()} · ${typeOf(o)}</b><span class="tag">${fresh?t('New','ใหม่'):states()[o.s]}</span><time>${time}</time></span>
  <span class="names">${summary}</span>${billFlag(o)}</button>
  ${fresh?'<button class="pill accept" data-accept="'+o.n+'">'+t('Accept','รับออเดอร์')+'</button>':'<small class="count">'+countReady(a)+'</small>'}</div>
  <div class="foldBody" id="body-${o.n}" ${open?'':'inert'}><div><fieldset ${fresh?'disabled':''}>
  ${a.map((l,i)=>kitchenLine(o,l,i)).join('')}
- <div class="row bill"><b>${a.length} ${t(a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
+ ${subtotal(o.a)}<div class="row bill"><b>${itemCount(a.length)}</b><strong>${money(total(o.a))}</strong></div>
  ${o.s===2&&a.every(l=>l.phase===2)?`<button class="pill advance" data-serve="${o.n}">${t('Served','เสิร์ฟแล้ว')}</button>`:''}</fieldset></div></div></article>`
 }
 document.addEventListener('change',e=>{
@@ -295,27 +371,27 @@ function receipt(o){
  const items=a.map(l=>`<li>
   <div><strong>1 × ${title(l.i)}</strong><span>${mod(l.i)[l.m]}</span>${l.note?`<span class="note">“${esc(noteText(l.note))}”</span>`:''}
   <div class="byChef">${chefName(l.chef)} ${badge(l)}</div></div>
-  <b>${money(rows[l.i][4])}</b></li>`).join('')
+  <b>${money(unit(l.i))}</b></li>`).join('')
  const date=new Date(o.servedAt??o.at)
- const locale=th?'th-TH':'en-GB'
+ const locale=localeName()
  const stamp=date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})
  const day=date.toLocaleDateString(locale,{day:'numeric',month:'short'})
  return `<details class="receipt" id="receipt-${o.n}">
  <summary id="summary-${o.n}">
- <strong>#${o.n} · ${table()}</strong><time>${day} · ${stamp}</time>
+ <strong>#${o.n} · ${table()} · ${typeOf(o)}</strong><time>${day} · ${stamp}</time>
  <span class="who">${who}</span>
  <span class="served">${states()[o.s]}</span><b>${money(total(o.a))}</b>
  </summary>
- <div class="breakdown">${billFlag(o)}<ul>${items}</ul><div class="row"><b>${t('Total','รวม')} · ${o.a.length} ${t(o.a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div></div>
+ <div class="breakdown">${billFlag(o)}<ul>${items}</ul><div class="row"><b>${t('Total','รวม')} · ${itemCount(o.a.length)}</b><strong>${money(total(o.a))}</strong></div></div>
  </details>`
 }
 function ticket(o,staff){
  if(staff)return activeTicket(o)
- let time=new Date(o.at).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
- return `<article class="panel ticket"><div class="row"><b>${table()} · #${o.n}</b><small>${time}</small></div>
+ let time=new Date(o.at).toLocaleTimeString(localeName(),{hour:'2-digit',minute:'2-digit'})
+ return `<article class="panel ticket"><div class="row"><b>${table()} · ${typeOf(o)} · #${o.n}</b><small>${time}</small></div>
  <h2 id="current">${states()[o.s]}</h2>
  <div class="progress">${states().map((s,i)=>`<span class="${i<=o.s?'done':''}" ${i===o.s?'aria-current="step"':''}>${s}</span>`).join('')}</div>
- ${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}<span class="chefState">${l.chef?chefName(l.chef)+' · ':''}${badge(l)}</span></div>`).join('')}<div class="row bill"><b>${o.a.length} ${t(o.a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
+ ${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}<span class="chefState">${l.chef?chefName(l.chef)+' · ':''}${badge(l)}</span></div>`).join('')}<div class="row bill"><b>${itemCount(o.a.length)}</b><strong>${money(total(o.a))}</strong></div>
  ${demoBill(o)}</article>`
 }
 function orders(){
@@ -336,14 +412,15 @@ function tracking(){
 function render(move=false){
  const expanded=move?[]:Array.from(document.querySelectorAll('details[open]'),d=>d.id)
  const parts=location.hash.slice(1).split('?')[0].split('/')
- v=staff?'A':['A','B','C'].includes(parts[0])?parts[0]:''
+ v=staff?'A':['A','B','C','D'].includes(parts[0])?parts[0]:''
  const views={menu,cart,kitchen:orders,history:orders,status:tracking,home}
  page=staff?(parts[1]==='history'?'history':'kitchen'):v&&['menu','cart','status'].includes(parts[1])?parts[1]:'home'
+ chooseCart()
  document.body.className=(v||'gallery')+' '+page
- document.documentElement.lang=th?'th':'en'
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr'
  document.title='Mali · '+table()+' · '+(page==='kitchen'||page==='history'?kitchen():t('Order demo','เดโม'))
- $('app').innerHTML=header()+`<main>${connection()}${page==='menu'&&status()?link('status','#'+status().n+' · '+states()[status().s]+' · '+t('View order','ดูรายการ'),'','last'):''}${views[page]()}</main>
- <footer>${v&&!staff?'<a href="#home">A / B / C</a> &nbsp; · &nbsp; ':''}Mali · v7.2 · ${t('Live demo · No real orders or payments','เดโม · ไม่มีการสั่งหรือชำระเงินจริง')}</footer>`
+ $('app').innerHTML=header()+`<main>${connection()}${!staff&&v&&v!=='D'&&baskets.photo.length?'<div class="sync">'+W('back')+'</div>':''}${page==='menu'&&status()?link('status','#'+status().n+' · '+states()[status().s]+' · '+t('View order','ดูรายการ'),'','last'):''}${views[page]()}</main>
+ <footer>${v&&!staff?'<a href="#home">A / B / C / D</a> &nbsp; · &nbsp; ':''}Mali · v7.3 · ${t('Live demo · No real orders or payments','เดโม · ไม่มีการสั่งหรือชำระเงินจริง')}</footer>`
  if(expired)notice()
  for(const a of $('app').querySelectorAll('a[href^="#"]'))a.setAttribute('href',a.getAttribute('href')+suffix)
  if(!confirmed)for(const el of document.querySelectorAll('#send,.accept,.nextPhase,[data-chef],[data-serve],.demo-request'))el.disabled=true
@@ -352,7 +429,7 @@ function render(move=false){
  if(move){scrollTo(0,0);let h=document.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 function go(p){location.hash=v+'/'+p+suffix}
-window.addEventListener('hashchange',()=>{if((location.hash.split('?')[1]||'')!==suffix.slice(1)){location.reload();return}dialog.close();filter=0;render(true)})
+window.addEventListener('hashchange',()=>{if((location.hash.split('?')[1]||'')!==suffix.slice(1)){location.reload();return}dialog.close();filter=0;category=term='';render(true)})
 dialog.addEventListener('close',()=>from?.focus({preventScroll:true}))
 let locked=false
 document.addEventListener('click',async e=>{
@@ -379,6 +456,7 @@ document.addEventListener('click',async e=>{
  return
  }
  if(pending&&(d.quick!==undefined||d.add!==undefined||d.edit!==undefined||d.remove!==undefined||b.id==='combo'))return notice(t('Check your sent order or retry sending the cart.','ตรวจสอบรายการหรือลองส่งซ้ำ'),true)
+ if(d.tab!==undefined){category=['',...Object.keys(categories)][+d.tab];const pos=document.querySelector('.tabs').scrollLeft;render();document.querySelector('.tabs').scrollLeft=pos;return}
  if((d.quick!==undefined&&data.cart.length>=12)||(b.id==='save'&&editing<0&&draft.length+data.cart.length>12)){
  const msg=t('Max 12 portions per ticket.','สูงสุด 12 รายการต่อออเดอร์')
  if(dialog.open)$('conflict').textContent=msg;else notice(msg,true)
@@ -400,6 +478,8 @@ document.addEventListener('click',async e=>{
  if(d.remove!==undefined){data.cart.splice(+d.remove,1);save();render();if(!data.cart.length&&page==='cart')go('menu');return}
  if(d.option!==undefined){
   draft[+d.k].m=+d.option
+  const line=draft[+d.k]
+  if(line.i>100){dialog.querySelector('.selectedPhoto').src=imageFor(line.i,line.m);$('preparation').textContent=prep(line.i,line.m)}
   for(let el of b.parentElement.children)el.setAttribute('aria-pressed',el===b)
   return
  }
@@ -410,8 +490,8 @@ document.addEventListener('click',async e=>{
   return
  }
  if(d.demoCopy){
-  const o=data.orders.find(item=>item.n===Number(d.demoCopy));if(!o)return
-  const payload='DEMO ONLY - NO MONEY TRANSFER - THB '+total(o.a)+' - MALI ORDER '+o.n
+  const o=data.orders.find(item=>item.n===Number(d.demoCopy));if(!o||amount(o.a)===null)return
+  const payload=reference(o)
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(payload).then(()=>$('live').textContent=t('Copied','คัดลอกแล้ว')).catch(()=>{$('live').textContent=t('Select the reference to copy','เลือกหมายเลขเพื่อคัดลอก')})
   return
  }
@@ -422,7 +502,7 @@ document.addEventListener('click',async e=>{
   return
  }
  switch(b.id){
- case 'lang':th=!th;try{localStorage.setItem(key+'lang',th?'th':'en')}catch{}render();$('lang').focus({preventScroll:true});break
+
  case 'combo':edit([0,4]);break
  case 'close':dialog.close();break
  case 'save':
@@ -439,8 +519,12 @@ document.addEventListener('click',async e=>{
   $('live').textContent=t('Order updated','อัปเดตแล้ว')+' · '+money(total(data.cart));break
  case 'send':
   if(!data.cart.length||!confirmed)return
+  if(pending&&pendingKind!==catalog){location.hash=(pendingKind==='photo'?'D':'A')+'/cart'+suffix;return}
+  pendingKind=catalog
   if(!pending){pending=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');save()}
-  if(!await change('order8',{id:pending,items:data.cart}))return
+  const photoOrder=catalog==='photo'
+  const items=photoOrder?data.cart.map(({i,m,note})=>({sku:'D:'+(i-100),m,note})):data.cart
+  if(!await change(photoOrder?'photo':'order8',{id:pending,items}))return
   if(v==='B'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const stub=document.createElement('div');stub.className='flying';stub.textContent='#'+status()?.n+' · '+kitchen();document.body.append(stub)
    setTimeout(()=>stub.remove(),600)
