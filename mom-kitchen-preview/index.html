@@ -1,7 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mom’s Kitchen • Menu concept</title><style>
 :root{--paper:#f8f1df;--cream:#fffaf0;--ink:#1c3931;--soft:#4e5d4e;--olive:#57633e;--line:#c4bd9e;--red:#8b3a35;--shadow:0 8px 24px #4937160f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fffaf0 0,#f5ecd7 74%);color:var(--ink);font:16px/1.45 system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}main{max-width:1050px;margin:auto;padding:18px clamp(14px,4vw,38px) 132px}.tag{margin:0;color:var(--olive);font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.notice{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:0 0 14px;border-bottom:1px dashed var(--line);font-size:.74rem;color:var(--soft)}.notice strong{color:var(--red);letter-spacing:.08em;text-transform:uppercase}.hero{position:relative;overflow:hidden;margin:16px 0 20px;padding:clamp(24px,6vw,58px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(#a6997428 .75px,transparent .75px),linear-gradient(120deg,#fffcf4,#eee4c8);background-size:6px 6px,auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}.hero:has(figure){grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.stamp{width:82px;height:45px;color:var(--olive);margin-bottom:10px}.hero h1{font:600 clamp(2.55rem,7vw,5rem)/.95 Georgia,serif;letter-spacing:-.065em;margin:.2em 0}.hero h1 i{color:var(--red);font-weight:400}.sub{margin:12px 0 0;color:var(--soft);max-width:40ch}.hero figure{margin:0}.hero img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}.hero figcaption{font-size:.69rem;color:var(--soft);margin-top:5px}.tools{display:flex;flex-direction:column;gap:10px}.search{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:0 12px;border:1px solid #9e9878;border-radius:10px;background:var(--cream);color:var(--soft)}.search input{border:0;background:none;color:var(--ink);width:100%;min-height:44px}.tabs{display:flex;gap:6px;overflow:auto;padding:5px 2px 9px;scrollbar-width:thin}.tabs button{background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 13px;white-space:nowrap;font-size:.87rem;font-weight:650}.tabs button[aria-pressed=true]{background:var(--ink);color:#fffaf0;border-color:var(--ink)}.heading{font:600 clamp(1.6rem,4vw,2.5rem) Georgia;margin:24px 0 6px}.hint{margin:0 0 12px;color:var(--soft);font-size:.84rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}.dish{min-width:0;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:var(--shadow)}.dish-summary{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:3px 0;min-height:46px}.num{color:var(--red);font-weight:700;font-size:.72rem;letter-spacing:.08em}.name{font:600 1.08rem/1.22 Georgia,serif;overflow-wrap:anywhere;margin:4px 0}.thai{display:block;font-size:.77rem;color:var(--soft);margin-top:5px}.pricebar{margin-top:8px;min-height:48px;border-top:1px dotted var(--line);display:flex;align-items:end;justify-content:space-between;gap:8px}.pricebar>span{align-self:center;font-size:.88rem;font-weight:720}.pricebar .ask{font-weight:500;color:var(--soft)}.plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font-size:1.43rem;line-height:1;padding:0;flex-shrink:0}.bar{position:fixed;bottom:max(11px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),460px);display:flex;gap:8px;background:var(--cream);padding:8px;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 36px #352b1e40;z-index:1}.primary,.secondary{border:1px solid var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:730}.primary{background:var(--ink);color:#fffaf0}.secondary{background:var(--cream);color:var(--ink)}.bar .primary{width:100%;display:flex;justify-content:space-between;align-items:center}.bar .primary:disabled{opacity:.64;cursor:default}.overlay{position:fixed;inset:0;background:#15251f80;z-index:2;display:grid;place-items:end center}.overlay[hidden],#orderStatus[hidden]{display:none}.sheet{width:min(100%,530px);max-height:85vh;overflow:auto;background:var(--cream);border:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -16px 50px #13241945;padding:19px 18px max(18px,env(safe-area-inset-bottom))}.sheet h2{font:600 1.62rem/1.2 Georgia;margin:5px 0 13px;max-width:85%}.shell{display:flex;align-items:start;justify-content:space-between}.close{background:none;border:1px solid var(--line);border-radius:50%;color:var(--ink);width:44px;height:44px;font-size:21px;flex:none}.sheet textarea{min-height:72px;width:100%;resize:vertical;border:1px solid #9e9878;border-radius:8px;background:#fffcf4;padding:10px;color:var(--ink)}.sheet fieldset{border:1px solid var(--line);margin:0 0 12px;border-radius:10px;padding:7px 8px}.sheet fieldset label{display:inline-flex;align-items:center;gap:5px;margin-right:10px;min-height:44px}.sheet .primary{width:100%;margin-top:12px}.lineitem{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:9px 0;border-bottom:1px dotted var(--line)}.lineitem small{display:block;color:var(--soft);overflow-wrap:anywhere}.qty{display:flex;align-items:center;gap:4px}.qty button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink)}.running{padding:13px;border:1px solid #aea789;border-radius:10px;background:var(--cream);margin:10px 0}.running strong{color:var(--red)}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:85px;z-index:3;padding:8px 14px;color:#fff;background:var(--ink);border-radius:9px;max-width:92vw;white-space:nowrap;font-size:.84rem}#toast:empty{visibility:hidden}@media(max-width:640px){.hero:has(figure){grid-template-columns:1fr}.hero img{aspect-ratio:2/1}.hero{gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dish{padding:9px}.name{font-size:.99rem}}@media(max-width:365px){.grid{grid-template-columns:1fr}.hero h1{font-size:2.48rem}}@media(prefers-reduced-motion:no-preference){.hero,.dish{animation:enter .25s ease-out}@keyframes enter{from{opacity:.5;transform:translateY(3px)}}}
-[hidden]{display:none!important}.rolebuttons{display:flex;gap:8px;margin:16px 0}.rolebuttons button{min-height:44px;border:1px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:999px;padding:0 16px;font-weight:750}.rolebuttons button[aria-pressed=true]{color:white;background:var(--ink)}.dish-photo{display:block;width:100%;aspect-ratio:9/7;object-fit:cover;border-radius:8px;margin:0 0 8px;background:#e9dec3}.dish-summary{padding:0}.ticket{border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:12px;margin:12px 0}.ticket summary{cursor:pointer;padding:4px;font-weight:730}.ticket-line{border-top:1px dotted var(--line);padding:9px 0}.ticket-line small{display:block;color:var(--soft);overflow-wrap:anywhere}.ticket-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.ticket-actions button,.ticket-actions select{color:var(--ink);min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--cream);padding:0 12px}.pill:not(.ticket-actions button),.ticket-actions button.pill{display:inline-block;color:#593a22;background:#f3e2b9;border-radius:24px;padding:3px 10px;font-size:.84rem;font-weight:700}.pill[data-s="1"],.ticket-actions button.pill[data-s="1"]{color:#17376a;background:#dbe9ff}.pill[data-s="2"],.ticket-actions button.pill[data-s="2"]{color:#1d563c;background:#d9f1df}.ticket-line .pill{margin-top:5px}.toolbar-note{font-size:.82rem;color:var(--soft);margin-bottom:14px}.bar .primary{gap:8px;text-align:left}.bar .primary #count{text-align:right;font-size:.85rem}.ticket summary .pill{vertical-align:middle}.pill[data-ready]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#guestpanel{padding-bottom:100px}.ordercard{position:fixed;z-index:1;bottom:calc(max(11px,env(safe-area-inset-bottom)) + 64px);left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),460px);margin:0;padding:9px 12px;box-shadow:0 5px 24px #352b1e30}.ordercard header{display:flex;justify-content:space-between;align-items:center;gap:6px}.ordercard header small{font-size:.7rem;color:var(--soft)}.ordercard summary{cursor:pointer;font-size:.87rem;padding:5px 0}.ordercard .dish-statuses{max-height:28vh;overflow:auto}.ordercard .progress-line{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:.69rem;color:var(--soft);margin-top:3px}.ordercard .progress-line [aria-current=step]{font-weight:800;color:var(--ink);text-decoration:underline}</style><style>/* Sample receipt is local training only, not a payment instrument. */
+[hidden]{display:none!important}.rolebuttons{display:flex;gap:8px;margin:16px 0}.rolebuttons button{min-height:44px;border:1px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:999px;padding:0 16px;font-weight:750}.rolebuttons button[aria-pressed=true]{color:white;background:var(--ink)}.dish-photo{display:block;width:100%;aspect-ratio:9/7;object-fit:cover;border-radius:8px;margin:0 0 8px;background:#e9dec3}.dish-summary{padding:0}.ticket{border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:12px;margin:12px 0}.ticket summary{cursor:pointer;padding:4px;font-weight:730}.ticket-line{border-top:1px dotted var(--line);padding:9px 0}.ticket-line small{display:block;color:var(--soft);overflow-wrap:anywhere}.ticket-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.ticket-actions button,.ticket-actions select{color:var(--ink);min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--cream);padding:0 12px}.pill:not(.ticket-actions button),.ticket-actions button.pill{display:inline-block;color:#593a22;background:#f3e2b9;border-radius:24px;padding:3px 10px;font-size:.84rem;font-weight:700}.pill[data-s="1"],.ticket-actions button.pill[data-s="1"]{color:#17376a;background:#dbe9ff}.pill[data-s="2"],.ticket-actions button.pill[data-s="2"]{color:#1d563c;background:#d9f1df}.ticket-line .pill{margin-top:5px}.toolbar-note{font-size:.82rem;color:var(--soft);margin-bottom:14px}.bar .primary{gap:8px;text-align:left}.bar .primary #count{text-align:right;font-size:.85rem}.ticket summary .pill{vertical-align:middle}.pill[data-ready]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#guestpanel{padding-bottom:100px}.ordercard{position:fixed;z-index:1;bottom:calc(max(11px,env(safe-area-inset-bottom)) + 64px);left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),460px);margin:0;padding:9px 12px;box-shadow:0 5px 24px #352b1e30}.ordercard header{display:flex;justify-content:space-between;align-items:center;gap:6px}.ordercard header small{font-size:.7rem;color:var(--soft)}.ordercard summary{cursor:pointer;font-size:.87rem;padding:5px 0}.ordercard .dish-statuses{max-height:28vh;overflow:auto}.ordercard .progress-line{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:.69rem;color:var(--soft);margin-top:3px}.ordercard .progress-line [aria-current=step]{font-weight:800;color:var(--ink);text-decoration:underline}.dish{display:flex;flex-direction:column}
+.dish-photo{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.dish-photo[hidden]{display:none}
+.dish-summary{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.customize-link{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:9px;font-size:.9rem;font-weight:700;color:var(--red)}
+.customize-link span{font-size:1.22rem}
+.dish-summary:hover .customize-link{text-decoration:underline}
+.pricebar{margin-top:5px}
+.sheet{overscroll-behavior:contain;max-height:92dvh}
+.sheet:has(#custom) .shell{position:sticky;top:-19px;background:var(--cream);z-index:1;padding:8px 0 3px}
+.sheet:has(#custom) h2{font-size:clamp(1.23rem,5.5vw,1.58rem);margin:3px 0 5px;overflow-wrap:anywhere}
+.dish-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dish-meta .thai{font-size:1rem;margin:0}
+.dish-meta strong{white-space:nowrap;color:var(--red)}
+.dish-focus{margin:0 0 15px;position:relative}
+.dish-focus img{display:block;aspect-ratio:1;width:min(100%,340px);height:auto;margin:auto;border-radius:14px}
+.dish-focus figcaption{color:var(--soft);text-align:center;font-size:.82rem;margin-top:4px;min-height:1.25em}
+.method{border-top:1px solid var(--line);padding:14px 0 16px}
+.method h3{font:600 1.2rem Georgia,serif;margin:0 0 6px}
+.method p{margin:0;line-height:1.5}
+#custom fieldset{min-width:0}
+#custom input{accent-color:var(--ink)}
+#custom textarea{margin-top:6px}
+#custom label{cursor:pointer}
+.hero figcaption{font-size:.8rem}
+.overlay:not([hidden])~#toast,body:has(#custom):has(.overlay:not([hidden])) #toast{display:none}
+.hero h1 i{display:inline-block}
+@media(max-width:600px){.hero{padding:18px;gap:12px;margin:10px 0 14px}.hero img{aspect-ratio:2.5}.hero .sub{margin:8px 0 0}.sheet:has(#custom){padding-top:8px}.sheet:has(#custom) .shell{top:-8px}.dish-focus img{width:min(100%,37dvh)}}
+@media(max-width:600px){
+ .hero:has(figure){grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:10px 14px;padding:14px}
+ .hero h1{font-size:clamp(1.9rem,9vw,2.65rem);margin:6px 0 0}
+ .hero .tag{font-size:.66rem;letter-spacing:.08em;margin:0}
+ .hero .stamp,.hero .sub{display:none}
+ .hero figure{display:contents}
+ .hero img{aspect-ratio:1.25;object-position:center 68%}
+ .hero figcaption{grid-column:1/-1;margin:0;font-size:.75rem}
+ .heading{margin-top:14px}
+ .rolebuttons{margin:10px 0}
+}
+</style><style>/* Sample receipt is local training only, not a payment instrument. */
 .guest-portion{position:relative;padding-bottom:.55rem}.guest-portion>.phase{margin-top:.1rem}
 .demo-request{margin-top:12px;min-height:44px;width:fit-content;max-width:100%}
 .demo-bill{background:var(--paper,#fff);border:1px solid currentColor;border-radius:20px;padding:16px;margin:14px 0;color:var(--ink,#281b12)}
@@ -20,8 +59,8 @@
 <div class="notice"><strong>Independent concept</strong><span>Unofficial demo · No real orders</span></div>
 <div class="rolebuttons" role="group" aria-label="Demo view"><button type="button" id="guesttab" aria-pressed="true">Guest menu</button><button type="button" id="kitchentab" aria-pressed="false">Kitchen</button></div><div id="guestpanel"><header class="hero"><div>
 <svg class="stamp" viewBox="0 0 100 55" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 49c10-7 16 2 25-2 10-5 16-3 24 0 10 3 17-6 27-2 6 2 11 3 16 0M37 41v-9c-6 1-12-4-10-10 1-5 6-7 10-5-1-5 4-10 9-10 6 0 10 4 11 9 6-3 12 1 12 7 0 6-5 9-11 8v9M37 39h21M45 32l-2-5m9 5 2-5"/></g></svg>
-<p class="tag">Thai kitchen · Table 7</p><h1>Mom’s <i>Kitchen</i></h1><p class="sub">A digital take on the printed menu with verified Thai names. Photos are from the printed menu and are illustrative; serving may differ.</p>
-</div><figure><img src="food.jpg" width="1536" height="1024" alt="Illustrative photo of Thai rice, soup and curry"><figcaption>Illustrative photo, not a photograph from the restaurant.</figcaption></figure></header>
+<p class="tag">Thai kitchen · Table 7</p><h1>Mom’s <i>Kitchen</i></h1><p class="sub">Explore the menu in English and Thai. Tap a dish to see how it’s typically prepared and choose your options.</p>
+</div><figure><img src="food.jpg?v=mk599" fetchpriority="high" width="1536" height="1024" alt="Shrimp pad Thai, jasmine rice and green curry"><figcaption>AI illustrations. Ingredients and presentation may vary.</figcaption></figure></header>
 
 <div class="tools">
 <label class="search" for="find"><span aria-hidden="true">⌕</span><input id="find" type="search" placeholder="Search dishes, Thai names or numbers" aria-label="Search dishes"></label>
@@ -39,18 +78,164 @@ const M=[{"c":"Main Courses","n":1,"e":"Sliced pork or chicken with Thai basil a
 let cat='All',cart=[],lastFocus=null,toastTimer; const q=id=>document.getElementById(id), money=p=>'฿'+p, E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderTabs(){q('tabs').innerHTML=cats.map(x=>'<button type="button" aria-pressed="'+(cat===x)+'">'+E(x)+'</button>').join('');[...q('tabs').children].forEach((b,i)=>b.onclick=()=>{cat=cats[i];renderTabs();q('tabs').children[i].focus();render()})}
 function ping(s){q('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>q('toast').textContent='',1250)}
-function show(title,html){if(q('overlay').hidden)lastFocus=document.activeElement;q('dialogTitle').textContent=title;q('body').innerHTML=html;q('overlay').hidden=false;document.body.style.overflow='hidden';q('close').focus()}
+function show(title,html){if(q('overlay').hidden)lastFocus=document.activeElement;q('dialogTitle').textContent=title;q('body').innerHTML=html;q('overlay').hidden=false;document.body.style.overflow='hidden';q('overlay').querySelector('.sheet').scrollTop=0;q('close').focus({preventScroll:true})}
 function hide(){q('overlay').hidden=true;document.body.style.overflow='';if(lastFocus&&!lastFocus.disabled)lastFocus.focus();else q('find').focus()}
-q('menu').onclick=e=>{let b=e.target.closest('button');if(!b)return;let id=b.dataset.add||b.dataset.info;let d=M.find(x=>x.n===Number(id));if(!d)return;if(b.dataset.add){let o=/pork or chicken/i.test(d.e)?'Pork':/shrimp or squid/i.test(d.e)?'Shrimp':'';cart=add(cart,d,'',o);paintCart();ping('Added to demo order')}else detail(d)};
+q('menu').onclick=e=>{let b=e.target.closest('button');if(!b)return;let id=b.dataset.add||b.dataset.info;let d=M.find(x=>x.n===Number(id));if(!d)return;if(b.dataset.add){let o=optionsFor(d)[0]||'';cart=add(cart,d,'',o);paintCart();ping('Added to demo order')}else detail(d)};
 q('body').onclick=e=>{let b=e.target.closest('[data-step]');if(!b)return;let row=cart[Number(b.dataset.i)];if(!row)return;cart=step(cart,row.k,Number(b.dataset.step));paintCart();order();let restored=q('body').querySelector('[data-i="'+b.dataset.i+'"][data-step="'+b.dataset.step+'"]');if(restored)restored.focus()};
 q('close').onclick=hide;q('overlay').onclick=e=>{if(e.target===q('overlay'))hide()};q('cartbtn').onclick=order;q('find').oninput=render;
 document.addEventListener('keydown',e=>{if(q('overlay').hidden)return;if(e.key==='Escape'){hide();return}if(e.key!=='Tab')return;let a=[...q('overlay').querySelectorAll('button:not(:disabled),input,textarea')];if(!a.length)return;if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===a.at(-1)){e.preventDefault();a[0].focus()}});
 
-const labels=['Waiting','Cooking','Ready']; let view='guest', orders=[]; const imageFallback=(image)=>{image.onerror=null;image.src='food.jpg';image.alt='Illustrative Thai meal photo';const caption=image.parentElement.querySelector('[data-img-note]');if(caption)caption.hidden=false}; window.imageFallback=imageFallback;
+const labels=['Waiting','Cooking','Ready']; let view='guest', orders=[];
+const preparation={
+  "1": "Thin slices of {protein} cook quickly in a hot wok. Holy basil goes in at the end so its peppery aroma carries over the rice.",
+  "2": "Minced pork is broken into small pieces as it browns, then tossed with chilli and holy basil. The juices soak into the rice.",
+  "3": "Crisp pork belly gets a quick toss with chilli and basil so the skin keeps its crunch. Served with rice.",
+  "4": "Shrimp are stir-fried just until they curl, then finished with fragrant holy basil and served over rice.",
+  "5": "Rich preserved egg wedges are paired with hot basil stir-fry. The soft yolk blends with the sauce over the rice.",
+  "6": "Squid cooks briefly over high heat to keep it tender. Holy basil adds a peppery finish to the rice dish.",
+  "7": "Mixed seafood is tossed in a hot wok with chilli and fresh holy basil. Steamed rice balances the heat.",
+  "8": "Pieces of sea bass are lightly browned, then gently folded into the basil stir-fry so the fish stays in flakes.",
+  "9": "Pork, chicken and seafood are cooked in stages and tossed together with basil before serving with rice.",
+  "10": "Slices of smooth Vietnamese-style pork sausage are seared at the edges and tossed with holy basil. Served with rice.",
+  "11": "In pad cha, {protein} is stir-fried with fresh chilli and aromatic herbs. Green peppercorns often give it a lively bite.",
+  "12": "Seafood gets a short, hot stir-fry with chilli and herbs. This pad cha is served with steamed rice.",
+  "13": "Catfish pieces are fried until crisp, then tossed with spicy herbs just before serving over rice.",
+  "14": "Red curry paste is fried until fragrant before thin slices of {protein} are tossed through it. Served with rice.",
+  "15": "Seafood cooks quickly in fried red curry paste, which coats each piece in a thin, spicy layer. Served with rice.",
+  "16": "Crispy pork is folded through fragrant red curry paste at the last moment, keeping the edges crunchy. Served with rice.",
+  "18": "Chinese kale stems are stir-fried first, followed by the leaves and crispy pork. The greens stay bright and crisp.",
+  "19": "Crisp pork belly is tossed with finely chopped chilli and salt. Steamed rice catches the savoury crumbs.",
+  "20": "The wok brings together {protein}, yellow curry powder and beaten egg. Soft curds cling to the meat and rice.",
+  "22": "Thin strips of {protein} are browned and finished with fragrant fried garlic. The crisp garlic adds texture to each bite of rice.",
+  "23": "Seafood is seared briefly, then topped with toasted garlic and served with steamed rice.",
+  "24": "Beaten eggs and minced pork go into hot oil. The edges puff up and turn golden around a softer centre.",
+  "25": "Chopped shrimp are folded into beaten eggs before frying. The fluffy omelet is served over rice.",
+  "26": "Slices of {protein} are stir-fried with banana peppers until the peppers soften but still have a little bite.",
+  "27": "Seafood and sliced banana peppers cook together in a light stir-fry, served alongside steamed rice.",
+  "28": "The firmer vegetables go into the wok first. Sliced {protein} and oyster sauce bring the stir-fry together over rice.",
+  "29": "Seafood and mixed vegetables are quickly tossed with oyster sauce until glossy. Served with rice.",
+  "30": "Flat rice noodles are tossed with {protein} in a sweet-tart tamarind sauce. Fresh sprouts add crunch.",
+  "31": "Shrimp are seared before the rice noodles go into the wok. A tangy tamarind glaze coats the noodles.",
+  "32": "Wide rice noodles are left briefly against the hot wok to caramelise, then tossed with soy sauce and {protein}.",
+  "33": "Wide noodles pick up a smoky edge from the wok before they are tossed with seafood and dark soy sauce.",
+  "34": "Glass noodles, greens and thin slices of {protein} simmer together in broth. Thai suki is often served with a tangy dipping sauce.",
+  "35": "Seafood cooks gently in broth with glass noodles and greens. A spoonful of suki sauce adds a tangy kick.",
+  "36": "Wide noodles are seared separately, then covered with silky gravy and tender pieces of {protein}.",
+  "37": "A light, thickened gravy with seafood is ladled over wide, wok-seared noodles just before serving.",
+  "38": "Wok-seared noodles are topped with a glossy gravy combining pork, chicken and seafood.",
+  "39": "Cooked rice is tossed over high heat with small pieces of {protein} until the grains separate and lightly toast.",
+  "40": "Shrimp are seared and tossed through hot rice so their juices season the grains.",
+  "41": "Squid is cooked briefly and folded into wok-fried rice to keep the pieces tender.",
+  "42": "Rice is stir-fried in small batches with a mix of toppings. Ask the team which ingredients are in today’s mix.",
+  "43": "Crumbled fermented pork is browned in the wok. Its tangy flavour cuts through the richness of the fried rice.",
+  "44": "Slices of Chinese sausage are lightly caramelised before the rice goes in, giving the grains a sweet, savoury flavour.",
+  "45": "Roasted red chilli paste melts into the wok juices and gives the {protein} a sweet, smoky glaze.",
+  "46": "A quick stir-fry coats the {protein} with roasted chilli paste. The sauce is glossy, with a gentle smoky sweetness.",
+  "47": "Cracked black pepper is toasted in the wok, then tossed with sliced {protein} and a savoury sauce.",
+  "48": "The {protein} is seared briefly and finished with cracked black pepper for a warm, fragrant bite.",
+  "49": "Thin slices of wild boar are stir-fried with a spicy paste and aromatic herbs. The meat has a firmer bite than pork.",
+  "50": "Crispy pork belly goes into a hot wok with fried red curry paste. The sauce clings to the crackling.",
+  "51": "Mixed seafood is cooked quickly in fragrant red curry paste until the sauce lightly coats each piece.",
+  "52": "A spicy red curry paste is fried until aromatic, then tossed with {protein} over high heat.",
+  "53": "Bite-sized pieces of crispy pork belly are tossed in a hot, mostly dry wok with chilli and salt.",
+  "55": "The {protein} is stir-fried with yellow curry powder. Beaten egg is folded in to make a soft, rich coating.",
+  "56": "The wok gives the {protein} a light sear while the mixed vegetables stay crisp. Oyster sauce adds a glossy finish.",
+  "57": "Firm vegetables cook first. Seafood goes in near the end with oyster sauce for a light glaze.",
+  "58": "Chinese kale is cooked over high heat with crispy pork, leaving a contrast of tender leaves, firm stems and crackling.",
+  "59": "Tender baby cabbage shoots are tossed quickly with slices of pork belly so the leaves keep their crunch.",
+  "60": "Pieces of pork are deep-fried until crisp, then finished with golden garlic for extra crunch.",
+  "61": "Chicken is browned in the wok and tossed in a savoury glaze. Toasted cashews go in last to keep them crunchy.",
+  "62": "Tender melinjo leaves are wilted in a hot wok, then folded into softly scrambled egg.",
+  "63": "A small amount of shrimp paste is fried until fragrant, then worked through the pork for a deep, salty flavour.",
+  "64": "Sator beans are stir-fried briefly in a spicy paste. They keep a firm bite and have a distinctive pungent aroma.",
+  "65": "Warm crispy pork is tossed with fresh herbs and a tart chilli-lime dressing just before serving.",
+  "66": "Salted eggs are cut into wedges and dressed with chilli and lime. The rich yolks soften into the dressing.",
+  "67": "Preserved eggs are sliced into wedges and gently mixed with fresh herbs and a sharp chilli dressing.",
+  "68": "Eggs are fried until the edges blister, then cut into pieces and tossed in a bright chilli-lime dressing.",
+  "69": "Sliced Chinese sausage is browned, then tossed with fresh vegetables and a tart dressing to balance its sweetness.",
+  "70": "Glass noodles are softened, drained and mixed with cooked minced pork while still warm so they soak up the dressing.",
+  "71": "A mix of cooked ingredients is tossed with fresh vegetables and a sharp chilli dressing. Ask which ingredients are in today’s mix.",
+  "72": "Curly instant noodles are briefly cooked, drained and tossed with {protein} and a tangy chilli dressing.",
+  "73": "Springy instant noodles are drained and tossed with freshly cooked seafood, herbs and a tart lime dressing.",
+  "74": "Slices of Vietnamese-style pork sausage are warmed briefly and mixed with herbs, onion and chilli-lime dressing.",
+  "75": "Aromatic broth is simmered with {protein}. Chilli and a squeeze of lime give tom yum its hot, sour finish.",
+  "76": "Seafood is poached in a broth infused with lemongrass and lime leaves. Fresh lime sharpens the soup at the end.",
+  "77": "Soft rounds of egg tofu are warmed gently in a clear, mild broth so they stay intact.",
+  "78": "Chicken simmers in coconut milk scented with galangal and lemongrass. Lime balances the creamy broth.",
+  "79": "Seafood is gently poached in a fragrant coconut broth with galangal and a bright lime finish.",
+  "80": "Sea bass and tender coconut shoots simmer in a thin, tangy curry broth. The shoots keep a delicate crunch.",
+  "81": "Slices of bamboo shoot absorb the sour curry broth before the sea bass is added and gently simmered.",
+  "82": "Mixed vegetables simmer in a sharp, sour broth. Shrimp go in near the end to stay tender.",
+  "83": "Green curry paste is cooked with coconut milk, then simmered with {protein} and finished with fresh herbs.",
+  "84": "Seafood is gently cooked in green curry paste and coconut milk. Fresh herbs lift the rich sauce.",
+  "85": "Panang curry is reduced until thick enough to coat slices of {protein}. Fine slivers of lime leaf add fragrance.",
+  "86": "Seafood cooks briefly in rich panang curry. Coconut cream gives the sauce a smooth, velvety texture.",
+  "87": "{choice} simmers in a clear, spicy broth with fresh herbs. Lime gives this style of tom yum a bright, sour finish.",
+  "88": "An egg is fried in hot oil until the white puffs at the edges and turns golden.",
+  "89": "Plain rice is steamed until tender, then rested briefly so the grains stay light and fluffy.",
+  "90": "Choose a small or large bottle of still water.",
+  "91": "Ask the team which soft drinks are available today. The drinks shown are examples."
+};
+function optionsFor(d) {
+  if (d.n === 87) return ['Seafood', 'Pork', 'Chicken', 'Mixed'];
+  if (d.n === 90) return ['Small', 'Large'];
+  if (/pork or chicken/i.test(d.e)) return ['Pork', 'Chicken'];
+  if (/shrimp or squid/i.test(d.e)) return ['Shrimp', 'Squid'];
+  return [];
+}
+function imageFor(d, choice) {
+  const variant = choice && (d.n === 90 || optionsFor(d)[0] !== choice);
+  return 'food/' + String(d.n).padStart(2, '0') + (variant ? '-' + choice.toLowerCase() : '') + '.jpg?v=mk599';
+}
+function describeDish(d, option) {
+  const description = preparation[d.n].replace('{protein}',option.toLowerCase()).replace('{choice}', option === 'Mixed' ? 'A mix of meat and seafood' : option);
+  return description.replace(/^The (pork|chicken|squid|shrimp) is/, (_,p) => p==='shrimp'?'Shrimp are':'The '+p+' is');
+}
+
 const unit=p=>Number.isFinite(p)?money(p):'Ask staff', priceSummary=c=>{const pending=c.some(x=>!Number.isFinite(M.find(d=>d.n===x.id)?.p));const known=c.some(x=>Number.isFinite(M.find(d=>d.n===x.id)?.p));return (known?money(total(c,M)):'')+(pending?(known?' + price pending':'Price pending'):'')};
-function render(){let term=q('find').value.trim().toLowerCase(),f=M.filter(d=>(cat==='All'||cat===d.c)&&(!term||(d.e+' '+d.l+' '+d.n).toLowerCase().includes(term)));if(!term&&cat==='All')f.sort((a,b)=>Number(b.p!==null)-Number(a.p!==null)||a.n-b.n);q('current').textContent=cat==='All'?'Menu':cat;q('hint').textContent=f.length+' dishes · Unverified prices are marked “Ask staff.”';q('menu').innerHTML=f.map(d=>'<article class="dish"><button class="dish-summary" type="button" data-info="'+d.n+'" aria-label="'+E(d.e)+' details"><img class="dish-photo" loading="lazy" decoding="async" src="food/'+String(d.n).padStart(2,'0')+'.jpg" alt="" onerror="imageFallback(this)"><span class="num">'+String(d.n).padStart(2,'0')+' / '+E(d.c)+'</span><span class="name" style="display:block">'+E(d.e)+'</span>'+(d.l?'<span class="thai" lang="th">'+E(d.l)+'</span>':'')+'<small class="thai" data-img-note hidden>Illustrative photo</small></button><div class="pricebar"><span class="'+(d.p===null?'ask':'')+'">'+unit(d.p)+'</span><button class="plus" type="button" aria-label="Quick add '+E(d.e)+'" data-add="'+d.n+'">+</button></div></article>').join('')||'<p>No dishes match your search.</p>'}
+function render(){let term=q('find').value.trim().toLowerCase(),f=M.filter(d=>(cat==='All'||cat===d.c)&&(!term||(d.e+' '+d.l+' '+d.n).toLowerCase().includes(term)));if(!term&&cat==='All')f.sort((a,b)=>Number(b.p!==null)-Number(a.p!==null)||a.n-b.n);q('current').textContent=cat==='All'?'Menu':cat;q('hint').textContent=f.length+' dishes · Unverified prices are marked “Ask staff.”';q('menu').innerHTML=f.map(d=>'<article class="dish"><button class="dish-summary" type="button" data-info="'+d.n+'" aria-label="Customize '+E(d.e)+'"><img class="dish-photo" loading="lazy" decoding="async" width="599" height="599" sizes="auto, (max-width:600px) 46vw, 250px" srcset="thumbs/'+String(d.n).padStart(2,'0')+'.webp 340w, '+imageFor(d)+' 599w" src="'+imageFor(d)+'" alt="" onerror="this.hidden=true"><span class="num">'+String(d.n).padStart(2,'0')+' / '+E(d.c)+'</span><span class="name" style="display:block">'+E(d.e)+'</span>'+(d.l?'<span class="thai" lang="th">'+E(d.l)+'</span>':'')+'<span class="customize-link">Customize <span aria-hidden="true">›</span></span></button><div class="pricebar"><span class="'+(d.p===null?'ask':'')+'">'+unit(d.p)+'</span><button class="plus" type="button" aria-label="Quick add '+E(d.e)+'" data-add="'+d.n+'">+</button></div></article>').join('')||'<p>No dishes match your search.</p>'}
 function paintCart(){const n=cart.reduce((s,x)=>s+x.q,0);q('count').textContent=n?n+' · '+priceSummary(cart):'0 items';q('cartbtn').disabled=!n}
-function detail(d){let opts=/pork or chicken/i.test(d.e)?['Pork','Chicken']:/shrimp or squid/i.test(d.e)?['Shrimp','Squid']:[];show(d.e,(d.l?'<p class="thai" lang="th">'+E(d.l)+'</p>':'')+'<p><strong>'+unit(d.p)+'</strong></p><form id="custom">'+(opts.length?'<fieldset><legend>Choose an option</legend>'+opts.map((o,i)=>'<label><input type="radio" name="option" value="'+o+'" '+(!i?'checked':'')+'>'+o+'</label>').join('')+'</fieldset>':'')+'<label for="note">Optional kitchen note</label><textarea id="note" name="note" maxlength="100" placeholder="e.g. Less spicy"></textarea><small>Use sample notes only.</small><button class="primary">Add to demo order</button></form>');q('custom').onsubmit=e=>{e.preventDefault();let v=new FormData(e.target);cart=add(cart,d,v.get('note').trim(),v.get('option')||'');paintCart();hide();ping('Added to demo order')}}
+function detail(d) {
+  const opts = optionsFor(d);
+  show(d.e, `
+    <div class="dish-meta"><span class="thai" lang="th">${E(d.l)}</span><strong>${unit(d.p)}</strong></div>
+    <figure class="dish-focus">
+      <img id="selectedPhoto" width="599" height="599" alt="">
+      <figcaption id="selectedLabel"></figcaption>
+    </figure>
+    <form id="custom">
+      ${opts.length ? '<fieldset><legend>'+(d.n===90?'Bottle size':'Choose an option')+'</legend>'+opts.map((o,i)=>'<label><input type="radio" name="option" value="'+o+'" '+(!i?'checked':'')+'>'+o+'</label>').join('')+'</fieldset>' : ''}
+      <section class="method"><h3>${d.n>=90?'About this drink':'How it’s typically prepared'}</h3>
+      <p id="preparation" aria-live="polite"></p></section>
+      <label for="note">Optional kitchen note</label>
+      <textarea id="note" name="note" maxlength="100" placeholder="e.g. ${d.n>=90?'No ice':'Less spicy'}"></textarea>
+      <small>Use sample notes only.</small>
+      <button class="primary">Add to demo order</button>
+    </form>`);
+  const form=q('custom');
+  function updateDish() {
+    const choice=new FormData(form).get('option')||'';
+    const photo=q('selectedPhoto');
+    const label=q('selectedLabel');
+    const name=choice ? d.e+' · '+choice : d.e;
+    photo.alt=name;
+    photo.style.visibility='hidden';
+    photo.onload=()=>{photo.style.visibility='visible';label.textContent=choice ? 'Illustration · '+choice : 'Illustration'};
+    photo.onerror=()=>{photo.style.visibility='hidden';label.textContent='Image unavailable'};
+    photo.src=imageFor(d,choice);
+    label.textContent=choice||'';
+    q('preparation').textContent=describeDish(d,choice);
+  }
+  form.onchange=e=>{if(e.target.name==='option')updateDish()};
+  updateDish();
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const v=new FormData(form);
+    cart=add(cart,d,v.get('note').trim(),v.get('option')||'');
+    paintCart();hide();ping('Added to demo order');
+  };
+}
+
 function order(){show('Your demo order',cart.length?cart.map((x,i)=>{let d=M.find(d=>d.n===x.id);return '<div class="lineitem"><span><strong>'+E(d.e)+'</strong><small>'+E([x.opt,x.n].filter(Boolean).join(' · '))+'</small><small>'+(Number.isFinite(d.p)?money(d.p*x.q):'Price pending · Ask staff')+'</small></span><span class="qty"><button data-i="'+i+'" data-step="-1" aria-label="Remove one '+E(d.e)+'">−</button><b>'+x.q+'</b><button data-i="'+i+'" data-step="1" aria-label="Add one '+E(d.e)+'">+</button></span></div>'}).join('')+'<p><b>Subtotal: '+priceSummary(cart)+'</b></p><p class="hint">Demo only. The order appears in the Kitchen tab on this device.</p><button class="primary" id="send">Place test order</button>':'<p>Nothing in your demo order yet.</p>');if(q('send'))q('send').onclick=()=>{orders.unshift({id:(orders[0]?.id||0)+1,subtotal:priceSummary(cart),parts:cart.flatMap(x=>Array.from({length:x.q},()=>({id:x.id,n:x.n,opt:x.opt,chef:'',s:0})))});save();cart=[];paintCart();hide();paintKitchen();ping('Test order visible in Kitchen')}}
 function save(){try{sessionStorage.setItem('mom-orders-v2',JSON.stringify(orders))}catch{}}
 try{const saved=JSON.parse(sessionStorage.getItem('mom-orders-v2'));if(Array.isArray(saved))orders=saved}catch{}
