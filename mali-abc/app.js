@@ -74,7 +74,7 @@ document.addEventListener('change',e=>{
  const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)
  render();$('lang').focus({preventScroll:true})
 })
-const staff=/\/kitchen\/(index\.html)?$/.test(location.pathname)
+let staff=/\/kitchen\/(index\.html)?$/.test(location.pathname)
 const api='https://mali-live-demo-backend.tripsih.chatgpt.site/api'
 const params=new URLSearchParams(location.hash.split('?')[1]||'')
 const valid=x=>/^[a-f0-9]{32}$/.test(x||'')
@@ -83,6 +83,51 @@ const notes=()=>t(['No note','On the side','Serve first','Serve together'],['ไ
 const noteText=n=>n?notes()[n]:''
 const ownerSlot='mali.abc.owner.v72', suffix=location.hash.includes('?')?'?'+location.hash.split('?')[1]:''
 const invited=!!suffix
+let managerKey='',lastGuest='home'
+const lx=(...entries)=>entries[['en','th','ru','uk','he','fr'].indexOf(lang)]
+const guestText=()=>lx('Guest','ลูกค้า','Гость','Гість','אורח','Client')
+const scopeText=()=>lx('Demo view','มุมมองเดโม','Режим демо','Режим демо','תצוגת הדגמה','Vue démo')
+function switcher(){
+ if(invited)return ''
+ return `<div class="roles"><div role="group" aria-label="${scopeText()}">
+ <button type="button" id="openGuest" aria-pressed="${!staff}" ${!confirmed?'disabled':''}>${guestText()}</button>
+ <button type="button" id="openKitchen" aria-pressed="${staff}" ${!confirmed?'disabled':''}>${kitchen()}</button>
+ </div></div>`
+}
+function changeRole(next){
+ if(invited||locked||!confirmed||next===staff)return
+ if(!staff){
+  lastGuest=location.hash.slice(1)||'home'
+  try{sessionStorage.setItem('return-'+room,lastGuest)}catch{}
+ }else{
+  try{lastGuest=sessionStorage.getItem('return-'+room)||'home'}catch{}
+ }
+ if(!/^[ABCD]\/(menu|cart|status)$/.test(lastGuest))lastGuest='home'
+ rev++;staff=next;token=staff?kitchenKey:guest
+ key='mali-abc-v7-'+(staff?'k':'g')+'-'+room
+ if(!staff){read();$('toast').hidden=true}
+ if(staff){try{seen=new Set(JSON.parse(sessionStorage.getItem(key+'seen')||'[]'))}catch{}alertOrders(data.orders)}
+ history.replaceState(null,'',base+(staff?'kitchen/':'')+'?lang='+lang+'#'+(staff?'A/kitchen':lastGuest))
+ filter=0;term=category='';notice();render(true);poll()
+}
+const stageNames=()=>[t('New','ใหม่'),states()[1],lx('Preparing','กำลังปรุง','Готовится','Готується','בהכנה','En préparation'),lx('Partly ready','พร้อมบางส่วน','Частично готов','Частково готове','מוכן חלקית','Partiellement prêt'),states()[2],states()[3]]
+function stageOf(o){
+ if(o.s===3)return 5
+ if(o.s===2)return 4
+ if(o.a.some(x=>x.phase===2))return 3
+ if(o.a.some(x=>x.phase===1))return 2
+ return o.s===1?1:0
+}
+function stageChip(o){
+ const i=stageOf(o)
+ return '<span class="stageChip" data-step="'+i+'"><span aria-hidden="true">'+['✦','✓','◷','◐','✓✓','✧'][i]+'</span> '+stageNames()[i]+'</span>'
+}
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dialog.open&&!$('analysisDialog')?.open&&window.parent!==window){
+  e.preventDefault();window.parent.postMessage('mali-close',location.origin)
+ }
+})
+
 const compact=x=>btoa(String.fromCharCode(...x.match(/../g).map(h=>parseInt(h,16)))).replaceAll('+','-').replaceAll('/','_').slice(0,22)
 function decodeKey(x){
  if(valid(x))return x
@@ -100,11 +145,11 @@ function loadOwner(){
  if(p?.expires>Date.now()&&[p.s,p.k,p.g].every(valid))return p}catch{}
 }
 function setOwner(p){
- room=p.s;guest=p.g;kitchenKey=p.k;token=staff?p.k:p.g;expires=p.expires
+ managerKey=valid(p.manager)?p.manager:'';room=p.s;guest=p.g;kitchenKey=p.k;token=staff?p.k:p.g;expires=p.expires
  key='mali-abc-v7-'+(staff?'k':'g')+'-'+room
 }
 async function createOwner(){
- const p=loadOwner()||await call('create')
+ const p=loadOwner()||await call('create',{owner:true})
  if(![p.s,p.g,p.k].every(valid))throw Error()
  setOwner(p)
  try{localStorage.setItem(ownerSlot,JSON.stringify(p))}catch{}
@@ -124,7 +169,7 @@ async function connect(){
  finally{connecting=false}
 }
 function problem(e){
- if([401,403].includes(e.code)){expired=true;confirmed=false;notice();render();return}
+ if([401,403].includes(e.code)){expired=true;confirmed=false;$('analysisDialog').close();notice();render();return}
  if(e.code===429){notice(t('Demo limit reached. Try later.','ถึงขีดจำกัดแล้ว โปรดลองภายหลัง'),true)}
  else if(e.code===409){notice(t('Another cook updated this order. Review the latest version.','มีการอัปเดตแล้ว โปรดตรวจสอบรายการล่าสุด'),true);return}
  else notice()
@@ -152,7 +197,7 @@ function sharing(){
  const copy='<button id="copyGuest" class="plain">'+t('Copy guest link','คัดลอกลิงก์ลูกค้า')+'</button>'
  const fallback='<input id="fallback" readonly hidden aria-label="'+t('Copy link','คัดลอกลิงก์')+'">'
  if(staff)return `<section class="staffShare"><div>${copy}<small>${t('Until','ถึง')} ${until}</small></div><div><button id="copyStaff" class="plain">${t('Copy kitchen link','คัดลอกลิงก์ครัว')}</button><small>${t('Share with staff only','สำหรับพนักงานเท่านั้น')}</small></div>${fallback}</section>`
- return `<section class="handoff panel"><div><div class="over">MALI · ${table()} · ${until}</div><h2>${t('Guest menu','เมนูลูกค้า')}</h2><p>${t('Scan / choose a design / order','สแกน / เลือกแบบ / สั่งอาหาร')}</p><div class="shareActions">${copy}${invited?'':'<a class="pill" id="openKitchen" href="'+kitchenURL()+'">'+t('Open kitchen','เปิดครัว')+'</a>'}</div>${fallback}</div><div id="guestQR" role="img" aria-label="${t('Scan to join as a guest','สแกนเพื่อเข้าร่วมเป็นลูกค้า')}">${qrSvg(invite())}</div></section>`
+ return `<section class="handoff panel"><div><div class="over">MALI · ${table()} · ${until}</div><h2>${t('Guest menu','เมนูลูกค้า')}</h2><p>${t('Scan / choose a design / order','สแกน / เลือกแบบ / สั่งอาหาร')}</p><div class="shareActions">${copy}</div>${fallback}</div><div id="guestQR" role="img" aria-label="${t('Scan to join as a guest','สแกนเพื่อเข้าร่วมเป็นลูกค้า')}">${qrSvg(invite())}</div></section>`
 }
 async function copyLink(b){
  if(!confirmed)return
@@ -183,7 +228,7 @@ function applyList(r,force=false){
  if(!force&&stamp===last)return
  last=stamp
  const orders=r.tickets.map((o,index)=>{
-  const a=o.items.map(l=>({i:l.i??[240,220,260,150,90,110].indexOf(l.price),m:l.m||0,note:l.note||0,chef:l.chef||'',phase:l.state}))
+  const a=o.items.map(l=>({i:l.i??[240,220,260,150,90,110].indexOf(l.price),m:l.m||0,note:l.note||0,chef:l.chef||'',phase:l.state,startedAt:l.startedAt,readyAt:l.readyAt}))
   const servedAt=o.items[0].servedAt
   const {rev:version,acceptedAt}=o.items[0]
   return {id:o.id,n:70+r.tickets.length-index,a,at:o.created,version,billRequested:o.billRequested,servedAt,s:servedAt?3:a.every(l=>l.phase===2)?2:acceptedAt||a.some(l=>l.phase)?1:0}
@@ -241,13 +286,13 @@ const link=(path,name,id='',cls='')=>`<a id="${id}" class="${cls}" href="#${v}/$
 const status=()=>data.orders[0]
 const guestPath=()=>status()?'status':'menu'
 function header(){
- return `<header><a class="brand" href="${staff?'#A/kitchen':'#home'}" aria-label="Mali · A B C D">${flower}MALI</a><div class="utils">${v&&!staff?'<a href="#home" dir="ltr" id="styles" aria-label="'+W('gallery')+'">A/B/C/D</a>':''}${languagePicker()}</div></header>`
+ return `<header><a class="brand" href="${staff?'#A/kitchen':'#home'}" aria-label="Mali · A B C D">${flower}MALI</a><div class="utils">${v&&!staff?'<a href="#home" dir="ltr" id="styles" aria-label="'+W('gallery')+'">A/B/C/D</a>':''}${languagePicker()}</div></header>${switcher()}`
 }
 function home(){
  let names=t(['Paper','Rush','Doodle'],['กระดาษ','ฉับไว','ลายเส้น'])
- return `<section class="welcome"><div class="over">Mali Bistro &nbsp; / &nbsp; ${table()}</div><h1>${t('Pick a menu.','เลือกเมนู')}</h1><p>${W('four')}</p></section>
+ return `${!invited?sharing():''}<section class="welcome"><div class="over">Mali Bistro &nbsp; / &nbsp; ${table()}</div><h1>${t('Pick a menu.','เลือกเมนู')}</h1><p>${W('four')}</p></section>
  <div class="collection">${['A','B','C'].map((a,i)=>`<a href="#${a}/menu" id="pick${a}" class="poster ${a}"><span class="art"><span class="letter">${a}</span><span class="star">${flower}</span>${food([0,2,3][i])}</span><span class="caption"><span><strong>${names[i]}</strong><small>${t(['A bistro journal','A kitchen ticket','A playful sketchbook'][i],['บันทึกบิสโทร','ใบสั่งครัว','สมุดสเก็ตช์'][i])}</small></span><b>${t('Try','ลอง')}</b></span></a>`).join('')}<a href="#D/menu" id="pickD" class="poster D"><span class="art"><span class="letter">D</span><img class="coverPhoto" src="${asset}food.jpg?v=mk599" alt=""></span><span class="caption"><span><strong>${W('photo')}</strong><small>Mom’s Kitchen</small></span><b>${t('Try','ลอง')}</b></span></a></div>
- <div class="shortcut">${baskets.photo.length||baskets.abc.length?'<small>'+W('separate')+'</small>':''}${status()?'<a href="#A/status">'+t('View orders','ดูรายการ')+'</a>':''}</div>${sharing()}`
+ <div class="shortcut">${baskets.photo.length||baskets.abc.length?'<small>'+W('separate')+'</small>':''}${status()?'<a href="#A/status">'+t('View orders','ดูรายการ')+'</a>':''}</div>${invited?sharing():''}`
 }
 function rushDish(i){
  const price=money(unit(i))
@@ -351,9 +396,9 @@ function activeTicket(o){
  const a=partsFor(o),open=openRows.has(o.id),fresh=o.s===0&&o.version!==undefined
  const summary=[...new Set(a.map(l=>l.i))].map(i=>a.filter(x=>x.i===i).length+' × '+title(i)).join(' · ')
  const time=new Date(o.at).toLocaleTimeString(localeName(),{hour:'2-digit',minute:'2-digit'})
- return `<article id="order-${o.n}" class="panel compactOrder ${fresh?'fresh':'accepted'}">
+ return `<article id="order-${o.n}" data-stage="${stageOf(o)}" class="panel compactOrder ${fresh?'fresh':'accepted'}">
  <div class="topline"><button class="fold" aria-expanded="${open}" aria-controls="body-${o.n}" data-fold="${o.n}">
- <span class="orderMeta"><b>#${o.n} · ${table()} · ${typeOf(o)}</b><span class="tag">${fresh?t('New','ใหม่'):states()[o.s]}</span><time>${time}</time></span>
+ <span class="orderMeta"><b>#${o.n} · ${table()} · ${typeOf(o)}</b>${stageChip(o)}<time>${time}</time></span>
  <span class="names">${summary}</span>${billFlag(o)}</button>
  ${fresh?'<button class="pill accept" data-accept="'+o.n+'">'+t('Accept','รับออเดอร์')+'</button>':'<small class="count">'+countReady(a)+'</small>'}</div>
  <div class="foldBody" id="body-${o.n}" ${open?'':'inert'}><div><fieldset ${fresh?'disabled':''}>
@@ -376,11 +421,11 @@ function receipt(o){
  const locale=localeName()
  const stamp=date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})
  const day=date.toLocaleDateString(locale,{day:'numeric',month:'short'})
- return `<details class="receipt" id="receipt-${o.n}">
+ return `<details class="receipt" data-stage="5" id="receipt-${o.n}">
  <summary id="summary-${o.n}">
  <strong>#${o.n} · ${table()} · ${typeOf(o)}</strong><time>${day} · ${stamp}</time>
  <span class="who">${who}</span>
- <span class="served">${states()[o.s]}</span><b>${money(total(o.a))}</b>
+ <span class="served">${stageChip(o)}</span><b>${money(total(o.a))}</b>
  </summary>
  <div class="breakdown">${billFlag(o)}<ul>${items}</ul><div class="row"><b>${t('Total','รวม')} · ${itemCount(o.a.length)}</b><strong>${money(total(o.a))}</strong></div></div>
  </details>`
@@ -389,7 +434,7 @@ function ticket(o,staff){
  if(staff)return activeTicket(o)
  let time=new Date(o.at).toLocaleTimeString(localeName(),{hour:'2-digit',minute:'2-digit'})
  return `<article class="panel ticket"><div class="row"><b>${table()} · ${typeOf(o)} · #${o.n}</b><small>${time}</small></div>
- <h2 id="current">${states()[o.s]}</h2>
+ <h2 id="current">${o.s===1?stageNames()[stageOf(o)]:states()[o.s]}</h2>
  <div class="progress">${states().map((s,i)=>`<span class="${i<=o.s?'done':''}" ${i===o.s?'aria-current="step"':''}>${s}</span>`).join('')}</div>
  ${partsFor(o).map(l=>`<div class="guest-portion">${lines([l])}<span class="chefState">${l.chef?chefName(l.chef)+' · ':''}${badge(l)}</span></div>`).join('')}<div class="row bill"><b>${itemCount(o.a.length)}</b><strong>${money(total(o.a))}</strong></div>
  ${demoBill(o)}</article>`
@@ -401,7 +446,7 @@ function orders(){
  const fresh=data.orders.filter(x=>!x.s&&x.version!==undefined).length
  return `<div class="over">${t('Live demo','เดโม')} · Mali Bistro</div><div class="row kitchenHead"><h1>${kitchen()}</h1><strong id="newCount" class="${fresh?'hot':''}">${t('New','ใหม่')} · ${fresh}</strong></div>
  ${sharing()}
- <nav class="queue">${link('kitchen',t('Queue','คิว')+' ('+data.orders.filter(o=>o.s<3).length+')','queue',h?'':'selected')}${link('history',t('History','ประวัติ'),'history',h?'selected':'')}</nav>
+ <nav class="queue">${link('kitchen',t('Queue','คิว')+' ('+data.orders.filter(o=>o.s<3).length+')','queue',h?'':'selected')}${link('history',t('History','ประวัติ'),'history',h?'selected':'')}${!invited&&managerKey?'<button type="button" id="insights">'+insightsTitle()+'</button>':''}</nav>
  ${a.length?h?`<div class="receipts">${a.map(receipt).join('')}</div>`:`<div class="tickets">${a.map(o=>ticket(o,true)).join('')}</div>`:`<p>${h?t('Served orders will appear here.','ยังไม่มีรายการที่เสิร์ฟแล้ว'):t('No orders waiting.','ไม่มีรายการรอ')}</p>`}`
 }
 function tracking(){
@@ -420,7 +465,7 @@ function render(move=false){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr'
  document.title='Mali · '+table()+' · '+(page==='kitchen'||page==='history'?kitchen():t('Order demo','เดโม'))
  $('app').innerHTML=header()+`<main>${connection()}${!staff&&v&&v!=='D'&&baskets.photo.length?'<div class="sync">'+W('back')+'</div>':''}${page==='menu'&&status()?link('status','#'+status().n+' · '+states()[status().s]+' · '+t('View order','ดูรายการ'),'','last'):''}${views[page]()}</main>
- <footer>${v&&!staff?'<a href="#home">A / B / C / D</a> &nbsp; · &nbsp; ':''}Mali · v7.3 · ${t('Live demo · No real orders or payments','เดโม · ไม่มีการสั่งหรือชำระเงินจริง')}</footer>`
+ <footer>${v&&!staff?'<a href="#home">A / B / C / D</a> &nbsp; · &nbsp; ':''}Mali · v8.0 · ${t('Live demo · No real orders or payments','เดโม · ไม่มีการสั่งหรือชำระเงินจริง')}</footer>`
  if(expired)notice()
  for(const a of $('app').querySelectorAll('a[href^="#"]'))a.setAttribute('href',a.getAttribute('href')+suffix)
  if(!confirmed)for(const el of document.querySelectorAll('#send,.accept,.nextPhase,[data-chef],[data-serve],.demo-request'))el.disabled=true
@@ -429,13 +474,17 @@ function render(move=false){
  if(move){scrollTo(0,0);let h=document.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 function go(p){location.hash=v+'/'+p+suffix}
-window.addEventListener('hashchange',()=>{if((location.hash.split('?')[1]||'')!==suffix.slice(1)){location.reload();return}dialog.close();filter=0;category=term='';render(true)})
+window.addEventListener('hashchange',()=>{if(staff!==/\/kitchen\/(index\.html)?$/.test(location.pathname)){location.reload();return}if((location.hash.split('?')[1]||'')!==suffix.slice(1)){location.reload();return}dialog.close();filter=0;category=term='';render(true)})
 dialog.addEventListener('close',()=>from?.focus({preventScroll:true}))
 let locked=false
 document.addEventListener('click',async e=>{
  let b=e.target.closest('button')
  if(!b||!b.isConnected||locked)return
  let d=b.dataset
+ if(b.id==='openGuest'||b.id==='openKitchen')return changeRole(b.id==='openKitchen')
+ if(b.id==='insights')return openInsights()
+ if(b.id==='closeInsights')return $('analysisDialog').close()
+ if(b.id==='downloadDraft')return downloadDraft()
  if(b.id==='copyGuest'||b.id==='copyStaff')return copyLink(b)
  if(b.id==='retry')return connect()
  if(b.id==='renew'&&!invited){
@@ -531,6 +580,123 @@ document.addEventListener('click',async e=>{
   }
  }
 })
+const insightLabels={
+ title:['Insights','วิเคราะห์','Аналитика','Аналітика','תובנות','Analyse'],
+ scope:['Synthetic sample · Mali QR orders only','ข้อมูลจำลอง · เฉพาะออเดอร์ Mali QR','Учебная выборка · Только QR-заказы Mali','Навчальні дані · Лише QR-замовлення Mali','נתוני דוגמה · רק הזמנות QR של Mali','Simulation · Commandes QR Mali uniquement'],
+ intro:['Separate training history. Calculated on the server without an AI model.','ประวัติจำลองแยกต่างหาก คำนวณบนเซิร์ฟเวอร์โดยไม่ใช้ AI','Отдельная учебная история. Расчёты выполняет сервер без ИИ.','Окрема навчальна історія. Розрахунки на сервері без ШІ.','היסטוריית תרגול נפרדת. החישוב מתבצע בשרת ללא בינה מלאכותית.','Historique fictif distinct. Calculs sur le serveur sans IA.'],
+ financial:['Paid revenue, costs and margins unavailable.','ไม่มีข้อมูลรายรับที่ชำระจริง ต้นทุน และกำไร','Нет данных об оплате, себестоимости и марже.','Немає даних про оплату, собівартість і маржу.','אין נתונים על הכנסות ששולמו, עלויות או רווחיות.','Encaissements, coûts et marges indisponibles.'],
+ today:['Today · Bangkok','วันนี้ · กรุงเทพฯ','Сегодня · Бангкок','Сьогодні · Бангкок','היום · בנגקוק','Aujourd’hui · Bangkok'],
+ prep:['Prep for tomorrow','เตรียมของพรุ่งนี้','Подготовка на завтра','Підготовка на завтра','הכנה למחר','Préparer demain'],
+ menu:['Last 30 full days','30 วันเต็มที่ผ่านมา','Последние 30 полных дней','Останні 30 повних днів','30 הימים המלאים האחרונים','30 derniers jours complets'],
+ peak:['Busiest order hour','ชั่วโมงที่สั่งมากที่สุด','Пиковый час заказов','Пікова година замовлень','שעת השיא','Heure de pointe'],
+ orders:['Tickets','ใบสั่ง','Заказов','Замовлень','הזמנות','Commandes'],
+ units:['Served portions','จำนวนจานที่เสิร์ฟ','Выдано порций','Подано порцій','מנות שהוגשו','Portions servies'],
+ cancelled:['Cancelled','ยกเลิก','Отменено','Скасовано','בוטלו','Annulées'],
+ refunded:['Refunded','คืนเงิน','Возвраты','Повернення','הוחזרו','Remboursées'],
+ known:['Known menu value · served','มูลค่าจานที่ทราบราคาและเสิร์ฟแล้ว','Выдано по известным ценам','Подано за відомими цінами','שווי מנות שהוגשו במחיר ידוע','Valeur servie aux prix connus'],
+ unknown:['Portions without price','จานไม่ระบุราคา','Порций без цены','Порцій без ціни','מנות ללא מחיר','Portions sans prix'],
+ times:['Start → ready · minutes','เริ่ม → พร้อม · นาที','От начала до готовности · мин','Від початку до готовності · хв','מהתחלה עד מוכן · דקות','Début → prêt · min'],
+ exact:['Timed portions only','เฉพาะจานที่จับเวลา','Только порции с обеими отметками','Лише порції з обома позначками','רק מנות עם שני הזמנים','Portions chronométrées uniquement'],
+ forecast:['Median of 4 matching weekdays · observed range','มัธยฐานวันเดียวกัน 4 สัปดาห์ · ช่วงที่พบ','Медиана за 4 таких дня недели · разброс','Медіана за 4 такі дні тижня · розкид','חציון של אותו יום ב־4 שבועות · טווח','Médiane sur 4 jours comparables · étendue'],
+ worse:['Last week was more accurate. Check stock before relying on this estimate.','สัปดาห์ก่อนแม่นกว่า ตรวจสต็อกก่อนใช้ตัวเลขนี้','Прошлая неделя дала более точный ориентир. Проверьте остатки вручную.','Минулий тиждень дав точніший орієнтир. Перевірте залишки вручну.','השבוע הקודם היה מדויק יותר. יש לבדוק מלאי ידנית.','La semaine passée était plus précise. Vérifiez le stock manuellement.'],
+ evidence:['Calculation details','รายละเอียดการคำนวณ','Как считали','Як рахували','פרטי החישוב','Détail du calcul'],
+ errors:['7-day test · median / previous week','ทดสอบ 7 วัน · มัธยฐาน / สัปดาห์ก่อน','Тест за 7 дней · медиана / прошлая неделя','Тест за 7 днів · медіана / минулий тиждень','בדיקת 7 ימים · חציון / שבוע קודם','Test sur 7 jours · médiane / semaine passée'],
+ stock:['Stock','คงเหลือ','Остаток','Залишок','מלאי','Stock'],
+ inbound:['Inbound','กำลังมา','В пути','У дорозі','בדרך','En transit'],
+ safety:['Reserve','สำรอง','Запас','Запас','רזרבה','Réserve'],
+ pack:['Pack','ขนาดแพ็ก','Упаковка','Паковання','אריזה','Conditionnement'],
+ need:['Need','ต้องใช้','Потребность','Потреба','כמות דרושה','Besoin'],
+ yield:['Yield','ผลผลิตสุทธิ','Выход','Вихід','תפוקה','Rendement'],
+ lead:['Lead time · days','ระยะส่ง · วัน','Поставка · дней','Постачання · днів','אספקה · ימים','Délai · jours'],
+ gram:['g','กรัม','г','г','גרם','g'],
+ rice:['Rice','ข้าว','Рис','Рис','אורז','Riz'],
+ tea:['Tea','ชา','Чай','Чай','תה','Thé'],
+ prawn:['Prawns','กุ้ง','Креветки','Креветки','שרימפס','Crevettes'],
+ lime:['Lime','มะนาว','Лайм','Лайм','ליים','Citron vert'],
+ ingredient:['Ingredient','วัตถุดิบ','Ингредиент','Складник','מרכיב','Ingrédient'],
+ buy:['Draft quantity','ปริมาณร่าง','В черновик','До чернетки','כמות בטיוטה','Quantité proposée'],
+ missing:['Incomplete recipe','สูตรไม่ครบ','Неполная рецептура','Неповна рецептура','מתכון לא מלא','Recette incomplète'],
+ draft:['Download sample CSV','ดาวน์โหลด CSV ตัวอย่าง','Скачать учебный CSV','Завантажити навчальний CSV','הורדת דוגמה ב־CSV','Télécharger le CSV fictif'],
+ demo:['Sample recipes and stock. No orders sent.','สูตรและสต็อกจำลอง ไม่มีการสั่งซื้อ','Рецептуры и остатки учебные. Ничего не заказано.','Рецептури й залишки навчальні. Нічого не замовлено.','המתכונים והמלאי לדוגמה. לא נשלחה הזמנת רכש.','Recettes et stocks fictifs. Aucun achat effectué.'],
+ details:['Dishes and categories','เมนูและหมวดหมู่','Блюда и категории','Страви й категорії','מנות וקטגוריות','Plats et catégories'],
+ combo:['Possible pairing','เมนูที่ควรลองจับคู่','Возможное сочетание','Можливе поєднання','שילוב אפשרי','Association à tester'],
+ attach:['Visits with both / visits with the first dish','ครั้งที่สั่งทั้งคู่ / ครั้งที่สั่งจานแรก','Визиты с обоими блюдами / визиты с первым','Візити з обома стравами / візити з першою','ביקורים עם שתי המנות / עם הראשונה','Visites avec les deux / avec le premier plat'],
+ support:['Share of visits','สัดส่วนการมาใช้บริการ','Доля всех визитов','Частка всіх візитів','שיעור מכלל הביקורים','Part des visites'],
+ lift:['Lift','อัตราลิฟต์','Коэффициент связи','Коефіцієнт зв’язку','מקדם קשר','Indice d’affinité'],
+ advice:['Test the pairing for 7–14 days. Compare the share ordered together. Keep prices unchanged.','ลองจับคู่ 7–14 วัน เทียบสัดส่วนที่สั่งคู่กันโดยไม่เปลี่ยนราคา','Проверьте сочетание 7–14 дней. Сравните долю совместных заказов при тех же ценах.','Перевірте поєднання 7–14 днів. Порівняйте частку спільних замовлень за тих самих цін.','בדקו את השילוב במשך 7–14 ימים. השוו את שיעור ההזמנה המשותפת ללא שינוי מחיר.','Testez cette association 7 à 14 jours. Comparez la fréquence des commandes groupées à prix constants.'],
+ small:['No pairing above the threshold','ไม่มีคู่ที่ผ่านเกณฑ์','Нет сочетаний выше порога','Немає поєднань вище порога','אין צמדים מעל הסף','Aucune association au-dessus du seuil'],
+ sample:['Visits · minimum visits / joint visits','ครั้งที่มา · ขั้นต่ำทั้งหมด / ที่สั่งคู่','Визиты · минимум всего / вместе','Візити · мінімум усіх / спільних','ביקורים · סף כללי / משותף','Visites · minimum total / conjointes'],
+ error:['Analysis unavailable','การวิเคราะห์ไม่พร้อม','Аналитика недоступна','Аналітика недоступна','הניתוח לא זמין','Analyse indisponible'],
+}
+
+const I=k=>lx(...insightLabels[k])
+const insightsTitle=()=>I('title')
+const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat(localeName(),{maximumFractionDigits:2}).format(n):'—'
+const pairLine=(a,b)=>'<div class="insLine"><span>'+a+'</span><bdi>'+b+'</bdi></div>'
+const kg=n=>fmt(n)+' '+I('gram')
+let report8=null
+function reportHTML(r){
+ const m=r.menu,a=r.today,b=r.buy
+ const stamp=new Date(r.asOf).toLocaleDateString(localeName(),{timeZone:'Asia/Bangkok',day:'numeric',month:'short'})
+ const combo=m.pairs.find(p=>p.lift>1)
+ const cat=t(['All','Mains','Dessert','Drinks'],['ทั้งหมด','จานหลัก','ของหวาน','เครื่องดื่ม'])
+ function stats(s){
+  return pairLine(I('orders'),fmt(s.orders))+pairLine(states()[3],fmt(s.served))+pairLine(I('cancelled'),fmt(s.cancelled))+pairLine(I('refunded'),fmt(s.refunded))+
+   pairLine(I('known'),priceText(s.knownTHB))+pairLine(I('unknown'),fmt(s.unknownUnits))+
+   pairLine(I('peak'),s.peakHour==null?'—':String(s.peakHour).padStart(2,'0')+':00 ICT')+
+   pairLine(I('times')+' · P50 / P90',fmt(s.p50Min)+' / '+fmt(s.p90Min))+pairLine(I('exact'),fmt(s.timedUnits)+' / '+fmt(s.units))
+ }
+ const dishes=[...m.top,...m.categories].map(x=>'<li><b>'+(x.c?cat[x.c]:title(x.i))+'</b>'+pairLine(I('units')+' / '+I('orders'),x.units+' / '+x.orders)+pairLine(I('known'),priceText(x.knownTHB))+pairLine(I('unknown'),x.unknownUnits)+'</li>').join('')
+ const day=s=>'<div class="insMain"><strong>'+fmt(s.units)+'</strong> '+I('units')+'</div>'
+ const comp=(p,q)=>'<bdi>'+fmt(p)+' / '+fmt(q)+'</bdi>'
+ return `<div class="context8"><b>${I('scope')}</b><p>${I('intro')}</p><small>${I('financial')}</small></div>
+ <section class="reportCard"><h3>${I('today')} · ${stamp}</h3>${day(a)}
+ <details><summary>${I('evidence')}</summary>${stats(a)}</details></section>
+ <section class="reportCard"><h3>${I('prep')}</h3>
+ <div class="insMain"><strong>${fmt(b.forecastUnits)}</strong> <bdi>(${fmt(b.lowUnits)}–${fmt(b.highUnits)})</bdi></div><small>${I('forecast')}</small>
+ ${b.wape!=null&&b.naiveWape!=null&&b.wape>b.naiveWape?'<p class="warn8">'+I('worse')+'</p>':''}
+ <p>${I('demo')}</p>
+ ${b.items.map(x=>pairLine(I(x.ingredient),x.available?kg(x.buy):I('missing'))).join('')}
+ <details><summary>${I('evidence')}</summary>
+ <p>${I('errors')}</p>${pairLine('MAE',comp(b.mae,b.naiveMae))}${pairLine('WAPE %',comp(b.wape,b.naiveWape))}
+ ${b.items.map(x=>'<h4>'+I(x.ingredient)+'</h4>'+pairLine(I('lead'),x.leadDays)+pairLine(I('need'),x.available?kg(x.need):I('missing'))+pairLine(I('yield'),x.yieldPct+'%')+pairLine(I('stock'),kg(x.stock))+pairLine(I('inbound'),kg(x.inbound))+pairLine(I('safety'),kg(x.safety))+pairLine(I('pack'),kg(x.pack))+pairLine(I('buy'),x.available?x.packs+' × '+kg(x.pack):'—')).join('')}
+ </details><button id="downloadDraft" class="pill">${I('draft')}</button></section>
+ <section class="reportCard"><h3>${I('menu')}</h3>${day(m)}
+ <h4>${I('combo')}</h4>
+ ${combo?`<strong>${title(combo.a)} + ${title(combo.b)}</strong>
+ ${pairLine(I('attach'),combo.count+' / '+combo.base+' · '+fmt(combo.confidence)+'%')}
+ ${pairLine(I('support'),fmt(combo.support)+'%')}${pairLine(I('lift'),fmt(combo.lift)+'×')}<p>${I('advice')}</p>`:I('small')}
+ ${pairLine(I('sample'),m.visits+' · '+m.minVisits+' / '+m.minPair)}
+ <details><summary>${I('evidence')}</summary>${stats(m)}</details>
+ <details><summary>${I('details')}</summary><ul>${dishes}</ul></details></section>`
+}
+async function openInsights(){
+ if(!staff||invited||!managerKey||!confirmed)return
+ const el=$('analysisDialog')
+ if(el.open)return
+ report8=null
+ el.innerHTML='<div class="insBar"><h2 id="insightHeading">'+insightsTitle()+'</h2><button id="closeInsights" aria-label="'+t('Close','ปิด')+'">×</button></div><div id="report8" aria-live="polite">'+t('Syncing…','กำลังซิงค์…')+'</div>'
+ el.showModal();el.scrollTop=0
+ const body=$('report8')
+ try{
+  const r=await call('insights',{manager:managerKey})
+  if(!el.open||!body.isConnected||expired)return
+  if(!r.synthetic)throw Error()
+  body.innerHTML=reportHTML(r);report8=r
+ }catch{body.textContent=I('error')}
+}
+function downloadDraft(){
+ if(!report8||expired||invited||!staff||!managerKey||Date.now()>=expires)return
+ const rows=[[I('scope'),I('ingredient'),I('buy')+' ('+I('gram')+')',I('pack')+' ('+I('gram')+')',I('stock'),I('inbound'),I('safety'),I('lead')]]
+ for(const x of report8.buy.items)rows.push(['DEMO',I(x.ingredient),x.available?x.buy:I('missing'),x.pack,x.stock,x.inbound,x.safety,x.leadDays])
+ const text=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}))
+ a.download='Mali-DEMO-'+new Date(report8.asOf+7*3600000).toISOString().slice(0,10)+'.csv'
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+$('analysisDialog').addEventListener('close',()=>{report8=null;$('analysisDialog').replaceChildren();$('insights')?.focus({preventScroll:true})})
+
 render()
 connect()
 setInterval(poll,2000)
