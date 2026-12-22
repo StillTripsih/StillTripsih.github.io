@@ -1,0 +1,524 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rr5n4wk3d96E4sjd+CmANjYAMfnb4xptMc0wwfj+xmI='; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Mali Bistro · Table 7</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+:root,.gallery,.A{--paper:#fff9eb;--ink:#36201c;--red:#a33320;--soft:#f6ead3;--main:#972b1e;--on:#fff9ee;--line:#d6bfa5;--font:Georgia,'Times New Roman',serif;--radius:15px}
+.B{--paper:#102d2b;--ink:#fffef4;--red:#d4ff64;--soft:#1b403d;--main:#d3ff60;--on:#11251b;--line:#49716b;--font:Arial,sans-serif;--radius:19px}
+.C{--paper:#f6f3ff;--ink:#262061;--red:#4530b1;--soft:#e4dcff;--main:#4733c0;--on:#fff;--line:#b9afd9;--font:'Trebuchet MS',Arial,sans-serif;--radius:24px}
+html{scroll-padding-bottom:110px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.42 'Segoe UI',Arial,Tahoma,sans-serif;overflow-wrap:anywhere;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{width:min(1150px,100% - 32px);margin:auto}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:none;background:none;font:inherit;font-size:.94rem;font-weight:600;color:inherit;text-decoration:none;padding:0 10px;cursor:pointer;border-radius:40px;touch-action:manipulation}
+button:active,a:active{scale:.975}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1:focus{outline:0}
+button:disabled{opacity:.6}
+header,.row,.utils,.caption,.line,.edit,.progress{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:76px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.utils{gap:4px}.utils a{background:var(--soft);padding:0 17px}
+.brand{letter-spacing:.12em;font:700 1.45rem var(--font);letter-spacing:.11em;padding:0;gap:9px;color:var(--red)}
+.flower{width:32px;height:32px;flex:none}
+#lang{font-weight:600;min-width:44px}
+h1,h2,p{margin:0}
+h1,h2,.info strong,.caption strong,#combo strong{font-family:var(--font);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);margin:12px 0 20px}
+h2{font-size:2rem;margin:12px 0}
+small,.over,footer{font-size:.875rem}
+.over{text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--red);font-size:.79rem}
+p{line-height:1.5}
+footer{text-align:center;margin:40px 0 0;padding:16px 0 40px;line-height:1.7}
+footer a,.shortcut a,.plain,.last{text-decoration:underline;text-underline-offset:4px;color:var(--red);padding:0}
+.menu footer,.cart footer{padding-bottom:105px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.welcome{text-align:center;margin:clamp(30px,5vh,76px) 0 36px}
+.welcome h1{font-size:clamp(2.85rem,6vw,5.5rem);margin:6px 0}
+.welcome p{font-size:1.125rem}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.poster{display:block;padding:0;overflow:hidden;background:var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 6px 20px #4527120d,inset 0 0 0 1px var(--line)}
+.art{position:relative;display:block;aspect-ratio:1.28;background:var(--main);overflow:hidden;isolation:isolate}
+.letter{position:absolute;left:5%;top:4%;font:italic 10rem/1 var(--font);font-size:clamp(6rem,12vw,11rem);color:var(--on)}
+.star{position:absolute;color:var(--on);right:7%;top:10%}
+.star svg{width:44px;height:auto}
+.art .food{position:absolute;width:68%;right:-1%;bottom:-16%;rotate:-18deg;filter:drop-shadow(4px 10px 10px #17070050);transition:transform .4s}
+.poster:hover .food,.poster:focus-visible .food{transform:translateY(-8%) rotate(12deg)}
+.B .art{background:repeating-linear-gradient(-55deg,#c5fa42 0 10px,#d4ff64 10px 28px)}
+.B .letter{font-style:normal;font-weight:1000;letter-spacing:-.1em}
+.B .art .food{right:0;rotate:16deg}
+.C .art{background-color:#b8a7ff;background-image:radial-gradient(#6b59d6 1px,transparent 1.4px);background-size:16px 16px}
+.C .letter{font-weight:900;color:var(--ink);font-style:normal}
+.C .star{color:var(--ink)}
+.caption{padding:20px}.caption strong{font-size:2rem;display:block;margin-bottom:6px}.caption small{font-weight:400}.caption b,.tag{padding:7px 16px;background:var(--soft);border-radius:44px;font-size:.9rem;white-space:nowrap}
+.shortcut{text-align:center;margin-top:24px}
+.panel,dialog{background:var(--paper);color:var(--ink);border-radius:var(--radius);border:1px solid var(--line);padding:22px}
+.tent{margin:40px auto;width:min(390px,100%);text-align:center;padding:35px 22px;box-shadow:0 15px 36px #3818000c}
+.tent img{display:block;margin:auto;border-radius:10px;image-rendering:pixelated}
+.tent p{margin:20px 0}
+.menuLayout{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:42px}
+aside{align-self:start;position:sticky;top:22px;max-height:calc(100dvh - 145px);overflow:auto}
+.intro h1{margin:0 0 12px}
+#combo{position:relative;display:flex;width:100%;color:var(--on);background:var(--main);text-align:left;justify-content:space-between;border-radius:var(--radius);padding:19px 22px;isolation:isolate}
+#combo .over{color:inherit;display:block}
+#combo strong{display:block;font-size:clamp(1.45rem,3vw,2.6rem);margin:6px 0}
+#combo b{font-size:1rem}
+.pair{display:block;width:33%;flex:none;position:relative;aspect-ratio:1.78}
+.pair .food{position:absolute;width:62%;top:0;left:0;filter:drop-shadow(2px 5px 4px #2a090b36)}
+.pair .food+.food{left:auto;right:0;top:8%;width:51%;rotate:12deg}
+.food{flex:none;display:block;width:78px;aspect-ratio:1;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjcyMCIgdmlld0JveD0iMCAwIDEyMCA3MjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwb3JjZWxhaW4iIHgxPSIwIiB5MT0iMCIgeDI9Ii42NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZmZWY2Ii8+PHN0b3Agb2Zmc2V0PSIuNTYiIHN0b3AtY29sb3I9IiNmZmY5ZWIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNGNlYjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRlYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYTQzMzBiIi8+PHN0b3Agb2Zmc2V0PSIuNDQiIHN0b3AtY29sb3I9IiNlZjY0MTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmYWFkM2YiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNvZGEiIHgxPSIwIiB5MT0iMCIgeDI9Ii4xOCIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZmN2I2Ii8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNkN2VlODciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5MWM1NGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZyBpZD0icGxhdGUiPgogICAgICA8Y2lyY2xlIGN4PSI0IiBjeT0iNyIgcj0iNDciIGZpbGw9IiM2ODMxMTMiIG9wYWNpdHk9Ii4xNiIvPgogICAgICA8Y2lyY2xlIGN5PSIzIiByPSI0NiIgZmlsbD0iI2E5N2Q1ZSIvPgogICAgICA8Y2lyY2xlIHI9IjQ2IiBmaWxsPSJ1cmwoI3BvcmNlbGFpbikiLz4KICAgICAgPGNpcmNsZSByPSI0MSIgc3Ryb2tlPSIjY2Q5YzcyIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiLz4KICAgICAgPGNpcmNsZSByPSIzOCIgZmlsbD0iI2Q3Yjc5MSIvPgogICAgPC9nPgogICAgPGcgaWQ9ImhlcmIiPgogICAgICA8cGF0aCBmaWxsPSIjMGY1NDM0IiBkPSJNMCAwUS01LTEzIDE1LTEzUTE2IDMgMCAwIi8+CiAgICAgIDxwYXRoIGZpbGw9IiM0ZTllNDQiIGQ9Ik0wIDBRLTUtMTMgMTUtMTNROC0xMCAwIDAiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjdkYTYwIiBzdHJva2Utd2lkdGg9Ii45IiBkPSJNLTIgMiAxMS0xMCIvPgogICAgPC9nPgogICAgPGcgaWQ9Im1pbnQiPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNoZXJiIiB0cmFuc2Zvcm09InJvdGF0ZSgtNzIpIHNjYWxlKC44NSkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaGVyYiIgdHJhbnNmb3JtPSJyb3RhdGUoOCkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaGVyYiIgdHJhbnNmb3JtPSJyb3RhdGUoOTcpIHNjYWxlKC43KSIvPgogICAgPC9nPgogICAgPGcgaWQ9InNocmltcCI+CiAgICAgIDxwYXRoIGQ9Ik0xMC0zQzktMTQtOS0xNS0xMi0yQy0xNSAxMiAzIDE2IDkgNkwxNiA3TDEyIDRMMTUgMUw3IDNDMCAxMC01IDQtMiAwQzAtMyAyLTIgNCAwUTkgMiAxMC0zIiBmaWxsPSIjYTczNDE2IiBvcGFjaXR5PSIuNSIvPgogICAgICA8cGF0aCBkPSJNOCAyTDE1LTFMMTMgMkwxNyA1TDggNVoiIGZpbGw9IiNjMjJkMTYiLz4KICAgICAgPHBhdGggZD0iTTEwLTVDOS0xNi05LTE3LTEyLTRDLTE1IDEwIDIgMTQgOSA0TDcgMUMwIDgtNSAyLTItMkMwLTUgMi00IDQtMlE5IDAgMTAtNSIgZmlsbD0iI2ZiNTQyMyIvPgogICAgICA8cGF0aCBkPSJNNy02UTUtMTQtNC0xMEMtMTQtNS03IDEzIDYgNEMtMiA3LTYgMS0zLTNRMC03IDUtNFoiIGZpbGw9IiNmZmMzOTIiLz4KICAgICAgPHBhdGggZD0iTTEtMTIgMC01TS04LTktNC01TS0xMS0xLTUtMk0tOCA2LTQgMk0tMSA5IDAgNSIgc3Ryb2tlPSIjZWE1NTJhIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHBhdGggZD0iTTMtMTAgNS04TS05LTQtOC02IiBzdHJva2U9IiNmZmYxYzIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0ibGltZSI+CiAgICAgIDxjaXJjbGUgcj0iMTUiIGZpbGw9IiMzMDc3NDEiLz48Y2lyY2xlIHI9IjEzIiBmaWxsPSIjZmZmYmQyIi8+CiAgICAgIDxnIGZpbGw9IiNhOWQzNDYiPgogICAgICAgIDxwYXRoIGlkPSJ3ZWRnZSIgZD0iTTEgMSAxMSAwUTExIDQgOCA3WiIvPgogICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3dlZGdlIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSkiLz48dXNlIHhsaW5rOmhyZWY9IiN3ZWRnZSIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+CiAgICAgICAgPHVzZSB4bGluazpocmVmPSIjd2VkZ2UiIHRyYW5zZm9ybT0icm90YXRlKDEzNSkiLz48dXNlIHhsaW5rOmhyZWY9IiN3ZWRnZSIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSIvPgogICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3dlZGdlIiB0cmFuc2Zvcm09InJvdGF0ZSgyMjUpIi8+PHVzZSB4bGluazpocmVmPSIjd2VkZ2UiIHRyYW5zZm9ybT0icm90YXRlKDI3MCkiLz4KICAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiN3ZWRnZSIgdHJhbnNmb3JtPSJyb3RhdGUoMzE1KSIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0icmljZSI+CiAgICAgIDxwYXRoIGZpbGw9IiM5Zjc5M2MiIG9wYWNpdHk9Ii40IiBkPSJNLTE5IDFRLTE5LTE5IDAtMTdRMTctMTkgMjAgMVExOSAyMSAxIDIwUS0yMCAyMS0xOSAxIi8+CiAgICAgIDxjaXJjbGUgcj0iMTgiIGZpbGw9IiNmOGU0YjAiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZmVmNSIgZD0iTS0xOCAxUS0yMC00LTE2LTdRLTE3LTEyLTExLTEzUS0xMC0xOC01LTE3US0xLTIxIDQtMTdRMTEtMTkgMTMtMTJRMTgtMTEgMTYtNFExOSAyIDE0IDZRNyAxNS0yIDE1US0xMiAxNy0xNiA5US0yMCA2LTE4IDEiLz4KICAgICAgPHBhdGggc3Ryb2tlPSIjZThjOTk1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41IiBkPSJNLTktMTFsMyAxTTQtMTFsLTEgM00xMS02bC0zIDJNLTEyLTRsLTEgM00tNi0xbDMgMU0xLTRsMSAyTTExIDNsLTEgM00zIDVsMiAxTS02IDZsLTMtMk0tMSAxMWwzLTFNLTExIDlsMiAxIi8+CiAgICAgIDxwYXRoIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0tMTMgMTJsMiAxTTE1IDhsLTIgM001IDE1bDMtMU0tNSAxNmwtMi0yIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iY2hpbGkiPgogICAgICA8cGF0aCBmaWxsPSIjYWQyODE2IiBkPSJNLTctMVEtMTAtNi00LTVRNS01IDExIDRRNiAxIDMgMVoiLz4KICAgICAgPHBhdGggZmlsbD0iI2Y4M2IyNiIgZD0iTS03LTFRLTEwLTYtNC01UTUtNSAxMSA0UTMtMi03LTEiLz4KICAgICAgPHBhdGggc3Ryb2tlPSIjZmZmMGEwIiBkPSJNLTUtNGw1IDEiLz4KICAgICAgPHBhdGggZmlsbD0iIzEyNTUzOCIgZD0iTS0xMi03LTUtNS02LTJaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iaWNlIj4KICAgICAgPHJlY3QgeD0iLTgiIHk9Ii04IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjZmZmY2VjIiBmaWxsLW9wYWNpdHk9Ii4zNiIgc3Ryb2tlPSIjZmZmZGY0IiBzdHJva2Utb3BhY2l0eT0iLjc1Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tNiAwVi01SDQiIHN0cm9rZT0iI2ZmZmRmMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPgogICAgPC9nPgogICAgPGcgaWQ9ImdsYXNzIj4KICAgICAgPGVsbGlwc2UgY3g9IjgiIGN5PSIxMDEiIHJ4PSIzMyIgcnk9IjgiIGZpbGw9IiM1OTM1MTQiIG9wYWNpdHk9Ii4xNCIvPgogICAgICA8cGF0aCBkPSJNLTI4IDMxUS0yOCAyMiAwIDIyUTI4IDIyIDI4IDMxTDIxIDk4UTIwIDEwNSAwIDEwNVEtMjAgMTA1LTIxIDk4WiIgZmlsbD0iI2ZmZmJlYyIgZmlsbC1vcGFjaXR5PSIuOCIgc3Ryb2tlPSIjODY2ZDQ3IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPC9nPgogICAgPGcgaWQ9InNoaW5lIj4KICAgICAgPHBhdGggZD0iTS0yMSAzOS0xNiA4NU0tMTYgOTBsLjMgM00xOCA1NiAxNCA5MiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMTQgOTlRLTIgMTAzIDE0IDk5IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KICAgICAgPHBhdGggZD0iTS0yNyAzMEMtMjggNDEgMjggNDEgMjcgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICAgIDxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSItMTAiIGN5PSI0NSIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iLTgiIGN5PSI1MCIgcj0iLjkiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjcyIiByPSIxLjciLz48Y2lyY2xlIGN4PSIxNSIgY3k9Ijc2IiByPSIuOCIvPjwvZz4KICAgIDwvZz4KICA8L2RlZnM+CgogIDxnIGlkPSJwYWQtdGhhaSI+CiAgICA8cGF0aCBmaWxsPSIjZjVkOTk1IiBkPSJNMCAwSDEyMFYxMjBIMFoiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3BsYXRlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NiA1OCkiLz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2IDU4KSI+CiAgICAgIDxjaXJjbGUgcj0iMzYiIGZpbGw9IiNiYjRmMWUiLz4KICAgICAgPHBhdGggaWQ9Im5vb2RsZXMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiNmODkwMmIiIGZpbGw9Im5vbmUiIGQ9Ik0tMzEgMEMtMTQtMjYgMjQtMyAyMi0yMkMxOS0zOC0zMi0xNi0yNSA5UzE4IDMxIDI1IDlDMzMtMTMtMTgtMTItMTYgNkMtMTUgMjIgMjIgMTcgMTUgMFExMi0xMS05IDRDLTMwIDE5LTIwIDI5IDAgMzFRMTkgMzQgMjYgMThNLTI2LTE4Qy02LTI4IDEwIDEyIDQgMjBRLTEgMjUtOCAxMU0tNS0zMFEtMS0xOCAxMC0yNFEyMC0yNyAyNy0xMlEzNSAxIDI4IDZNLTItM0MyNy0yMCAzMiAxOCAyIDhRLTI1IDEtMzEgMTMiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjbm9vZGxlcyIgc3Ryb2tlPSIjZmZjZTYyIiB0cmFuc2Zvcm09InJvdGF0ZSg1Nykgc2NhbGUoLjg5KSIvPgogICAgICA8cGF0aCBkPSJNLTMxIDZDLTI0IDI2LTMgNiAxMCAxNlEyNSAyNyAyOSAxMk0tMjctOFEtMjAtMjMgOS0yMVEyMS0xOSAyMy0xMU0tMTggMFEtNy0xMiA4LThUMjAgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkYjgwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxwYXRoIHN0cm9rZT0iIzIzNzIzOSIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNLTMxLTZsMTUgOE0tMTYgMjNsMTYtOE0zIDIzbDggNk0xOS0yMGw0IDlNLTEzLTI1bDE1IDZNLTQtM2wxMC00Ii8+CiAgICAgIDxwYXRoIHN0cm9rZT0iI2ZmZWNiOSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNLTIxIDJsLTEyIDEwbTUtMTQtMyAxNk0yMyA2bDktMTFtLTUgMTUgNi03TS04LTIzbDExLTYiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjc2hyaW1wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTIgLTExKSByb3RhdGUoMjApIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3NocmltcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMgMTApIHJvdGF0ZSgxMzcpIHNjYWxlKDEuMDgpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI21pbnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwIC0xNikgcm90YXRlKDExKSBzY2FsZSguODYpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2xpbWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMSAyNCkgcm90YXRlKDE5KSBzY2FsZSguOSkiLz4KICAgICAgPGcgZmlsbD0iI2ZlZTFhNyI+PGVsbGlwc2UgY3g9Ii0zIiBjeT0iMTAiIHJ4PSIzLjEiIHJ5PSIyIi8+PGNpcmNsZSBjeD0iMSIgY3k9IjE1IiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxOCIgY3k9Ii01IiByPSIyIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSItMyIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iLTE1IiBjeT0iNiIgcj0iMiIvPjwvZz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik0xMDggMTUgNzcgOTJNMTE1IDE3IDgyIDk0IiBzdHJva2U9IiM2MDMzMWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTA4IDE1bC02IDE1TTExNSAxN2wtNiAxNSIgc3Ryb2tlPSIjZDg0MjI4IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KCiAgPGcgaWQ9ImdyZWVuLWN1cnJ5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEyMCkiPgogICAgPHBhdGggZmlsbD0iI2ZmY2ZhZCIgZD0iTTAgMEgxMjBWMTIwSDBaIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNwbGF0ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkgNDkpIHNjYWxlKC45KSIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkgNDkpIj4KICAgICAgPGNpcmNsZSByPSIzMyIgZmlsbD0iIzUzNzYyNyIvPjxjaXJjbGUgY3k9IjIiIHI9IjMxLjUiIGZpbGw9IiM5ZmI0MzgiLz4KICAgICAgPHBhdGggZmlsbD0iI2MzY2M2MCIgZD0iTS0yOS04US04LTIxLTEwLTVUMjMtMTBRMzMtNiAyNSAxMlExNiA0IDEgMTRULTI3IDEyUS0xNiA0LTI5LTgiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVkYjgyIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTS0yNi0xMlEtMjEtMjItMTItMjNNOC0yMFEyOS0yMyAyNiAyTS0yNiA1US0yNSAyMy03IDI0Ii8+CiAgICAgIDxnIGlkPSJjaGlja2VuIj4KICAgICAgICA8cGF0aCBmaWxsPSIjYWQ2OTJlIiBkPSJNLTEwLTQgMy02UTEwLTUgOSAzTDQgNy0xMCAzWiIvPgogICAgICAgIDxwYXRoIGZpbGw9IiNlYmFjNjIiIGQ9Ik0tMTEtNiAzLTdRMTAtNiA5IDFMNCA1LTEwIDJaIi8+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZGM5NyIgZD0iTS0xMS02IDItNyA3LTMtMSAxLTEwLTFaIi8+CiAgICAgICAgPHBhdGggZD0iTS03LTItNC01TS0yLTIgMS01IiBzdHJva2U9IiNkMjhjNGYiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICAgIDwvZz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjY2hpY2tlbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE3IC05KSByb3RhdGUoMzEpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2NoaWNrZW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00IDEzKSByb3RhdGUoLTMzKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNjaGlja2VuIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSAtNykgcm90YXRlKDY1KSBzY2FsZSguOSkiLz4KICAgICAgPGcgZmlsbD0iIzQzNzMyZiIgc3Ryb2tlPSIjZDhkYTY5IiBzdHJva2Utd2lkdGg9IjEiPjxjaXJjbGUgY3g9Ii0yMSIgY3k9IjkiIHI9IjYiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjE0IiByPSI1Ii8+PGNpcmNsZSBjeD0iLTMiIGN5PSItMjEiIHI9IjQiLz48L2c+CiAgICAgIDxnIGZpbGw9IiNlMGVlODMiPjxjaXJjbGUgY3g9Ii0yMyIgY3k9IjciIHI9IjEuOCIvPjxjaXJjbGUgY3g9IjgiIGN5PSIxMiIgcj0iMS40Ii8+PGNpcmNsZSBjeD0iLTQiIGN5PSItMjIiIHI9IjEuMiIvPjwvZz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjbWludCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIgLTUpIHJvdGF0ZSgzMSkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjY2hpbGkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgNSkgcm90YXRlKC0zOSkgc2NhbGUoMS4yKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNjaGlsaSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE0IDIwKSByb3RhdGUoMTIpIHNjYWxlKC43KSIvPgogICAgPC9nPgogICAgPHVzZSB4bGluazpocmVmPSIjcGxhdGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg0IDgyKSBzY2FsZSguNjIpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NCA4Mikgcm90YXRlKC0yMikgc2NhbGUoMS4yMykiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI21pbnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg0IDgxKSByb3RhdGUoOCkgc2NhbGUoLjU1KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjaGVyYiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYgMzQpIHJvdGF0ZSgtMjIpIHNjYWxlKDEuMykiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2hlcmIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg3IDMzKSByb3RhdGUoNTUpIi8+CiAgPC9nPgogIDxnIGlkPSJ0b20teXVtIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI0MCkiPgogICAgPHBhdGggZmlsbD0iI2Q1ZTdjZSIgZD0iTTAgMEgxMjBWMTIwSDBaIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNwbGF0ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAgNTkpIHNjYWxlKDEuMDQpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCA1OSkiPgogICAgICA8Y2lyY2xlIHI9IjQwIiBmaWxsPSIjYmYzODE4Ii8+PGNpcmNsZSBjeT0iMSIgcj0iMzguNSIgZmlsbD0iI2ZiNjQyMyIvPgogICAgICA8cGF0aCBmaWxsPSIjZmY5ODNjIiBkPSJNLTMyLTFRLTctMTItMTYtMjlRLTItMzYgMTMtMzBROC0xNiAyNi0xNFE0MSA1IDE4IDIxUTEzIDYtNSAxNFQtMzItMSIvPgogICAgICA8cGF0aCBzdHJva2U9IiNmZmQwNzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0tMzMtMTFRLTMwLTIzLTIwLTI2TTktMjVRMzQtMjYgMzEgME0tMjggMTlRLTggNDAgMTYgMjYiLz4KICAgICAgPGcgaWQ9Im11c2hyb29tIj4KICAgICAgICA8cGF0aCBmaWxsPSIjN2EzYTIxIiBkPSJNLTEwLTFDLTEwLTE0IDExLTEzIDEwLTFMNCAxVjdRMCAxMC00IDdWMVoiLz4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZkZmEwIiBkPSJNLTktM1EwLTE2IDktM1ExLTcgMiAwTDMgNkgtM0wtMiAxUTAtNi05LTMiLz4KICAgICAgPC9nPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtdXNocm9vbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQgLTIzKSByb3RhdGUoMzMpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI211c2hyb29tIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1IDI0KSByb3RhdGUoLTExMSkiLz4KICAgICAgPHBhdGggc3Ryb2tlPSIjZjhlMThlIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNCIgZD0iTS0yMy0xN2wxMyAyMU0xOC0yNSA1IDBNMjIgMTYgOSAyMiIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNzaHJpbXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xOSA1KSByb3RhdGUoMzUpIHNjYWxlKDEuMTUpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3NocmltcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTggLTMpIHJvdGF0ZSgxNjEpIHNjYWxlKDEuMikiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjbWludCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSByb3RhdGUoLTEzKSBzY2FsZSguOTUpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2hlcmIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yNSAtOSkgcm90YXRlKC00MCkgc2NhbGUoLjgyKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNjaGlsaSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUgMTUpIHJvdGF0ZSgtMzApIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2xpbWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4IC0yNSkgcm90YXRlKDYpIHNjYWxlKC44NikiLz4KICAgICAgPGNpcmNsZSBjeD0iMjgiIGN5PSIxNCIgcj0iMyIgZmlsbD0iI2ZmZTI5NSIvPjxjaXJjbGUgY3g9Ii0xMiIgY3k9IjIyIiByPSIyIiBmaWxsPSIjZmZkNzlhIi8+CiAgICAgIDxjaXJjbGUgY3g9Ii0xNCIgY3k9Ii05IiByPSIzIiBmaWxsPSIjY2IzMDE5Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSIxNSIgcj0iMyIgZmlsbD0iI2NiMzAxOSIvPgogICAgPC9nPgogIDwvZz4KCiAgPGcgaWQ9Im1hbmdvLXJpY2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMzYwKSI+CiAgICA8cGF0aCBmaWxsPSIjZjdkZmJmIiBkPSJNMCAwSDEyMFYxMjBIMFoiLz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDU5KSByb3RhdGUoLTI0KSI+CiAgICAgIDxlbGxpcHNlIGN4PSIyIiBjeT0iNyIgcng9IjUzIiByeT0iMzgiIGZpbGw9IiM3NzQ4MjYiIG9wYWNpdHk9Ii4yIi8+CiAgICAgIDxlbGxpcHNlIGN5PSIzIiByeD0iNTMiIHJ5PSIzOCIgZmlsbD0iIzI2NjQ1NCIvPgogICAgICA8ZWxsaXBzZSByeD0iNTMiIHJ5PSIzOCIgZmlsbD0iI2ZmZjhlOSIvPgogICAgICA8ZWxsaXBzZSByeD0iNDgiIHJ5PSIzMyIgZmlsbD0iIzU3YTY5YSIvPgogICAgICA8cGF0aCBkPSJNLTQzIDBRLTE4LTM0IDgtMjRUNDggMVExNyAzNy0xMyAyM1EtNDAgMTUtNDMgMCIgZmlsbD0iIzI4NzU0YyIvPgogICAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM4NmI0NWMiIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNLTQ1IDIgNDYtMU0tMjcgMWwxMy0yMk0tMjcgMWwxNCAxOU0tMTQgMSAyLTIyTS0xMyAxIDQgMjRNMiAxIDE2LTE5TTMgMSAyMCAyMU0xOCAwIDMxLTEyTTE4IDAgMzIgMTMiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjcmljZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjEgLTEpIHJvdGF0ZSgzOCkgc2NhbGUoMS4xMiAxLjIpIi8+CiAgICAgIDxwYXRoIGQ9Ik0xMC03UTE2LTE5IDIzLTlUMzMtNk0xNCA2UTIxLTIgMjcgNSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgICAgPGcgc3Ryb2tlPSIjYzg5MDIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS44Ij4KICAgICAgICA8cGF0aCBkPSJNMTctNGwtMSAyTTIxLThsMiAyTTI2LTJsLTEgMk0yMSAxbDIgMU0xNiA1bDIgMU0yNyA2bC0xIDIiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0ic2xpY2UiPgogICAgICAgIDxwYXRoIGZpbGw9IiNkYTY5MTEiIGQ9Ik0tMTggNlEtMTgtOSA1LTlRMTQtOCAxOC0zUTUgMTAtMTggNiIvPgogICAgICAgIDxwYXRoIGZpbGw9IiNmZmI1MTEiIGQ9Ik0tMTggMlEtMTUtMTMgNi0xMkwxOC02UTYgNi0xOCAyIi8+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZTA0ZiIgZD0iTS0xOCAyUS0xNi0xMCA2LTEyTDEyLTlRLTYtNy0xOCAyIi8+CiAgICAgICAgPHBhdGggZD0iTS0xMi00US05LTcgMS05IiBzdHJva2U9IiNmZmYzYTIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8L2c+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3NsaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjMgLTcpIHJvdGF0ZSgtOCkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjc2xpY2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xOCAxKSByb3RhdGUoLTE0KSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNzbGljZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEzIDkpIHJvdGF0ZSgtMTgpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3NsaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOCAxNykgcm90YXRlKC0yMikgc2NhbGUoLjkpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI21pbnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEgLTE0KSByb3RhdGUoLTEzKSBzY2FsZSguODgpIi8+CiAgICA8L2c+CiAgPC9nPgoKICA8ZyBpZD0idGhhaS10ZWEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNDgwKSI+CiAgICA8cGF0aCBmaWxsPSIjZmZjZWIwIiBkPSJNMCAwSDEyMFYxMjBIMFoiLz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5IDApIj4KICAgICAgPHVzZSB4bGluazpocmVmPSIjZ2xhc3MiLz4KICAgICAgPHBhdGggZD0iTS0yNSAzMUgyNUwxOSA5NFExNiAxMDItMTkgOTVaIiBmaWxsPSJ1cmwoI3RlYSkiLz4KICAgICAgPHBhdGggZD0iTS0yNSAzNVEtMTcgMzYtMTUgNDhULTYgNThRLTIgNTEgMyA0MlQ3IDUzVDE2IDY0UTE1IDU0IDIzIDUxTDI1IDM0WiIgZmlsbD0iI2ZmYmE1MiIgb3BhY2l0eT0iLjkiLz4KICAgICAgPHBhdGggZD0iTS0yMCA0MlEtNiA0NC03IDUyUS02IDc0IDMgNTVRMyA0MiAxMCA1NFQyMiA2MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkZjhiIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxlbGxpcHNlIGN5PSIzMSIgcng9IjI1LjUiIHJ5PSI2LjQiIGZpbGw9IiM5NjM2MWEiLz4KICAgICAgPHBhdGggZD0iTTYgMzIgMTYgNiAzNCA2IiBmaWxsPSJub25lIiBzdHJva2U9IiNhOTMxMWQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNNSAzMSAxNSA1IDM0IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNzg0YiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2ljZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwIDMwKSByb3RhdGUoLTE4KSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNpY2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1IDMzKSByb3RhdGUoMTUpIHNjYWxlKC44OCAuNzIpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2ljZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMSAzNikgcm90YXRlKDMzKSBzY2FsZSguOSkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTAgNjYpIHJvdGF0ZSgtMjIpIHNjYWxlKC44NSkiLz4KICAgICAgPHBhdGggZD0iTS0yMCA3NVEtNCA4OCAwIDc0VDIwIDc3TDE5IDk0UTAgMTAxLTE5IDk1WiIgZmlsbD0iI2ZkZDI3OSIgb3BhY2l0eT0iLjU1Ii8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3NoaW5lIi8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNSA5MSkgcm90YXRlKDE4KSI+CiAgICAgIDxwYXRoIGQ9Ik0wLTExIDItNCA5LTcgNS0xIDEyIDIgNCAzIDYgMTEgMCA1LTUgMTEtNCAzLTEyIDItNS0xLTktNy0yLTRaIiBmaWxsPSIjODUzOTFlIi8+CiAgICAgIDxjaXJjbGUgcj0iMyIgZmlsbD0iI2Q5ODUzMSIvPgogICAgPC9nPgogIDwvZz4KCiAgPGcgaWQ9ImxpbWUtc29kYSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA2MDApIj4KICAgIDxwYXRoIGZpbGw9IiNkMGU4ZDYiIGQ9Ik0wIDBIMTIwVjEyMEgwWiIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTYgMCkiPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNnbGFzcyIvPgogICAgICA8cGF0aCBkPSJNLTI1IDMySDI1TDE5IDk0UTIgMTAxLTE5IDk0WiIgZmlsbD0idXJsKCNzb2RhKSIvPgogICAgICA8ZWxsaXBzZSBjeT0iMzIiIHJ4PSIyNSIgcnk9IjYiIGZpbGw9IiNhY2Q0NjciLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjbGltZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkgNTEpIHJvdGF0ZSgyMikgc2NhbGUoLjg2KSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNsaW1lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDgwKSByb3RhdGUoLTEyKSBzY2FsZSguOTYpIi8+CiAgICAgIDxwYXRoIGQ9Ik0xMiA2OC0xMyA5IiBzdHJva2U9IiMyMjc3NWYiIHN0cm9rZS13aWR0aD0iNS41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMiA2OC0xMyA5IiBzdHJva2U9IiNlOWZmZTEiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIgc3Ryb2tlLXdpZHRoPSI1LjUiLz4KICAgICAgPHBhdGggZD0iTS0yNSAzNCAyNSAzNCAyMCA4NFEtMyA5MS0yMCA3OVoiIGZpbGw9IiNmOWZmZDMiIG9wYWNpdHk9Ii4zOCIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNoZXJiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTEgODMpIHJvdGF0ZSgtNTApIHNjYWxlKC45KSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNoZXJiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDU5KSByb3RhdGUoMzUpIHNjYWxlKC45NSkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTIgMzMpIHJvdGF0ZSg4KSBzY2FsZSguODIpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2ljZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCAzNCkgcm90YXRlKC0xNSkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5IDQ4KSByb3RhdGUoMjQpIHNjYWxlKC43OCkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaWNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCA2MCkgcm90YXRlKDMwKSBzY2FsZSguODgpIi8+CiAgICAgIDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE2IiBjeT0iNjMiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjY3IiByPSIxIi8+PGNpcmNsZSBjeD0iMCIgY3k9Ijc3IiByPSIyIi8+PGNpcmNsZSBjeD0iLTYiIGN5PSI4NCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSI3MiIgcj0iMSIvPjxjaXJjbGUgY3g9Ii0xMiIgY3k9IjU5IiByPSIxLjciLz48L2c+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3NoaW5lIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2xpbWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0IDI4KSByb3RhdGUoMTgpIHNjYWxlKDEuMDQpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI21pbnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgMzApIHJvdGF0ZSgtMjUpIHNjYWxlKDEuMTIpIi8+CiAgICA8L2c+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNsaW1lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSA5NCkgcm90YXRlKDkpIHNjYWxlKC45IC42OCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2hlcmIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkzIDg5KSByb3RhdGUoLTI2KSIvPgogIDwvZz4KPC9zdmc+Cg==') no-repeat;background-size:100% 600%}
+nav,.mods{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}
+nav button,.mods button,nav a{padding:0 17px;color:var(--ink)}
+[aria-pressed=true],.selected{background:var(--main);color:var(--on)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.dish,.edit{text-align:left;display:flex;justify-content:flex-start;min-width:0;padding:18px 0;gap:12px;border-radius:3px;font-weight:400}
+.dish{border-top:1px solid var(--line)}
+.dish i{margin-left:auto;flex:none;border-radius:50%;background:var(--soft);color:var(--red);display:grid;place-items:center;width:34px;height:34px;font:1.6rem/1 Arial}
+.info{display:grid;gap:5px;min-width:0;line-height:1.32}
+.info strong{font-size:1.32rem;letter-spacing:-.02em}
+.info b{font-size:1rem;color:var(--red)}
+.info span{font-size:.93rem}
+.dock{position:fixed;z-index:5;pointer-events:none;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:20px 10px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 90%)}
+.pill{pointer-events:auto;background:var(--main);color:var(--on);padding:11px 19px;gap:12px;border-radius:50px;font-size:1rem;min-height:48px;box-shadow:0 5px 13px #21110923,inset 0 -3px 2px #1c000024,inset 0 2px 1px #ffffff4a}
+em{font-style:normal;white-space:nowrap;padding-left:12px;border-left:1px solid currentColor}
+.line{border-top:1px dashed var(--line);padding:12px 0;justify-content:flex-start}
+.edit{padding:0;flex:1}
+.remove,#close{font-size:1.5rem;min-width:44px}
+.line .food{width:52px}
+.note{white-space:pre-wrap}
+.narrow{max-width:570px;margin:auto}
+.bill{padding:14px 0;border-top:1px solid var(--line)}
+.bill strong{font-size:1.2rem}
+dialog{padding:18px;width:min(440px,100% - 24px);max-height:88dvh;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#130c1c6e;backdrop-filter:blur(4px)}
+.portion{border-top:1px solid var(--line);padding:14px 0}
+.portion .row{justify-content:flex-start}
+.portion .food{width:65px}.portion p,label{font-size:.94rem}
+textarea{display:block;margin-top:8px;resize:vertical;width:100%;border:1px solid var(--line);padding:10px;border-radius:12px;background:var(--soft);color:inherit;font:1rem/1.4 inherit;font-family:inherit;font-size:1rem}
+.mods button{background:var(--soft);padding:0 11px}
+.mods button[aria-pressed=true]{background:var(--main)}
+.savebar{position:sticky;bottom:-18px;background:var(--paper);padding:12px 0;text-align:center}
+.tickets{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));align-items:start}
+.ticket{margin:10px 0 20px}
+.progress{margin:14px 0 24px;font-size:.88rem;gap:5px;flex-wrap:wrap}
+.progress span{padding:7px 0;border-top:4px solid var(--line);flex:auto}
+.progress .done{border-color:var(--red);color:var(--red);font-weight:bold}
+summary{padding:15px 0;cursor:pointer}
+details{margin-top:14px}
+.A #combo{outline:1px solid #f9cd9666;outline-offset:-7px}
+.A #combo:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.A .list{border-bottom:double var(--line) 4px}
+.B :is(h1,h2,.caption strong,.info strong,#combo strong),.C :is(h1,h2,.caption strong,.info strong,#combo strong){font-weight:800}
+.B h1{text-transform:uppercase;letter-spacing:-.06em}
+.B #combo{border-left:9px dotted var(--paper);border-right:9px dotted var(--paper);border-radius:5px}
+.B .dish{background:var(--soft);border:none;border-radius:18px;padding:16px;flex-direction:column;position:relative;align-items:start}
+.B .dish .food{width:55%;max-width:140px;align-self:center}
+.B .dish .info{flex:1}
+.B .dish i{position:absolute;right:10px;top:10px;background:var(--main);color:var(--on)}
+.B .list{gap:12px}
+.B .ticket{border-top:6px dashed var(--main);background:var(--soft)}
+.flying{position:fixed;left:50%;top:50%;z-index:20;padding:20px;background:#daff80;color:#123333;font-weight:800;border-block:4px dashed #124134;animation:transfer .6s both ease-in-out;pointer-events:none}
+.C:is(body){background-image:radial-gradient(#5249af19 1px,transparent 1.4px);background-size:18px 18px}
+.C .dish,.C #combo,.C .ticket,.C .tent{position:relative;border:none;background:#fffefa;border-radius:25px 17px 32px 19px/18px 33px 20px 26px;padding:16px}
+.C .dish:before,.C #combo:before,.C .ticket:before,.C .tent:before{content:"";position:absolute;inset:1px;border:2px solid var(--ink);border-radius:inherit;pointer-events:none;rotate:-.65deg}
+.C .list{gap:15px}.C .dish:nth-child(even):before{rotate:.7deg}
+.C #combo{background:#ffee9f;color:var(--ink)}
+.C .dish i{background:#ffc6cf;color:var(--ink)}
+.C .dish:nth-child(even) i{background:#c0ebcf}
+.C h1{position:relative;width:fit-content}
+.C h1:after{content:"";position:absolute;width:54%;height:6px;border-radius:55%;background:#ffa6bf;bottom:-4px;left:10%;rotate:-3deg}
+@keyframes turn{from{transform:perspective(850px) rotateY(-18deg);opacity:.4}to{transform:perspective(850px) rotateY(0);opacity:1}}
+@keyframes transfer{0%{transform:translate(-50%,32vh) rotate(-12deg)}50%{transform:translate(-50%,-40%) rotate(5deg)}100%{transform:translate(12vw,-48vh) scale(.18);opacity:0}}
+@keyframes sketch{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-5%)}}
+@keyframes rise{from{transform:translateY(14px);opacity:.3}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.A .list,.A .ticket,.A dialog[open],.A .tent,.poster.A .art{animation:turn .42s ease-out;transform-origin:left}
+.B .dish,.B .ticket,.B .tent,.poster.B .art,dialog[open]{animation:rise .25s ease-out}
+.C .dish:before,.C #combo:before,.C .ticket:before,.C .tent:before,.C h1:after,.poster.C .art{animation:sketch .45s ease-out}
+.dish:hover .food{transform:rotate(-7deg) scale(1.04)}.food{transition:transform .3s}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+@media(max-width:1080px){.menuLayout{grid-template-columns:1fr}aside{display:none}}
+@media(max-width:800px){
+.collection{grid-template-columns:1fr;gap:16px}
+.poster{display:grid;grid-template-columns:43% 57%}
+.art{aspect-ratio:auto;width:100%;height:100%;min-height:145px}
+.letter{font-size:5rem}.star svg{width:23px}.art .food{width:83%;bottom:-12%}
+.caption{display:block;padding:14px}.caption strong{font-size:1.65rem}.caption small{display:block;line-height:1.2}.caption b{display:inline-flex;margin-top:10px;padding:5px 15px}
+.welcome{margin:23px 0}.welcome p{font-size:1rem}
+header{height:62px;margin-bottom:18px}
+.list{grid-template-columns:1fr}
+nav:not(.queue){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:12px 0}
+nav button{padding:0 4px;font-size:.9rem}
+#combo{padding:16px}.pair{width:36%}
+.B .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.B .dish{padding:12px}.B .dish .food{width:76%;margin-top:6px}
+.B .dish i{width:29px;height:29px;top:6px;right:6px}
+.B .info strong{font-size:1.08rem}
+.dish .food{width:74px}
+.C .dish{padding:12px;gap:9px}
+.panel{padding:16px}
+}
+@media(max-width:365px){
+.brand{font-size:1.1rem;gap:6px}.flower{width:26px}
+header{gap:4px}.utils{gap:0}.utils a{padding:0 10px}
+nav:not(.queue){grid-template-columns:repeat(2,1fr)}
+.dish .food{width:58px}
+.info strong{font-size:1.15rem}
+.pill{font-size:.925rem;padding:10px 15px}
+h1{font-size:2rem}.welcome h1{font-size:2.5rem}
+.caption{padding:12px}.art{min-height:134px}.letter{font-size:4.2rem}
+}
+:lang(th){letter-spacing:normal;line-height:1.4}
+.food{border-radius:23%}
+.art .food{border-radius:50%;right:-4%;bottom:-15%;width:64%}
+.art .letter{top:6%;left:8%}
+.pair .food{width:56%;border-radius:50%}
+.pair .food+.food{width:45%;border-radius:24%}
+.B .mods button[aria-pressed=true]{color:var(--on)}
+.B .dish{gap:5px}
+.B .customize{display:flex;flex-direction:column;gap:10px;align-items:stretch;justify-content:start;flex:1;width:100%;text-align:left;color:inherit;padding:0;font-weight:400;border-radius:10px}
+.B .customize .info{display:flex;flex-direction:column}
+.B .priceRow{display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;color:var(--red);flex-wrap:wrap}
+.B .priceRow b{font-size:1rem}
+.B .quick{flex:none;width:46px;height:46px;padding:0;background:var(--main);color:var(--on);font:500 1.95rem/1 Arial,sans-serif}
+.B .quick:active{scale:.93}
+.B .customize:focus-visible,.B .quick:focus-visible{outline-offset:2px}
+.C .dish:nth-child(even) .food{order:1}.C .dish:nth-child(even) i{order:2;margin-left:0}
+.C .dish:nth-child(even) .info{flex:1}
+.C .dish .food{border-radius:52% 44% 56% 42%}
+.A .dish .food{border-radius:50%}
+.A .dish:nth-last-child(-n+2) .food{border-radius:42%}
+.A .ticket{animation-name:rise}
+.tickets{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}
+@keyframes turn{from{transform:perspective(1100px) rotateY(12deg);opacity:.4}to{transform:perspective(1100px) rotateY(0);opacity:1}}
+@media(max-width:800px){.art .food{width:72%;bottom:-10%}.art .letter{font-size:4rem}}
+@media(max-width:365px){
+.B .dish{gap:3px;padding:9px}.B .customize{gap:4px}.B .dish .food{width:54px;margin-top:0}
+.B .dish .info span{font-size:.875rem}
+.B .dish .info{gap:2px}
+.B .dish .info strong{font-size:1rem}
+}
+@media(max-height:690px) and (max-width:800px){
+.home header{height:50px;margin-bottom:10px}
+.welcome{margin:10px 0 16px}.welcome h1{font-size:2.15rem;margin:2px 0}
+.welcome p{font-size:.92rem}
+.collection{gap:10px}.art{min-height:109px}.caption{padding:9px 13px}
+.caption strong{font-size:1.4rem;margin-bottom:2px}.caption b{margin-top:6px;padding:3px 13px}
+.art .letter{font-size:3.2rem}.art .food{width:69%;bottom:-14%}
+}
+@media(min-width:801px){.art .letter{font-size:clamp(5rem,10vw,9rem)}}
+#conflict{display:block;color:var(--red);margin:8px 0;font-weight:600}
+#conflict:empty{display:none}
+.kitchen .ticket h2{color:var(--red);margin-bottom:14px}
+.chef{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.chef select{appearance:none;flex:1;min-width:0;min-height:46px;font:600 1rem/1.35 'Segoe UI',Arial,Tahoma,sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:9px 32px 9px 12px;cursor:pointer}
+.chef{position:relative}
+.chef:after{content:"";position:absolute;right:15px;top:calc(50% - 6px);width:8px;height:8px;transform:rotate(45deg);border-bottom:2px solid var(--red);border-right:2px solid var(--red);pointer-events:none}
+.receipts{border-block:1px solid var(--line)}
+.receipt{margin:0}
+.receipt+.receipt{border-top:1px solid var(--line)}
+.receipt summary{display:grid;grid-template-columns:1.15fr 1.2fr 1.65fr .9fr .75fr 16px;align-items:center;gap:10px;list-style:none;padding:14px 8px;min-height:56px}
+.receipt summary::-webkit-details-marker{display:none}
+.receipt summary:after{content:"";width:8px;height:8px;transform:rotate(45deg);border-bottom:2px solid currentColor;border-right:2px solid currentColor;justify-self:center}
+.receipt[open] summary:after{transform:rotate(225deg)}
+.receipt summary b{text-align:right}
+.receipt time,.receipt .who,.receipt .served{font-size:.9rem}
+.receipt .served{color:var(--red);font-weight:700}
+.receipt[open] summary{color:var(--red)}
+.breakdown{padding:2px 16px 16px;background:var(--soft);border-radius:15px;margin-bottom:12px}
+.breakdown ul{list-style:none;padding:0;margin:0 0 14px}
+.breakdown li{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.breakdown li span{display:block;font-size:.94rem}
+.breakdown b:last-child,.breakdown strong:last-child{white-space:nowrap}
+.breakdown .note{margin-top:3px;color:var(--red)}
+@media(max-width:800px){
+ .receipt summary{grid-template-columns:minmax(0,1fr) auto auto 14px;grid-template-areas:"num when when icon" "chef state price icon";gap:5px 8px;padding:12px 1px}
+ .receipt summary strong{grid-area:num}
+ .receipt time{grid-area:when;justify-self:end}
+ .receipt .who{grid-area:chef}
+ .receipt .served{grid-area:state}
+ .receipt summary b{grid-area:price}
+ .receipt summary:after{grid-area:icon}
+ .receipt time,.receipt .served,.receipt .who{font-size:.875rem}
+}
+.kitchen .ticket{margin:0;animation:none}
+.stateRow{flex-wrap:wrap;margin:10px 0 14px}
+.kitchen .stateRow h2{margin:0;font-size:1.65rem}
+.readyCount{font-size:.94rem}
+.cookline{padding:15px 0;border-top:1px dashed var(--line)}
+.cookline .row small{white-space:nowrap}
+.cookline .row strong{font-size:1.07rem}
+.season{color:var(--red);font-size:.95rem}
+.cookline .note{margin:3px 0}
+.cookline .chef{margin:10px 0 7px}
+.phaseRow,.byChef{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.phaseRow{min-height:44px}
+.phase,.breakdown li .phase{display:inline-flex;font-size:.875rem;font-weight:700;padding:6px 11px;border-radius:40px}
+.phase0{background:#e4e7ed;color:#263342}
+.phase1{background:#ffd585;color:#472500}
+.phase2{background:#a3efc2;color:#093c29}
+.nextPhase{background:var(--main);color:var(--on);padding:0 16px}
+.byChef{justify-content:flex-start;margin-top:6px;font-size:.93rem}
+@media(max-width:365px){.nextPhase{padding:0 11px;font-size:.9rem}}
+
+header{margin-bottom:0}.testbar{color:var(--red);font-weight:600;font-size:.86rem;padding:8px 0 10px}</style></head><body><div id="app"></div><dialog id="editor" aria-labelledby="heading"></dialog><div role="status" aria-live="polite" class="sr" id="live"></div><noscript>This local order simulator requires JavaScript.</noscript><script>const rows=[
+ ['Prawn pad thai','ผัดไทยกุ้ง','Rice noodles, peanuts, lime','เส้นจันท์ ถั่วลิสง มะนาว',240,1],
+ ['Green curry','แกงเขียวหวานไก่','Chicken, coconut milk, rice','ไก่ กะทิ ข้าวสวย',220,1],
+ ['Tom yum prawns','ต้มยำกุ้ง','Mushrooms, lemongrass, chilli','เห็ด ตะไคร้ พริก',260,1],
+ ['Mango sticky rice','ข้าวเหนียวมะม่วง','Coconut cream, sesame','หัวกะทิ งา',150,2],
+ ['Thai iced tea','ชาไทยเย็น','Black tea, milk, ice','ชาดำ นม น้ำแข็ง',90,3],
+ ['Lime soda','มะนาวโซดา','Fresh mint and lime','สะระแหน่ มะนาวสด',110,3]
+];
+
+;'use strict'
+const $=s=>document.getElementById(s),key='mali-public-test-23',dialog=$('editor')
+let th=false
+try{th=sessionStorage.getItem(key+'lang')==='th'}catch{}
+const t=(a,b)=>th?b:a,esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let data={cart:[],orders:[],seq:70},persist=true
+function read(){try{let x=sessionStorage.getItem(key);if(x)data=JSON.parse(x)}catch{persist=false}}
+function save(){try{sessionStorage.setItem(key,JSON.stringify(data))}catch{persist=false}}
+read()
+let v='',page='',filter=0,draft=[],editing=-1,from=null
+const total=a=>a.reduce((sum,l)=>sum+rows[l.i][4],0), money=n=>n+' ฿'
+const flower=`<svg class="flower" viewBox="0 0 48 48" aria-hidden="true">${Array.from({length:8},(_,i)=>`<ellipse fill="currentColor" cx="24" cy="13" rx="5.2" ry="12" transform="rotate(${i*45} 24 24)"/>`).join('')}<circle cx="24" cy="24" r="5" fill="var(--paper)"/></svg>`
+const food=i=>`<span class="food" aria-hidden="true" style="background-position:center ${i*20}%"></span>`
+const title=i=>rows[i][+th],desc=i=>rows[i][2+Number(th)]
+const table=()=>t('Table 7','โต๊ะ 7'),kitchen=()=>t('Kitchen','ครัว')
+const states=()=>t(['Sent','Accepted','Ready','Served'],['ส่งแล้ว','รับแล้ว','พร้อมเสิร์ฟ','เสิร์ฟแล้ว'])
+const mod=i=>[t('Regular','ปกติ'),...(i<3?t(['Less spicy','No chilli'],['เผ็ดน้อย','ไม่ใส่พริก']):i===3?t(['Less coconut cream','Cream on the side'],['กะทิน้อย','แยกกะทิ']):t(['Less ice','No ice'],['น้ำแข็งน้อย','ไม่ใส่น้ำแข็ง']))]
+const link=(path,name,id='',cls='')=>`<a id="${id}" class="${cls}" href="#${v}/${path}">${name}</a>`
+const status=()=>data.orders[0]
+const guestPath=()=>status()?'status':'menu'
+function header(){
+ let staff=['kitchen','history'].includes(page)
+ return `<header><a class="brand" href="#B/menu" aria-label="Mali menu">${flower}MALI</a><div class="utils">${v?link(staff?guestPath():'kitchen',staff?t('Guest','ลูกค้า'):kitchen(),staff?'guest':'kitchen'):''}<button id="lang" aria-label="English / ไทย">${th?'EN':'ไทย'}</button></div></header>`
+}
+function rushDish(i){
+ const price=money(rows[i][4])
+ return `<div class="dish">
+  <button class="customize" id="dish${i}" data-add="${i}" aria-label="${t('Customize','ปรับแต่ง')} ${title(i)} · ${price}">
+   ${food(i)}<span class="info"><strong>${title(i)}</strong><span>${desc(i)}</span></span>
+  </button>
+  <div class="priceRow"><b>${price}</b>
+   <button class="quick" id="quick${i}" data-quick="${i}" aria-label="${t('Add one regular portion of','เพิ่มหนึ่งที่แบบปกติ')} ${title(i)} · ${price}">+</button>
+  </div>
+ </div>`
+}
+function menu(){
+ let cats=t(['All','Mains','Dessert','Drinks'],['ทั้งหมด','จานหลัก','ของหวาน','เครื่องดื่ม'])
+ return `<div class="menuLayout"><section><div class="row intro"><h1>${t('Menu','เมนู')}</h1><span class="tag">${table()}</span></div>
+ <button id="combo"><span><small class="over">${t('Bistro combo','ชุดแนะนำ')}</small><strong>${t('Pad thai + iced tea','ผัดไทย + ชาไทย')}</strong><b>330 ฿ &nbsp; ＋</b></span><span class="pair">${food(0)}${food(4)}</span></button>
+ <nav>${cats.map((x,i)=>`<button data-cat="${i}" aria-pressed="${filter===i}">${x}</button>`).join('')}</nav>
+ <div class="list">${rows.map((r,i)=>filter&&filter!==r[5]?'':v==='B'?rushDish(i):`<button class="dish" id="dish${i}" data-add="${i}">${food(i)}<span class="info"><strong>${title(i)}</strong><span>${desc(i)}</span><b>${money(r[4])}</b></span><i aria-hidden="true">+</i></button>`).join('')}</div></section>
+ <aside class="panel"><div class="over">${table()}</div><h2>${t('Your order','รายการของคุณ')}</h2>${data.cart.length?lines(data.cart,true):`<p>${t('Choose a dish to add a portion and a kitchen note.','เลือกอาหารและเพิ่มข้อความถึงครัว')}</p>`}</aside></div>
+ ${data.cart.length?`<div class="dock">${link('cart',t('Your order','รายการของคุณ')+' ('+data.cart.length+') <em>'+money(total(data.cart))+'</em>','cart','pill')}</div>`:''}`
+}
+function lines(a,canEdit=false){
+ return a.map((l,j)=>{
+ let body=`${food(l.i)}<span class="info"><strong>${title(l.i)}</strong><b>${mod(l.i)[l.m]}</b>${l.note?`<span class="note">“${esc(l.note)}”</span>`:''}<small>${money(rows[l.i][4])} ${canEdit?' · '+t('Edit','แก้ไข'):''}</small></span>`
+ return canEdit?`<div class="line"><button class="edit" data-edit="${j}">${body}</button><button class="remove" aria-label="${t('Remove','ลบ')} ${title(l.i)}" data-remove="${j}">×</button></div>`:`<div class="line">${body}</div>`
+ }).join('')
+}
+function cart(){
+ return `<section class="narrow"><div class="over">${table()} · ${data.cart.length} ${t(data.cart.length===1?'item':'items','รายการ')}</div><h1>${t('Your order','รายการของคุณ')}</h1>
+ ${lines(data.cart,true)}<div class="row bill"><strong>${t('Total','รวม')}</strong><strong>${money(total(data.cart))}</strong></div>
+ ${link('menu',t('Back to menu','กลับไปเมนู'),'more','plain')}
+ ${data.cart.length?`<div class="dock"><button id="send" class="pill">${t('Send demo order','ส่งรายการเดโม')}<em>${money(total(data.cart))}</em></button></div>`:''}</section>`
+}
+let cartSnapshot=''
+function edit(ids,j=-1){
+ cartSnapshot=JSON.stringify(data.cart)
+ editing=j;from=document.activeElement
+ draft=ids.map(i=>j<0?{i,m:0,note:''}:{...data.cart[j]})
+ dialog.innerHTML=`<div class="row"><h2 id="heading">${j>=0?t('Edit portion','แก้ไข'):ids.length===2?t('Bistro combo','ชุดแนะนำ'):title(ids[0])}</h2><button id="close" aria-label="${t('Close','ปิด')}">×</button></div>
+ ${draft.map(({i,m,note},k)=>`<section class="portion"><div class="row">${food(i)}<div><strong>${title(i)} · ${money(rows[i][4])}</strong><p>${desc(i)}</p></div></div>
+ <div class="mods">${mod(i).map((s,n)=>`<button id="opt${k?k+'-':''}${n}" data-option="${n}" data-k="${k}" aria-pressed="${n===m}">${s}</button>`).join('')}</div>
+ <label>${t('Kitchen note · optional','ข้อความถึงครัว (ถ้ามี)')}<textarea id="note${k||''}" maxlength="140" rows="2" autocomplete="off" spellcheck="false">${esc(note)}</textarea></label></section>`).join('')}
+ <div class="savebar"><span id="conflict" role="alert"></span><button id="save" class="pill">${j<0?t('Add to order','เพิ่มรายการ'):t('Save changes','บันทึก')}<em>${money(total(draft))}</em></button></div>`
+ dialog.showModal();dialog.scrollTop=0
+}
+const cooks=['mai','nok','ton']
+function chefName(id){
+ const index=cooks.indexOf(id)
+ return index<0?t('Unassigned','ยังไม่มีผู้รับผิดชอบ'):t(['Mai','Nok','Ton'],['ไหม','นก','ต้น'])[index]
+}
+function partsFor(o){
+ // The order of sent portions never changes. Legacy rows get stable keys without rewriting storage.
+ return o.a.map((l,i)=>({...l, uid:l.uid||o.n+'-'+(i+1), chef:l.chef??o.chef??'',phase:l.phase??Math.min(o.s,2)}))
+}
+const phaseName=n=>t(['Waiting','Cooking','Ready'],['รอ','กำลังปรุง','พร้อมเสิร์ฟ'])[n]
+const badge=l=>`<span class="phase phase${l.phase}">${phaseName(l.phase)}</span>`
+const countReady=a=>a.filter(l=>l.phase===2).length+t(' of ',' จาก ')+a.length+t(' ready',' พร้อม')
+function kitchenLine(o,l,index){
+ const ref='#'+o.n+' · '+(index+1)+' · '+title(l.i)
+ const action=l.phase===0?t('Start cooking','เริ่มปรุง'):t('Mark ready','พร้อมเสิร์ฟ')
+ return `<section class="cookline" data-uid="${l.uid}">
+ <div class="row"><strong>${index+1}. ${title(l.i)}</strong><small>${money(rows[l.i][4])}</small></div>
+ <b class="season">${mod(l.i)[l.m]}</b>${l.note?`<p class="note">“${esc(l.note)}”</p>`:''}
+ <label class="chef"><b>${t('Chef','เชฟ')}</b>
+ <select id="chef-${l.uid}" data-chef="${o.n}" aria-label="${t('Chef','เชฟ')} · ${ref}">
+ ${['',...cooks].map(id=>`<option value="${id}" ${l.chef===id?'selected':''}>${chefName(id)}</option>`).join('')}
+ </select></label>
+ <div class="phaseRow" id="progress-${l.uid}" tabindex="-1">${badge(l)}
+ ${l.phase===2?'':`<button class="nextPhase" id="step-${l.uid}" data-order="${o.n}" data-phase="${l.phase}" aria-label="${action} · ${ref}">${action}</button>`}</div>
+ </section>`
+}
+function activeTicket(o){
+ const a=partsFor(o)
+ const time=new Date(o.at).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
+ return `<article id="order-${o.n}" class="panel ticket"><div class="row"><b>${table()} · #${o.n}</b><small>${time}</small></div>
+ <div class="row stateRow"><h2>${states()[o.s]}</h2><strong class="readyCount">${countReady(a)}</strong></div>
+ ${a.map((l,i)=>kitchenLine(o,l,i)).join('')}
+ <div class="row bill"><b>${a.length} ${t(a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
+ ${o.s===2&&a.every(l=>l.phase===2)?`<button class="pill advance" data-serve="${o.n}">${t('Served','เสิร์ฟแล้ว')}</button>`:''}</article>`
+}
+function updatePortion(el,assign){
+ const id=el.closest('[data-uid]').dataset.uid
+ read()
+ const o=data.orders.find(item=>item.n===Number(el.dataset.chef||el.dataset.order))
+ if(!o||o.s===3){render();return}
+ const a=partsFor(o),line=a.find(l=>l.uid===id)
+ if(!line){render();return}
+ if(assign)line.chef=el.value
+ else{
+  if(line.phase!==Number(el.dataset.phase)||line.phase>=2){render();return}
+  line.phase++
+  o.s=a.every(l=>l.phase===2)?2:1
+ }
+ o.a=a
+ save()
+ if(!assign){
+  $('order-'+o.n).outerHTML=activeTicket(o)
+  const target=$('step-'+id)||$('progress-'+id)
+  target.focus({preventScroll:true})
+ }
+ $('live').textContent=['#'+o.n,title(line.i),chefName(line.chef),phaseName(line.phase),countReady(a)].join(' · ')
+}
+document.addEventListener('change',e=>{
+ const el=e.target
+ if(page==='kitchen'&&el.matches('select[data-chef]')&&['',...cooks].includes(el.value))updatePortion(el,true)
+})
+function receipt(o){
+ const a=partsFor(o)
+ const who=[...new Set(a.map(l=>chefName(l.chef)))].join(', ')
+ const items=a.map(l=>`<li>
+  <div><strong>1 × ${title(l.i)}</strong><span>${mod(l.i)[l.m]}</span>${l.note?`<span class="note">“${esc(l.note)}”</span>`:''}
+  <div class="byChef">${chefName(l.chef)} ${badge(l)}</div></div>
+  <b>${money(rows[l.i][4])}</b></li>`).join('')
+ const date=new Date(o.servedAt??o.at)
+ const locale=th?'th-TH':'en-GB'
+ const stamp=date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})
+ const day=date.toLocaleDateString(locale,{day:'numeric',month:'short'})
+ return `<details class="receipt" id="receipt-${o.n}">
+ <summary id="summary-${o.n}">
+ <strong>#${o.n} · ${table()}</strong><time>${day} · ${stamp}</time>
+ <span class="who">${who}</span>
+ <span class="served">${states()[o.s]}</span><b>${money(total(o.a))}</b>
+ </summary>
+ <div class="breakdown"><ul>${items}</ul><div class="row"><b>${t('Total','รวม')} · ${o.a.length} ${t(o.a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div></div>
+ </details>`
+}
+function ticket(o,staff){
+ if(staff)return activeTicket(o)
+ let time=new Date(o.at).toLocaleTimeString(th?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'})
+ return `<article class="panel ticket"><div class="row"><b>${table()} · #${o.n}</b><small>${time}</small></div>
+ <h2 id="current">${states()[o.s]}</h2>
+ <div class="progress">${states().map((s,i)=>`<span class="${i<=o.s?'done':''}" ${i===o.s?'aria-current="step"':''}>${s}</span>`).join('')}</div>
+ ${lines(o.a)}<div class="row bill"><b>${o.a.length} ${t(o.a.length===1?'item':'items','รายการ')}</b><strong>${money(total(o.a))}</strong></div>
+ </article>`
+}
+function orders(){
+ let h=page==='history',a=data.orders.filter(o=>(o.s===3)===h)
+ if(!h)a.reverse()
+ else a.sort((x,y)=>(y.servedAt??y.at)-(x.servedAt??x.at)||y.n-x.n)
+ return `<div class="over">${t('Local demo','เดโม')} · Mali Bistro</div><h1>${kitchen()}</h1>
+ <nav class="queue">${link('kitchen',t('Queue','คิว')+' ('+data.orders.filter(o=>o.s<3).length+')','queue',h?'':'selected')}${link('history',t('History','ประวัติ'),'history',h?'selected':'')}</nav>
+ ${a.length?h?`<div class="receipts">${a.map(receipt).join('')}</div>`:`<div class="tickets">${a.map(o=>ticket(o,true)).join('')}</div>`:`<p>${h?t('Served orders will appear here.','ยังไม่มีรายการที่เสิร์ฟแล้ว'):t('No orders waiting.','ไม่มีรายการรอ')}</p>${h?'':link('menu',t('Open Table 7','เปิดโต๊ะ 7'),'','plain')}`}`
+}
+function tracking(){
+ return `<section class="narrow"><div class="row"><h1>${t('Order status','สถานะ')}</h1>${link('menu',t('Menu','เมนู'),'','plain')}</div>
+ ${status()?ticket(status(),false):link('menu',t('Open Table 7','เปิดโต๊ะ 7'),'','pill')}
+ ${status()?link('kitchen',t('Open kitchen','เปิดครัว'),'','pill'):''}
+ ${data.orders.slice(1).map(o=>`<details><summary>#${o.n} · ${states()[o.s]} · ${money(total(o.a))}</summary>${lines(o.a)}</details>`).join('')}</section>`
+}
+function render(move=false){
+ const expanded=move?[]:Array.from(document.querySelectorAll('.receipt[open]'),d=>d.id)
+ const parts=location.hash.slice(1).split('/')
+ v='B'
+ const views={menu,cart,kitchen:orders,history:orders,status:tracking}
+ page=v&&Object.hasOwn(views,parts[1])?parts[1]:'menu'
+ document.body.className=(v||'gallery')+' '+page
+ document.documentElement.lang=th?'th':'en'
+ document.title='Mali · '+table()+' · '+(page==='kitchen'||page==='history'?kitchen():t('Order demo','เดโม'))
+ $('app').innerHTML=header()+`<div class="testbar">${t('Demo · Test orders only · This tab','เดโม · ทดสอบในแท็บนี้เท่านั้น')}</div><main>${page==='menu'&&status()?link('status','#'+status().n+' · '+states()[status().s]+' · '+t('View order','ดูรายการ'),'','last'):''}${views[page]()}</main>
+ <footer>${t('Demo · Test orders in this tab only.','เดโม · ทดสอบในแท็บนี้เท่านั้น')}<br>${t('No real orders or payments. Use sample notes only.','ไม่มีการสั่งซื้อหรือชำระเงินจริง')}</footer>`
+ for(const id of expanded)if($(id))$(id).open=true
+ $('live').textContent=status()?'#'+status().n+' · '+states()[status().s]:''
+ if(move){scrollTo(0,0);let h=document.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function go(p){location.hash=v+'/'+p}
+window.addEventListener('hashchange',()=>{dialog.close();filter=0;render(true)})
+dialog.addEventListener('close',()=>from?.focus({preventScroll:true}))
+let locked=false
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button')
+ if(!b||!b.isConnected||locked)return
+ let d=b.dataset
+ if(d.cat!==undefined){filter=+d.cat;render();document.querySelector('[aria-pressed="true"]').focus({preventScroll:true});return}
+ if((d.quick!==undefined||b.id==='save'&&editing<0)&&data.cart.length+(d.quick!==undefined?1:draft.length)>40){alert(t('Demo limit: 40 portions','จำกัด 40 ที่'));return}
+ if(d.quick!==undefined){
+  const i=Number(d.quick)
+  read()
+  data.cart.push({i,m:0,note:''})
+  save()
+  render()
+  $('quick'+i)?.focus({preventScroll:true})
+  $('live').textContent=title(i)+' · '+t('Added','เพิ่มแล้ว')+' · '+money(total(data.cart))
+  return
+ }
+ if(d.add!==undefined)return edit([+d.add])
+ if(d.edit!==undefined)return edit([data.cart[+d.edit].i],+d.edit)
+ if(d.remove!==undefined){data.cart.splice(+d.remove,1);save();render();if(!data.cart.length&&page==='cart')go('menu');return}
+ if(d.option!==undefined){
+  draft[+d.k].m=+d.option
+  for(let el of b.parentElement.children)el.setAttribute('aria-pressed',el===b)
+  return
+ }
+ if(d.order){updatePortion(b,false);return}
+ if(d.serve){
+  read()
+  const o=data.orders.find(item=>item.n===Number(d.serve))
+  if(o&&o.s===2&&partsFor(o).every(l=>l.phase===2)){
+   o.s=3;o.servedAt=Date.now();save();render()
+   $('live').textContent='#'+o.n+' · '+states()[o.s]
+   $('history').focus({preventScroll:true})
+  }
+  return
+ }
+ switch(b.id){
+ case 'lang':th=!th;try{sessionStorage.setItem(key+'lang',th?'th':'en')}catch{}render();$('lang').focus({preventScroll:true});break
+ case 'combo':edit([0,4]);break
+ case 'close':dialog.close();break
+ case 'save':
+  read()
+  if(editing>=0&&JSON.stringify(data.cart)!==cartSnapshot){
+   $('conflict').textContent=t('Order changed in another tab. Close and select the portion again.','รายการเปลี่ยนในแท็บอื่น กรุณาปิดแล้วเลือกใหม่')
+   b.disabled=true;render();return
+  }
+  draft.forEach((l,k)=>l.note=$('note'+(k||'')).value.trim())
+  if(editing>=0)data.cart[editing]=draft[0];else data.cart.push(...draft)
+  save();dialog.close();render()
+  const focus=editing>=0?document.querySelectorAll('.edit')[editing]:$('cart')
+  focus?.focus({preventScroll:true})
+  $('live').textContent=t('Order updated','อัปเดตแล้ว')+' · '+money(total(data.cart));break
+ case 'send':
+  const shown=JSON.stringify(data.cart)
+  read();if(!data.cart.length||JSON.stringify(data.cart)!==shown){render();return}
+  locked=true;b.disabled=true
+  data.orders.unshift({n:++data.seq,s:0,a:data.cart,at:Date.now()});data.orders=data.orders.slice(0,50);data.cart=[];save()
+  if(v==='B'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const stub=document.createElement('div');stub.className='flying';stub.textContent='#'+data.seq+' · '+kitchen();document.body.append(stub)
+   setTimeout(()=>stub.remove(),600)
+  }
+  locked=false;go('status');break
+ }
+})
+render()
+</script></body></html>
